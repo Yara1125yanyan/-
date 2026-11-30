@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+</head>
+<body>
+<title>颜永艺 · 产品作品集</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<style>
+/* Layout: 左侧固定目录 + 右侧项目内容；每个项目一页（按 hash 切换），原型以缩放画布嵌入 */
+:root{
+  --paper:#F4F6F9; --surface:#FFFFFF; --ink:#141A24; --muted:#5A6476; --line:#DCE1E9;
+  --accent:#2549D3; --accent-soft:#E6ECFD; --mark:#E9A21B; --stage:#E3E8F0;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0E1219; --surface:#161C26; --ink:#E6EAF1; --muted:#97A1B3; --line:#283041;
+  --accent:#7D9BFF; --accent-soft:#1D2742; --mark:#F2B640; --stage:#1B2230; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0E1219; --surface:#161C26; --ink:#E6EAF1; --muted:#97A1B3; --line:#283041;
+  --accent:#7D9BFF; --accent-soft:#1D2742; --mark:#F2B640; --stage:#1B2230; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.shell{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:env(safe-area-inset-top,0px);height:100vh;border-right:1px solid var(--line);padding:28px 20px;display:flex;flex-direction:column;gap:22px;background:var(--surface)}
+.me b{display:block;font-size:20px;font-weight:900;letter-spacing:.02em}
+.me span{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.06em}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav .grp{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--muted);margin:14px 0 4px;text-transform:uppercase}
+.nav a{display:block;padding:7px 10px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:14px}
+.nav a:hover{background:var(--accent-soft)}
+.nav a.on{background:var(--accent);color:#fff}
+.side .foot{margin-top:auto;font-size:12px;color:var(--muted)}
+main{min-width:0;padding-block:40px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.view{display:none}.view.on{display:block}
+h1,h2,h3,h4,h5{text-wrap:balance;margin:0}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
+/* home */
+.hero{padding:24px 0 36px;border-bottom:1px solid var(--line)}
+.hero h1{font-size:clamp(30px,4.6vw,52px);font-weight:900;line-height:1.15;letter-spacing:-.01em;margin:10px 0 16px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{max-width:62ch;color:var(--muted);margin:0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:28px}
+.fact{border-top:2px solid var(--ink);padding-top:10px}
+.fact small{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.08em}
+.fact div{font-weight:500;margin-top:2px}
+.plist{margin-top:36px;display:flex;flex-direction:column}
+.prow{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:20px;align-items:baseline;padding:20px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+a.prow:hover{background:var(--surface)}
+.prow .when{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.prow h3{font-size:19px;font-weight:700}
+.prow p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.prow .go{font-family:var(--mono);font-size:12px;color:var(--accent);white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{font-size:12px;padding:1px 8px;border:1px solid var(--line);border-radius:999px;color:var(--muted);background:var(--surface)}
+/* project */
+.phead{padding-bottom:24px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.phead h2{font-size:clamp(26px,3.4vw,38px);font-weight:900;margin:8px 0 10px;line-height:1.2}
+.phead .lead{max-width:66ch;color:var(--muted);margin:0}
+.kv{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:16px;font-size:14px}
+.kv b{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.08em;font-weight:400;margin-right:6px}
+.sec{margin:40px 0}
+.sec>h3{font-size:20px;font-weight:700;margin-bottom:14px;display:flex;gap:10px;align-items:baseline}
+.sec>h3 .eyebrow{font-size:10.5px}
+.did{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.did>div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px 18px;min-width:0}
+.did>div.wide{grid-column:1/-1}
+.did li b{color:var(--ink)}
+.did h4{font-size:15px;margin-bottom:6px}
+.did p,.did ul{margin:0;font-size:14px;color:var(--muted)}
+.did ul{padding-left:18px}
+.chain{display:flex;flex-wrap:wrap;gap:0;margin:4px 0 0;padding:0;list-style:none}
+.chain li{display:flex;align-items:center;font-weight:500}
+.chain li span{padding:8px 14px;border:1px solid var(--accent);border-radius:6px;background:var(--accent-soft);font-size:14px}
+.chain li:not(:last-child)::after{content:"→";color:var(--muted);padding:0 8px}
+.insight{border-left:3px solid var(--mark);padding:12px 16px;background:var(--surface);border-radius:0 8px 8px 0;max-width:72ch}
+.insight b{display:block;margin-bottom:2px}
+.insight p{margin:0;color:var(--muted);font-size:14px}
+/* prototype viewer */
+.proto{border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden}
+.proto-bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid var(--line)}
+.vtabs{display:flex;flex-wrap:wrap;gap:4px}
+.vtab{font:inherit;font-size:13px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:4px 11px;border-radius:6px;cursor:pointer}
+.vtab:hover{border-color:var(--accent)}
+.vtab.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.vtab:focus-visible,.nav a:focus-visible,.prow:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hint{font-size:12px;color:var(--muted)}
+.stage{background:var(--stage);padding:16px;overflow:hidden}
+.screen{position:relative;margin:0 auto;overflow:hidden;background:#fff;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.screen iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0;background:#fff}
+.proto[data-kind="phone"] .screen{border-radius:28px;border:8px solid #1a1f29}
+/* PRD article */
+.prd{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:28px clamp(16px,4vw,40px);max-width:880px}
+.prd-head{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:8px}
+.prd-head h3{font-size:22px;font-weight:700;margin-top:6px}
+.prd .meta{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.prd h4{font-size:17px;margin:26px 0 8px}
+.prd h5{font-size:15px;margin:18px 0 6px}
+.prd p{margin:6px 0}
+.prd ul,.prd ol{margin:6px 0;padding-left:22px}
+.prd li{margin:3px 0}
+.tbl{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.55}
+th{text-align:left;font-weight:500;color:var(--muted);background:var(--paper);white-space:nowrap}
+th,td{border:1px solid var(--line);padding:7px 10px;vertical-align:top}
+td:first-child{font-weight:500;white-space:nowrap}
+.fig{margin:14px 0}
+.fig img{display:block;width:100%;border:1px solid var(--line);border-radius:6px;background:#fff}
+.fig.narrow img{max-width:300px}
+.fig figcaption{font-size:12px;color:var(--muted);margin-top:6px}
+.hint-note{font-size:13px;color:var(--muted);margin:12px 0 0;max-width:72ch}
+.subnav{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.subnav a{font-size:13px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);background:var(--surface)}
+.subnav a.on{border-color:var(--accent);color:var(--accent)}
+.nav a.sublink{padding:5px 10px 5px 22px;font-size:13px;color:var(--muted)}
+.nav a.sublink.on{background:transparent;color:var(--accent);font-weight:500}
+.subtabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:20px}
+.subtabs a{display:block;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);text-decoration:none;font-weight:500;font-size:14px}
+.subtabs a small{display:block;font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.06em;font-weight:400}
+.subtabs a:hover{border-color:var(--accent)}
+.subtabs a.on{border-color:var(--accent);box-shadow:inset 0 -3px 0 var(--accent)}
+.subtabs a.on small{color:var(--accent)}
+.sub{display:none}.sub.on{display:block}
+.shead{margin-bottom:24px}
+.shead h2{font-size:24px;font-weight:700;margin:4px 0 8px}
+.shead .lead{max-width:66ch;color:var(--muted);margin:0}
+/* resume */
+.resume{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:clamp(20px,4vw,48px);max-width:900px}
+.rv-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:start;padding-bottom:20px;border-bottom:2px solid var(--ink)}
+.rv-top h1{font-size:clamp(28px,4vw,40px);font-weight:900;letter-spacing:.04em}
+.rv-top .intent{font-size:17px;font-weight:500;margin:6px 0 2px}
+.rv-top .intent em{font-style:normal;color:var(--accent)}
+.rv-top .sub2{color:var(--muted);font-size:14px}
+.rv-top .contact{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px;font-family:var(--mono);font-size:13px;user-select:all}
+.rv-top img{width:104px;height:auto;border-radius:6px;border:1px solid var(--line)}
+.rv-sec{margin-top:26px}
+.rv-sec>h2{font-size:13px;font-family:var(--mono);letter-spacing:.16em;color:var(--accent);text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.rv-sec>h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.rv-sec>h2 span{font-family:var(--sans);font-size:16px;letter-spacing:.04em;color:var(--ink);font-weight:700;text-transform:none}
+.rv-item{margin:14px 0}
+.rv-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;align-items:baseline}
+.rv-row b{font-size:15.5px}
+.rv-row .r{font-size:13px;color:var(--muted);font-family:var(--mono)}
+.rv-row .r strong{font-family:var(--sans);color:var(--ink);font-weight:500;margin-right:8px}
+.rv-proj{font-weight:700;margin:12px 0 4px;font-size:14.5px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.rv-proj a,.rv-row a{font-size:12px;font-weight:400;text-decoration:none;font-family:var(--mono)}
+.rv-proj a:hover,.rv-row a:hover{text-decoration:underline}
+.resume ul{margin:4px 0;padding-left:20px}
+.resume li{margin:4px 0;font-size:14.5px}
+.resume li b{font-weight:700}
+.resume p.small{margin:4px 0;font-size:14px}
+.resume p.small b{font-weight:700}
+@media (max-width:860px){.subtabs{grid-template-columns:repeat(2,minmax(0,1fr))}.rv-top{grid-template-columns:1fr}.rv-top img{order:-1;width:84px}.nav a.sublink{padding-left:10px}}
+@media (max-width:860px){
+  .shell{grid-template-columns:1fr}
+  .side{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;height:auto;flex-direction:row;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));border-right:0;border-bottom:1px solid var(--line);overflow-x:auto}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+  .me span,.nav .grp,.side .foot{display:none}
+  .me b{font-size:16px;white-space:nowrap}
+  .nav{flex-direction:row;gap:2px}
+  .nav a{white-space:nowrap;padding:5px 10px;font-size:13px}
+  main{padding-block:24px 60px}
+  .wrap{padding:0}
+  .did{grid-template-columns:1fr}
+  .prow{grid-template-columns:1fr;gap:4px}
+  .stage{padding:8px}
+}
+@media (prefers-reduced-motion:no-preference){.view.on{animation:fade .25s ease-out}@keyframes fade{from{opacity:.4}to{opacity:1}}}
+</style>
+
+<div class="shell">
+<aside class="side">
+  <div class="me"><b>颜永艺</b><span>AI PRODUCT MANAGER</span></div>
+  <nav class="nav" aria-label="作品目录">
+    <a href="#home" data-v="home">简历</a>
+    <div class="grp">项目</div>
+    <a href="#jiaogai" data-v="jiaogai">AI 辅助教学系统</a>
+    <a href="#intern" data-v="intern">宏图智能 · 实习项目</a>
+    <a href="#xiaoban" data-v="xiaoban">孝伴 · 国创赛项目</a>
+  </nav>
+  <div class="foot">原型均可点击操作。<br>联系方式见简历。</div>
+</aside>
+
+<main><div class="wrap">
+
+<!-- 首页 -->
+<section class="view" id="v-home" data-view="home">
+<article class="resume">
+  <header class="rv-top">
+    <div>
+      <h1>颜永艺</h1>
+      <p class="intent">求职意向：<em>AI 产品经理（实习）</em></p>
+      <div class="sub2">可连续实习 6 个月以上</div>
+      <div class="contact"><span>17761190424</span><span>mixxxyanyan@iCloud.com</span></div>
+    </div>
+    <img src="img/photo.jpg" alt="颜永艺证件照" width="104" height="127">
+  </header>
+
+  <section class="rv-sec"><h2><span>教育经历</span></h2>
+    <div class="rv-item">
+      <div class="rv-row"><b>电子科技大学（985 211）</b><span class="r"><strong>软件工程（智能软件） 大三</strong>2024.9 — 至今</span></div>
+      <p class="small"><b>GPA：</b>3.43</p>
+      <p class="small"><b>相关课程：</b>微积分、线性代数、概率论、计算机组成原理、软件工程、数据结构与算法、<b>人工智能基础</b>、<b>互联网产品经理</b>、<b>计算机视觉</b>、<b>数据库原理</b></p>
+      <p class="small"><b>荣誉奖项：</b>计算机设计大赛四川省二等奖、国创赛校赛铜奖、专项奖学金、优秀共青团员</p>
+    </div>
+    <div class="rv-item">
+      <div class="rv-row"><b>台湾科技大学</b><span class="r"><strong>交换学习</strong>2026.9 — 2027.1</span></div>
+      <p class="small">参与“生成式 AI × 色彩照明”方向的英语授课课程项目，并修读初级西班牙语。</p>
+    </div>
+  </section>
+
+  <section class="rv-sec"><h2><span>实习经历</span></h2>
+    <div class="rv-row"><b>宏图智能数字科技股份有限公司</b><span class="r"><strong>产品经理实习生（B 端 / 数据方向）</strong>2026.06 — 2026.08</span></div>
+    <div class="rv-proj">项目一：零售商品价格采集方案（某零售商）<a href="#intern-metro">查看方案 →</a></div>
+    <ul>
+      <li><b>路径评估与止损：</b>从成本、周期、稳定性、合规风险 4 个维度评估官方接口、小程序抓包、OCR 三条路径；验证脚本爬取不可行后及时止损，推动抓包方案被团队采纳，并输出 OCR 备用方案。</li>
+    </ul>
+    <div class="rv-proj">项目二：供应链采购看板（PC 端 + 小程序端，多轮迭代）<a href="#intern-pc">PC 端原型 →</a><a href="#intern-mini">小程序原型 →</a></div>
+    <ul>
+      <li><b>角色拆分：</b>参考甄云、SAP Ariba 等采购 SaaS，区分采购员（PC 端）与供应商（小程序端）两类角色，输出 Xmind 功能梳理、PRD 与 Axure 可交互原型。</li>
+      <li><b>PC 端迭代：</b>① 补齐索证、检疫溯源模块与到期预警，覆盖食品采购合规风险；② 比价由单一溢价对比升级为“市场均价 / 成本价 / 内部价”趋势图，按拦截、预警、正常分级；③ 统计数字改为“X 份待审核”的可操作待办，并按京东、线下商超等数据源显示同步断点，让采购员判断价格数据是否可信。</li>
+      <li><b>小程序端迭代：</b>① 区分未认证 / 已认证首页，以“认证—签约—上传”三步引导供应商入驻；② 删去经营概览等低频数据，改为按报告缺失 / 驳回 / 过期着色的待办，快捷操作精简为 3 个高频入口。</li>
+    </ul>
+    <div class="rv-proj">项目三：全国县域特色食材选购模块<a href="#intern-food">查看原型 →</a></div>
+    <ul>
+      <li><b>需求与建库：</b>输出需求分析文档与检索筛选 PC 端原型；以地理标志名录为权威来源，编写 Python 脚本调用 DeepSeek API 补全 1795 个县的特色食材与供应商，按“权威来源 / 仅供参考”分级。</li>
+      <li><b>AI 输出可信度验证：</b>人工比对多版提示词结果与名录、企业公开信息，发现供应商名称各版不一致、法人多为跨省重复人名等幻觉，判断 AI 不宜作为供应商信息来源，建议接入企业信息查询服务。</li>
+    </ul>
+  </section>
+
+  <section class="rv-sec"><h2><span>项目经历</span></h2>
+    <div class="rv-item">
+      <div class="rv-row"><b>AI 辅助教学与工程认证系统（教改项目）<a href="#jiaogai">&nbsp;查看可交互原型 →</a></b><span class="r"><strong>产品经理</strong>2026.7 — 2026.10</span></div>
+      <ul>
+        <li><b>需求定义：</b>以《数据库原理及应用》为试点，针对批阅工作量大、难定位薄弱知识点、认证数据整理繁琐等痛点，规划“AI 初评—教师复核—学情诊断—个性化练习—OBE 达成度分析”教学闭环。</li>
+        <li><b>多角色设计：</b>负责学生、教师、助教、课程负责人、管理员 5 类角色的模块与数据流设计，输出功能与数据流说明书（开发对接版）及可交互原型，制定 AI 评阅须教师复核、OCR 低置信转人工等规则。</li>
+        <li><b>原型走查：</b>逐角色走查原型，推动返回路径统一、消息未读筛选、快捷操作与待办去重等优化。</li>
+      </ul>
+    </div>
+    <div class="rv-item">
+      <div class="rv-row"><b>志愿者服务平台（国创赛项目）<a href="#xiaoban">&nbsp;查看可交互原型 →</a></b><span class="r"><strong>产品经理</strong>2026.4 — 2026.7</span></div>
+      <ul>
+        <li><b>需求与设计：</b>挖掘社区养老服务门槛高、志愿者管理低效痛点，独立完成管理端与志愿者小程序双端原型（共 16 页），引入 Barthel 指数辅助评估老人状态，以时长统计与电子证书建立激励闭环。</li>
+        <li><b>项目成果：</b>输出 PRD 与业务流程图，推动小程序上线体验版；3 家养老院 5 位管理者及 30 位志愿者参与测试，获国创赛校赛铜奖。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="rv-sec"><h2><span>个人总结</span></h2>
+    <p class="small"><b>AI 产品能力：</b>能用 Python 脚本调用大模型 API 批量处理数据，并通过比对权威来源验证 AI 输出可信度、判断 AI 适用边界；了解提示词、知识库（RAG）与工作流。</p>
+    <p class="small"><b>工具与编程：</b>Axure、墨刀、Xmind、ProcessOn；Python、SQL（PostgreSQL 取数）；熟练使用 Cursor、Codex 快速搭建可交互 Demo。</p>
+    <p class="small"><b>综合素质：</b>英语四级 560 分、六级 516 分；有 B 端多角色设计与多版本迭代经验，擅长跨团队协同。</p>
+  </section>
+</article>
+</section>
+
+
+<!-- 教改 -->
+<section class="view" id="v-jiaogai" data-view="jiaogai">
+  <div class="phead">
+    <span class="eyebrow">Project · 教改项目</span>
+    <h2>AI 辅助教学与工程认证系统</h2>
+    <p class="lead">以《数据库原理及应用》为试点，解决教师批阅工作量大、难以定位学生薄弱知识点、工程认证数据整理繁琐的问题。</p>
+    <div class="kv"><span><b>角色</b>产品经理</span><span><b>时间</b>2026.07–2026.10</span><span><b>负责</b>交互与页面布局 · 新功能设计 · 原型评审</span></div>
+  </div>
+
+  <div class="sec"><h3>教学闭环</h3>
+    <ol class="chain"><li><span>大纲 AI 解析</span></li><li><span>AI 初评</span></li><li><span>教师复核</span></li><li><span>学情诊断</span></li><li><span>个性化练习</span></li><li><span>OBE 达成度分析</span></li></ol>
+    <p style="color:var(--muted);font-size:14px;margin-top:10px">练习与成绩数据回流到教师备课、负责人的持续改进，必要时修订下一轮课程大纲。</p>
+  </div>
+
+  <div class="sec"><h3>我做了什么</h3>
+    <div class="did">
+      <div><h4>交互与页面布局</h4><p>项目初期负责各角色端的页面分布和交互调整：确定每个角色首页放什么、二级页面怎么组织、页面之间怎么跳转。</p></div>
+      <div><h4>新增两个功能</h4><ul><li><b>SQL 在线编程练习</b>：学生写 SQL → 跑测试用例 → 看错误分析和 AI 提示 → 提交。数据库课的核心能力是写 SQL，只做选择题测不出来。</li><li><b>学情回流教师端</b>：学生的作业、练习结果自动汇总给教师，辅助教师制作教学 PPT。让 AI 诊断的结果有人用，形成“学 → 测 → 教”的闭环。</li></ul></div>
+      <div class="wide"><h4>初版原型评审：逐个角色提出修改建议</h4>
+        <ul>
+          <li><b>按角色区分信息优先级</b>：学生首页的快捷操作和“待完成事项”重复，建议并入待办，因为学生更关心还有什么没做完；教师首页保留快捷操作并放在任务上方，因为教师常收到指令后主动发布作业。同一个组件，不同角色给出不同取舍。</li>
+          <li><b>返回规则跟着入口走</b>：从首页看板跳进二级页才显示“&lt;”返回，从侧边导航直接进入则不显示，避免多余按钮。</li>
+          <li><b>为多课程推广留口子</b>：系统要扩展到其他学科，但原型里数据库和软件工程的内容混在一起。建议课程大纲、知识点图谱、OBE 看板、管理员监控都加学科筛选，OBE 看板按学科列完成度。</li>
+          <li><b>理清业务流程</b>：课程负责人端把“创建课程 → 上传大纲 / 绑定学生 → AI 解析 CO”拆成独立页面按顺序走；去掉没有数据也没有操作的“业务概览”。</li>
+          <li><b>补齐缺失页面和入口</b>：学生端缺“成绩详情”和“申请复核 / 进入诊断练习”；教师发布作业缺文件上传通道；助教的提交跟踪、异常整理缺状态筛选（待提交、待补证、异常、通过）。</li>
+          <li><b>账号体系前置确认</b>：学生账号由学校统一导入还是自行注册，决定了要不要做注册页、院系 / 学号能不能改，提前和团队对齐。</li>
+          <li><b>Less is more</b>：助教端“学生沟通”短期用不上，建议暂缓；消息通知加“未读”筛选和一键已读，重要的逐条看，不重要的一次清掉。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec"><h3>可交互原型 <span class="eyebrow">Live</span></h3>
+    <div class="proto" id="p-jg" data-kind="jg">
+  <div class="proto-bar"><div class="vtabs"><button type="button" class="vtab on" data-src="proto/jiaogai/index.html">系统入口</button><button type="button" class="vtab" data-src="proto/jiaogai/login.html">登录</button><button type="button" class="vtab" data-src="proto/jiaogai/student.html">学生端</button><button type="button" class="vtab" data-src="proto/jiaogai/teacher.html">教师端</button><button type="button" class="vtab" data-src="proto/jiaogai/leader.html">课程负责人</button><button type="button" class="vtab" data-src="proto/jiaogai/assistant.html">助教端</button><button type="button" class="vtab" data-src="proto/jiaogai/admin.html">管理员</button><button type="button" class="vtab" data-src="proto/jiaogai/obe.html">认证报表</button></div><span class="hint">可点击操作，切换角色看不同工作台</span></div>
+  <div class="stage"><div class="screen"><iframe title="可交互原型" data-src="proto/jiaogai/index.html"></iframe></div></div>
+</div>
+  </div>
+</section>
+
+<section class="view" id="v-intern" data-view="intern">
+  <div class="phead">
+    <span class="eyebrow">Internship · 宏图智能</span>
+    <h2>宏图智能数字科技 · 产品经理实习</h2>
+    <p class="lead">数智化物流领域，在 5 人产研团队中围绕团餐食堂采购场景，参与并负责 4 个项目：商品价格采集方案、供应链采购看板 PC 端、供应链采购看板小程序端、全国县域特色食材选购模块。</p>
+    <div class="kv"><span><b>岗位</b>产品经理实习生（B 端 / 数据方向）</span></div>
+    <div class="subtabs" role="tablist">
+      <a href="#intern-metro" data-s="metro"><small>项目一</small>商品价格采集方案</a>
+      <a href="#intern-pc" data-s="pc"><small>项目二</small>采购看板 · PC 端</a>
+      <a href="#intern-mini" data-s="mini"><small>项目三</small>采购看板 · 小程序端</a>
+      <a href="#intern-food" data-s="food"><small>项目四</small>县域特色食材选购</a>
+    </div>
+  </div>
+<!-- PC -->
+<div class="sub" id="s-pc" data-sub="pc">
+  <div class="shead">
+        <h2>供应链采购看板 · PC 端</h2>
+    <p class="lead">采购方（团餐食堂采购员）使用的 PC 端首页。采购员原来要在 Excel 里逐条比对报价和市场均价；看板把超均价报价、到期合同、待准入供应商主动推到首页。</p>
+    <div class="kv"><span><b>角色</b>产品经理实习生</span><span><b>产出</b>竞品调研 · PRD · Axure 可交互原型</span></div>
+  </div>
+  <div class="sec"><h3>可交互原型</h3><div class="proto" id="p-pc" data-kind="desk">
+  <div class="stage"><div class="screen"><iframe title="可交互原型" data-src="proto/pc/v7.html"></iframe></div></div>
+</div></div>
+  <div class="sec"><div class="insight"><b>关键设计</b><p>统计数字改成“X 份待审核”这类能直接处理的待办，并按京东、线下商超等数据源显示同步断点，让采购员判断价格数据是否可信。</p></div></div>
+  <div class="sec"><article class="prd"><header class="prd-head"><span class="eyebrow">产品需求文档</span><h3>采购方 PC 端首页看板 需求文档</h3><p class="meta">宏图智能 · 产品经理实习</p></header>
+<h4>1. 概述</h4>
+<div class="tbl"><table><thead><tr><th>项</th><th>说明</th></tr></thead><tbody><tr><td>使用方</td><td>采购方（团餐食堂的采购员、采购主管），PC 端</td></tr><tr><td>要解决的问题</td><td>待处理事项分散在索证、供应商、商品、合同等子系统；采购员要在 Excel 里逐条比对报价和市场价</td></tr><tr><td>客户原始需求</td><td>① 对高于市场均价的报价进行提示，减少人工比对；② 用看板替代手工汇总的均价台账</td></tr><tr><td>设计原则</td><td>首页只展示需要处理的事项；每个数字都能点进去处理；价格数据要标明来源和更新状态</td></tr></tbody></table></div>
+<h4>2. 竞品参考</h4>
+<div class="tbl"><table><thead><tr><th>类型</th><th>代表产品</th><th>借鉴点</th></tr></thead><tbody><tr><td>农产品价格平台</td><td>北京新发地、全国农产品公共服务平台</td><td>价格拆分最高 / 最低 / 平均，多渠道对比</td></tr><tr><td>国内采购 SaaS</td><td>甄云、企企通、商越</td><td>首页最显眼位置给待办</td></tr><tr><td>国际支出管理</td><td>SAP Ariba、Coupa</td><td>合规留痕、合同到期提醒</td></tr></tbody></table></div>
+<figure class="fig"><img src="img/pc1.jpg" alt="新发地价格行情：最低 / 平均 / 最高价分列" loading="lazy"><figcaption>新发地价格行情：最低 / 平均 / 最高价分列</figcaption></figure>
+<figure class="fig"><img src="img/pc2.jpg" alt="甄云工作台：待办占据首屏" loading="lazy"><figcaption>甄云工作台：待办占据首屏</figcaption></figure>
+<h4>3. 页面结构</h4>
+<figure class="fig"><img src="img/pc5.jpg" alt="首页看板原型" loading="lazy"><figcaption>首页看板原型</figcaption></figure>
+<div class="tbl"><table><thead><tr><th>区域</th><th>内容</th></tr></thead><tbody><tr><td>A 数据源同步状态条</td><td>当日未同步的价格数据源、异常拦截数</td></tr><tr><td>B 待办卡片</td><td>7 类待处理事项的数量</td></tr><tr><td>C 核心单品价格监控</td><td>重点单品的市场均价 / 成本价 / 内部价趋势与判定</td></tr><tr><td>D 快捷操作</td><td>6 个高频操作入口</td></tr></tbody></table></div>
+<h4>4. 功能明细</h4>
+<h5>A. 数据源同步状态条</h5>
+<div class="tbl"><table><thead><tr><th>字段</th><th>来源</th><th>规则</th></tr></thead><tbody><tr><td>未同步数据源</td><td>价格采集任务</td><td>当日应同步但未成功的数据源（如京东、线下商超），逐个展示名称</td></tr><tr><td>异常拦截数</td><td>定价辅助系统</td><td>当日判定为“拦截”的报价数</td></tr></tbody></table></div>
+<ul><li>全部同步成功时，状态条显示“今日价格数据已全部同步”及最后更新时间。</li><li>点击数据源名称，跳转采集任务详情，参数 source_id、date=今日。</li></ul>
+<h5>B. 待办卡片</h5>
+<div class="tbl"><table><thead><tr><th>卡片</th><th>计数口径</th><th>单位</th><th>点击跳转</th></tr></thead><tbody><tr><td>索证待审核</td><td>供应商已提交、待采购方审核的索证报告</td><td>份</td><td>索证报告列表，status=待审核</td></tr><tr><td>认证待审核</td><td>已提交入驻认证、待审核的供应商</td><td>家</td><td>供应商档案，status=待审核</td></tr><tr><td>商品待审核</td><td>供应商新增或修改、待审核的商品</td><td>个</td><td>商品资料，status=待审核</td></tr><tr><td>合同待审核</td><td>待采购方审批的合同</td><td>份</td><td>合同管理，status=待审批</td></tr><tr><td>合同即将过期</td><td>到期日在 N 天内的生效合同</td><td>份</td><td>合同管理，expire_within=N</td></tr><tr><td>寻源线索待审核</td><td>待审核的寻源线索</td><td>条</td><td>寻源台账，status=待审核</td></tr><tr><td>数据未更新</td><td>超过更新周期未同步的价格数据项</td><td>项</td><td>采集任务列表，status=断点</td></tr></tbody></table></div>
+<ul><li>计数为 0 的卡片仍显示，数字置灰。</li><li>按账号权限显示：没有某模块权限的账号，不显示对应卡片。</li><li>N（合同预警天数）在系统配置中设置。</li></ul>
+<h5>C. 核心单品价格监控</h5>
+<div class="tbl"><table><thead><tr><th>字段</th><th>说明</th></tr></thead><tbody><tr><td>单品</td><td>商品名称、供应商、采购类型（常规补货 / 临时增补）</td></tr><tr><td>市场均价</td><td>外部价格数据源的平均价</td></tr><tr><td>成本价</td><td>供应商本次报价</td></tr><tr><td>内部价</td><td>企业内部结算价</td></tr><tr><td>趋势图</td><td>三条价格线，时间轴：近 1 日、3 日、5 日、今日</td></tr><tr><td>判定标签</td><td>拦截 / 预警 / 正常，规则见下</td></tr></tbody></table></div>
+<ul><li>溢价率 = (成本价 − 市场均价) ÷ 市场均价。</li><li>溢价率 ≥ 拦截阈值 → 拦截：报价不能直接通过，需打回或主管特批；特批记录审批人、时间、原因，不可删除。</li><li>预警阈值 ≤ 溢价率 &lt; 拦截阈值 → 预警：可通过，列入待复核。</li><li>溢价率 &lt; 预警阈值 → 正常。</li><li>两个阈值由采购方在系统配置中设置。</li><li>“查看完整台账”跳转比价台账页，可导出 Excel。</li></ul>
+<h5>D. 快捷操作</h5>
+<p>入驻审核、起草合同、批次溯源、检疫核验、发起增补、配置管理。点击直接打开对应页面或表单，不需逐级展开左侧菜单。</p>
+<h4>5. 接口建议</h4>
+<div class="tbl"><table><thead><tr><th>接口</th><th>用途</th><th>主要返回</th></tr></thead><tbody><tr><td>GET /dashboard/sync-status</td><td>A 同步状态条</td><td>unsynced_sources[]、intercept_count、last_sync_at</td></tr><tr><td>GET /dashboard/todo-summary</td><td>B 待办卡片</td><td>[{type, count, unit, route, filter}]，按当前账号权限过滤</td></tr><tr><td>GET /dashboard/price-monitor</td><td>C 单品监控</td><td>[{sku, supplier, purchase_type, market_price[], cost_price[], internal_price[], level}]</td></tr><tr><td>GET /config/price-threshold</td><td>阈值读取</td><td>warn_rate、intercept_rate</td></tr></tbody></table></div>
+<p>刷新：进入首页时请求；停留期间每 5 分钟静默刷新 B、C 区。</p>
+<h4>6. 设计取舍</h4>
+<ul><li>统计数字改成“X 份待审核”：采购员看到数字就知道要做什么，点进去直接处理。</li><li>比价从单一溢价对比改为三价对比：只看市场均价无法判断供应商报价是否合理，加入内部价作为第二条参照线。</li><li>数据源断点放在首屏：价格数据过期时，采购员需要知道哪些判定不可信。</li><li>补齐索证、检疫溯源和到期预警：食品采购的合规风险比价格风险更严重。</li></ul>
+</article></div>
+</div>
+
+<!-- Mini -->
+<div class="sub" id="s-mini" data-sub="mini">
+  <div class="shead">
+        <h2>供应链采购看板 · 小程序端</h2>
+    <p class="lead">供应商（向食堂供货的企业）使用的小程序首页。首页只放供应商必须处理的报告任务和最高频的上传操作，订单统计等经营数据移到二级页面。</p>
+    <div class="kv"><span><b>角色</b>产品经理实习生</span><span><b>产出</b>需求文档 · 可交互原型</span></div>
+  </div>
+  <div class="sec"><h3>可交互原型</h3><div class="proto" id="p-mini" data-kind="phone">
+  <div class="stage"><div class="screen"><iframe title="可交互原型" data-src="proto/mini/v7.html"></iframe></div></div>
+</div></div>
+  <div class="sec"><article class="prd"><header class="prd-head"><span class="eyebrow">产品需求文档</span><h3>供应商小程序首页 需求文档</h3><p class="meta">宏图智能 · 产品经理实习</p></header>
+<h4>1. 概述</h4>
+<div class="tbl"><table><thead><tr><th>项</th><th>说明</th></tr></thead><tbody><tr><td>使用方</td><td>供应商（向团餐食堂供货的企业），微信小程序</td></tr><tr><td>使用场景</td><td>仓库、收货档口等现场，常单手操作</td></tr><tr><td>要解决的问题</td><td>报告缺失、驳回等异常藏在【索证】【商品】子菜单里；新增报告要层层进入</td></tr><tr><td>设计原则</td><td>首页只放供应商必须处理的事和最高频的操作</td></tr></tbody></table></div>
+<h4>2. 认证状态分流</h4>
+<div class="tbl"><table><thead><tr><th>状态</th><th>首页展示</th><th>可用功能</th></tr></thead><tbody><tr><td>未认证</td><td>入驻引导：认证 → 签约 → 上传，标出当前步骤</td><td>企业认证、查看平台公告和规则；其他功能置灰并说明“完成认证后可用”</td></tr><tr><td>已认证</td><td>正式首页（见第 3 节）</td><td>全部功能</td></tr></tbody></table></div>
+<h4>3. 已认证首页</h4>
+<figure class="fig narrow"><img src="img/mini1.jpg" alt="供应商首页原型" loading="lazy"><figcaption>供应商首页原型</figcaption></figure>
+<div class="tbl"><table><thead><tr><th>区域</th><th>内容</th><th>交互</th></tr></thead><tbody><tr><td>公告栏</td><td>平台公告，如证照年审提醒、结算时间调整</td><td>点击查看公告详情；多条时轮播</td></tr><tr><td>快捷操作</td><td>蔬果报告、肉类报告、商品报告（高频）；订单导出；企业认证</td><td>点击直接打开新增报告表单或对应页面；提交后返回首页并刷新任务数</td></tr><tr><td>任务中心</td><td>报告缺失、报告驳回、报告过期、合同待签，带数量</td><td>点击跳转对应列表并带上筛选，如“报告驳回”→ 索证页，status=已驳回</td></tr><tr><td>平台服务</td><td>食堂采购招标、合规培训中心</td><td>跳转招标需求列表 / 培训内容</td></tr><tr><td>底部导航</td><td>首页、订统、商品、索证、我的</td><td>—</td></tr></tbody></table></div>
+<h5>任务中心计数口径</h5>
+<div class="tbl"><table><thead><tr><th>任务</th><th>口径</th><th>颜色</th></tr></thead><tbody><tr><td>报告缺失</td><td>本周期应上传但未上传的报告数</td><td>红</td></tr><tr><td>报告驳回</td><td>被采购方驳回、未重新提交的报告数</td><td>橙</td></tr><tr><td>报告过期</td><td>超过有效期的报告数</td><td>灰</td></tr><tr><td>合同待签</td><td>采购方已发起、供应商未签署的合同数</td><td>蓝</td></tr></tbody></table></div>
+<h5>报告状态</h5>
+<div class="tbl"><table><thead><tr><th>状态</th><th>进入条件</th><th>下一状态</th></tr></thead><tbody><tr><td>缺失</td><td>到达上传周期未上传</td><td>待审核</td></tr><tr><td>待审核</td><td>供应商提交</td><td>已通过 / 已驳回</td></tr><tr><td>已驳回</td><td>采购方驳回，需填写驳回原因</td><td>待审核（重新提交）</td></tr><tr><td>已通过</td><td>采购方审核通过</td><td>已过期</td></tr><tr><td>已过期</td><td>超过有效期</td><td>待审核（上传新报告）</td></tr></tbody></table></div>
+<h4>4. 接口建议</h4>
+<div class="tbl"><table><thead><tr><th>接口</th><th>用途</th><th>主要返回</th></tr></thead><tbody><tr><td>GET /supplier/profile</td><td>认证状态分流</td><td>auth_status、current_step</td></tr><tr><td>GET /supplier/home/tasks</td><td>任务中心</td><td>[{type, count, route, filter}]</td></tr><tr><td>GET /notice/list?scope=supplier</td><td>公告栏</td><td>[{id, title, publish_at}]</td></tr></tbody></table></div>
+<h4>5. 设计取舍</h4>
+<ul><li>删去首版的经营概览（订单量、订货重量）：供应商在现场最关心的是哪些报告要补，不是订单统计；订单数据放到【订统】页。</li><li>快捷操作只保留 3 个报告入口作为主操作：现场最频繁的动作是上传报告。</li><li>按缺失、驳回、过期分色：三种问题的处理方式不同，颜色让供应商一眼分清先处理哪个。</li></ul>
+</article></div>
+</div>
+
+<!-- Food -->
+<div class="sub" id="s-food" data-sub="food">
+  <div class="shead">
+        <h2>全国县域特色食材选购模块</h2>
+    <p class="lead">帮采购员在竞标时快速拿出有地域特色的食材方案。我负责需求分析、原型，以及用 AI 批量补全数据并验证可信度。</p>
+    <div class="kv"><span><b>角色</b>产品经理实习生</span><span><b>产出</b>需求文档 · 原型 · 1795 县食材数据</span></div>
+  </div>
+  <div class="sec"><div class="insight"><b>AI 能用在哪，不能用在哪</b><p>用 DeepSeek 补全 1795 个县的特色食材和供应商后，人工比对名录和企业公开信息：特色食材可作参考，但供应商名称各版本不一致、法人多为跨省重复人名。结论是 AI 不能作为供应商信息来源，建议接入企业信息查询服务。</p></div></div>
+  <div class="sec"><h3>可交互原型</h3><div class="proto" id="p-food" data-kind="desk">
+  <div class="proto-bar"><div class="vtabs"><button type="button" class="vtab on" data-src="proto/food/search.html">食材选购列表</button><button type="button" class="vtab" data-src="proto/food/archive.html">新增食材档案</button></div><span class="hint"></span></div>
+  <div class="stage"><div class="screen"><iframe title="可交互原型" data-src="proto/food/search.html"></iframe></div></div>
+</div></div>
+  <div class="sec"><article class="prd"><header class="prd-head"><span class="eyebrow">产品需求文档</span><h3>全国县域特色食材选购 需求文档</h3><p class="meta">宏图智能 · 产品经理实习</p></header>
+<h4>1. 概述</h4>
+<div class="tbl"><table><thead><tr><th>项</th><th>说明</th></tr></thead><tbody><tr><td>使用方</td><td>采购方采购员，PC 端</td></tr><tr><td>要解决的问题</td><td>系统内特色食材覆盖少；面向不同地区客户或参与竞标时，难以快速给出有地域特色的采购方案</td></tr><tr><td>功能范围</td><td>食材档案查询筛选、档案维护、批量导入导出、同步官方地标数据、月度采购清单导出</td></tr><tr><td>数据规模</td><td>覆盖全国 1795 个县</td></tr></tbody></table></div>
+<h4>2. 功能结构</h4>
+<figure class="fig"><img src="img/food2.jpg" alt="功能结构" loading="lazy"><figcaption>功能结构</figcaption></figure>
+<h4>3. 食材列表页</h4>
+<figure class="fig"><img src="img/food3.jpg" alt="食材列表页原型" loading="lazy"><figcaption>食材列表页原型</figcaption></figure>
+<h5>3.1 筛选条件</h5>
+<div class="tbl"><table><thead><tr><th>条件</th><th>控件</th><th>匹配规则</th></tr></thead><tbody><tr><td>食材名称</td><td>输入框</td><td>模糊匹配</td></tr><tr><td>食材 ID</td><td>输入框</td><td>精确匹配</td></tr><tr><td>省 / 市 / 县</td><td>三级联动下拉</td><td>选到哪一级按哪一级筛选</td></tr><tr><td>应季月份</td><td>下拉，1–12 月</td><td>应季月份包含所选月</td></tr><tr><td>风险状态</td><td>下拉：全部 / 合规 / 风险</td><td>按 risk_status 筛选</td></tr></tbody></table></div>
+<p>多个条件同时生效（且关系）。“重置”清空全部条件并回到第 1 页。</p>
+<h5>3.2 列表与操作</h5>
+<ul><li>列：序号、食材 ID、省、市、县、食材名称、上市季节、风险状态、操作（查看 / 编辑）。</li><li>分页：每页 10 条；默认按 sort_order 降序，再按食材 ID 升序。</li><li>批量导出：导出勾选的行；未勾选时导出当前筛选结果。</li><li>Excel 导入：先下载模板；逐行校验必填和枚举，校验失败的行不入库，返回失败行号和原因。</li><li>同步官方数据：从地理标志名录同步基础数据，按地标证号匹配；已存在则更新名称、产地，不覆盖人工维护的字段。</li></ul>
+<h4>4. 食材档案（新增 / 编辑）</h4>
+<figure class="fig"><img src="img/food4.jpg" alt="新增食材档案原型" loading="lazy"><figcaption>新增食材档案原型</figcaption></figure>
+<div class="tbl"><table><thead><tr><th>字段</th><th>类型</th><th>必填</th><th>说明</th></tr></thead><tbody><tr><td>food_id</td><td>string</td><td>是</td><td>系统生成，唯一</td></tr><tr><td>name</td><td>string(50)</td><td>是</td><td>食材名称</td></tr><tr><td>sku</td><td>string</td><td>否</td><td>内部 SKU</td></tr><tr><td>category</td><td>enum</td><td>是</td><td>产品类目，三级</td></tr><tr><td>province / city / county</td><td>code</td><td>是</td><td>核心产地，行政区划代码</td></tr><tr><td>gi_cert_no</td><td>string</td><td>否</td><td>地理标志证书号；有值则 is_gi = 是</td></tr><tr><td>season_months</td><td>int[]</td><td>是</td><td>应季月份，1–12，可多选</td></tr><tr><td>market_status</td><td>enum</td><td>是</td><td>未上市 / 少量采摘 / 大批上市 / 下市</td></tr><tr><td>pricing_mode</td><td>enum</td><td>是</td><td>称重 / 计件</td></tr><tr><td>unit</td><td>string</td><td>是</td><td>基本单位，如斤</td></tr><tr><td>loss_rate</td><td>decimal</td><td>否</td><td>预估损耗率（%）</td></tr><tr><td>storage</td><td>enum</td><td>是</td><td>冷链 0–4℃ / 常温通风</td></tr><tr><td>shelf_life_days</td><td>int</td><td>否</td><td>参考保质期（天）</td></tr><tr><td>tax_rate</td><td>enum</td><td>是</td><td>商品税率</td></tr><tr><td>supplier_name</td><td>string</td><td>否</td><td>供应商；支持上传营业执照后 OCR 识别填入</td></tr><tr><td>attachments</td><td>file[]</td><td>否</td><td>营业执照、地标证书、农残检测报告、基地实拍图</td></tr><tr><td>risk_status</td><td>enum</td><td>是</td><td>合规 / 风险（反季、产地异常）</td></tr><tr><td>data_level</td><td>enum</td><td>是</td><td>权威来源 / 仅供参考，见第 6 节</td></tr><tr><td>ext_info</td><td>JSON</td><td>否</td><td>长尾属性（如土壤酸碱度、冷链温控要求），新增属性不改表结构</td></tr><tr><td>status</td><td>enum</td><td>是</td><td>0 草稿 / 1 待审 / 2 已发布；本期录入即发布，字段预留</td></tr><tr><td>sort_order</td><td>int</td><td>否</td><td>运营排序权重，预留热门置顶、助农推荐位</td></tr></tbody></table></div>
+<h4>5. 月度采购清单导出</h4>
+<p>导出条件：season_months 包含当月，且 is_gi = 是，且 risk_status = 合规，且 status = 已发布。导出列：食材名称、产地（省市县）、上市状态、计价方式、单位、储运条件、供应商。</p>
+<h4>6. 数据来源与可信等级</h4>
+<div class="tbl"><table><thead><tr><th>数据</th><th>来源</th><th>可信等级</th><th>展示</th></tr></thead><tbody><tr><td>食材名称、产地、地标证号</td><td>农产品地理标志名录</td><td>权威来源</td><td>正常展示</td></tr><tr><td>应季月份、简介等补充信息</td><td>大模型批量补全</td><td>仅供参考</td><td>展示时标注“仅供参考”</td></tr><tr><td>供应商、法人</td><td>企业信息查询服务</td><td>权威来源</td><td>不使用大模型生成的数据</td></tr></tbody></table></div>
+<p>依据：用 Python 调用 DeepSeek API 补全 1795 个县的数据后，人工比对名录和企业公开信息。多个版本的提示词给出的供应商名称互不一致，法人多为跨省重复的人名，因此供应商信息不能由大模型生成。</p>
+<h4>7. 接口建议</h4>
+<div class="tbl"><table><thead><tr><th>接口</th><th>用途</th></tr></thead><tbody><tr><td>GET /food/list</td><td>列表与筛选，参数同 3.1，分页</td></tr><tr><td>GET /food/{id} · POST /food · PUT /food/{id}</td><td>档案查看、新增、编辑</td></tr><tr><td>POST /food/import</td><td>Excel 导入，返回成功数和失败行明细</td></tr><tr><td>GET /food/export?ids= / 筛选参数</td><td>批量导出</td></tr><tr><td>GET /food/export/monthly?month=</td><td>月度采购清单</td></tr><tr><td>POST /food/sync-gi</td><td>同步地理标志名录</td></tr></tbody></table></div>
+<h4>8. 待确认</h4>
+<ol><li>风险状态是否按月自动重算（季节变化后“反季”状态会变）？</li><li>是否需要二十四节气筛选？客户需求未提及。</li><li>食材 ID 精确筛选是否保留？</li><li>“同步官方数据”的频率：手动触发还是定时？</li></ol>
+</article></div>
+</div>
+
+<!-- Metro -->
+<div class="sub" id="s-metro" data-sub="metro">
+  <div class="shead">
+        <h2>零售商品价格自动采集方案</h2>
+    <p class="lead">客户要建商品库、做比价选品，需要定期获取某零售商 App / 小程序上的商品价格。脚本直接爬取验证不可行后，转向抓包方案，并设计了 OCR 备用方案应对风控和页面改版。</p>
+    <div class="kv"><span><b>角色</b>产品经理实习生</span><span><b>产出</b>方案选型 · 采集需求文档</span></div>
+  </div>
+  <div class="sec"><article class="prd"><header class="prd-head"><span class="eyebrow">产品需求文档</span><h3>零售商品价格采集 需求文档</h3><p class="meta">宏图智能 · 产品经理实习</p></header>
+<h4>1. 概述</h4>
+<div class="tbl"><table><thead><tr><th>项</th><th>说明</th></tr></thead><tbody><tr><td>业务目标</td><td>定期采集某零售商 App / 微信小程序的商品价格，供客户建商品库、做比价选品</td></tr><tr><td>采集对象</td><td>按配置的商品分类采集；每个商品采集原价与会员价</td></tr><tr><td>约束</td><td>目标平台为 App / 小程序，无网页 DOM，不能用网页爬虫；需控制访问行为，避免触发平台风控</td></tr><tr><td>本期范围</td><td>采集任务配置、执行、结果入库与导出；不含前台比价页面</td></tr></tbody></table></div>
+<h4>2. 方案选型</h4>
+<div class="tbl"><table><thead><tr><th>路径</th><th>做法</th><th>结论</th><th>原因</th></tr></thead><tbody><tr><td>官方接口</td><td>申请平台开放接口</td><td>不采用</td><td>无可用的公开接口</td></tr><tr><td>脚本直接爬取</td><td>请求页面后解析</td><td>不采用</td><td>验证不可行：App / 小程序无可解析的页面结构</td></tr><tr><td>接口抓包</td><td>分析小程序请求，读取返回 JSON 中的价格字段</td><td>主方案</td><td>数据准确、成本低、速度快</td></tr><tr><td>自动化 + OCR</td><td>Appium 模拟浏览，截屏后 OCR 识别</td><td>备用方案</td><td>不依赖接口；接口变更或被风控时切换</td></tr></tbody></table></div>
+<h4>3. 采集任务</h4>
+<h5>3.1 任务配置</h5>
+<div class="tbl"><table><thead><tr><th>字段</th><th>类型</th><th>必填</th><th>说明</th></tr></thead><tbody><tr><td>task_name</td><td>string</td><td>是</td><td>任务名称</td></tr><tr><td>platform</td><td>enum</td><td>是</td><td>app / mini_program</td></tr><tr><td>category_list</td><td>string[]</td><td>是</td><td>目标分类，按顺序采集</td></tr><tr><td>schedule</td><td>cron</td><td>是</td><td>执行周期，如每月 1 日、15 日</td></tr><tr><td>mode</td><td>enum</td><td>是</td><td>api（抓包）/ ocr；默认 api，失败时按 3.3 规则自动切换</td></tr><tr><td>max_retry</td><td>int</td><td>否</td><td>单分类最大重试次数，默认 3</td></tr></tbody></table></div>
+<h5>3.2 任务状态</h5>
+<div class="tbl"><table><thead><tr><th>状态</th><th>进入条件</th><th>下一状态</th></tr></thead><tbody><tr><td>待执行</td><td>到达 schedule 时间</td><td>执行中</td></tr><tr><td>执行中</td><td>任务启动且登录态有效</td><td>成功 / 部分失败 / 失败</td></tr><tr><td>成功</td><td>全部分类采集完成</td><td>—</td></tr><tr><td>部分失败</td><td>至少 1 个分类超过重试次数仍失败</td><td>可手动重跑失败分类</td></tr><tr><td>失败</td><td>登录态失效，或全部分类失败</td><td>人工处理后重跑</td></tr></tbody></table></div>
+<h5>3.3 主备切换规则</h5>
+<ul><li>默认 mode = api。同一分类连续 3 次接口请求失败，或返回字段缺少价格，该分类切换为 ocr 继续采集。</li><li>切换记录写入任务日志（分类、时间、原因），任务结束后提示技术人员检查接口。</li><li>每条结果记录 source = api / ocr，便于后续抽检 OCR 数据。</li></ul>
+<h4>4. 采集结果</h4>
+<div class="tbl"><table><thead><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td>sku_key</td><td>string</td><td>唯一键 = 商品名称 + 规格；同一任务内重复则跳过</td></tr><tr><td>product_name</td><td>string</td><td>商品名称</td></tr><tr><td>brand</td><td>string</td><td>品牌，可为空</td></tr><tr><td>spec</td><td>string</td><td>规格</td></tr><tr><td>category</td><td>string</td><td>所属分类</td></tr><tr><td>price</td><td>decimal(10,2)</td><td>原价</td></tr><tr><td>member_price</td><td>decimal(10,2)</td><td>会员价，无会员价时为空</td></tr><tr><td>source</td><td>enum</td><td>api / ocr</td></tr><tr><td>collected_at</td><td>datetime</td><td>采集时间</td></tr><tr><td>task_id</td><td>string</td><td>所属任务</td></tr></tbody></table></div>
+<ul><li>原价与会员价必须在同一次采集中写入，避免二次补采。</li><li>历史价格按 task_id 保留，不覆盖，用于价格趋势分析。</li><li>导出：按任务导出 Excel，列同上表。</li></ul>
+<h4>5. OCR 备用方案的执行规则</h4>
+<h5>5.1 页面初始化</h5>
+<ul><li>启动后检测登录态；失效则任务置为“失败”并通知人工登录。</li><li>检测首页弹窗（广告、新人礼包、优惠券、会员推荐）：先按规则库点击固定位置的关闭按钮；未命中则 OCR 识别“关闭 / 跳过 / ×”后点击；仍失败则重新识别一次，再失败记异常。</li></ul>
+<h5>5.2 分类定位</h5>
+<ul><li>不使用固定坐标：OCR 识别分类栏文字 → 与 category_list 匹配 → 点击匹配区域中心。</li><li>当前屏未找到：横向滑动分类栏后重新识别，最多 5 次；仍未找到则记异常 E03，进入下一分类。</li><li>分类别名表：如“米面粮油 / 粮油 / 粮油食品”映射同一分类，降低识别误差。</li></ul>
+<h5>5.3 截图与识别时机</h5>
+<ul><li>触发条件：首次进入列表；一次滑动结束且页面停止滚动；商品加载完成（等待 1–2 秒）。不按固定时间间隔截图。</li><li>截图只在内存中处理，识别后释放，不写入相册。</li><li>OCR 输出全部文字，由解析规则提取名称、规格、原价、会员价，过滤促销和满减文案。</li><li>到底判断：连续 3 次滑动后首个商品不变，执行一次长滑；长滑后仍无变化，判定该分类采集完成。</li></ul>
+<h5>5.4 浏览行为参数</h5>
+<div class="tbl"><table><thead><tr><th>参数</th><th>取值</th></tr></thead><tbody><tr><td>进入方式</td><td>按分类顺序进入，不使用搜索</td></tr><tr><td>滑动后停留</td><td>随机 0.5–2 秒</td></tr><tr><td>滑动距离</td><td>随机，长短交替，不使用固定像素</td></tr><tr><td>分类之间</td><td>随机等待</td></tr><tr><td>页面异常</td><td>先刷新再继续，不直接重启任务</td></tr></tbody></table></div>
+<h4>6. 异常与错误码</h4>
+<div class="tbl"><table><thead><tr><th>错误码</th><th>场景</th><th>处理</th></tr></thead><tbody><tr><td>E01</td><td>页面加载失败</td><td>刷新，最多 3 次</td></tr><tr><td>E02</td><td>网络异常</td><td>重试 3 次</td></tr><tr><td>E03</td><td>目标分类未找到</td><td>记录后跳过该分类</td></tr><tr><td>E04</td><td>商品信息为空</td><td>重新采集当前屏</td></tr><tr><td>E05</td><td>分类采集失败</td><td>保存进度（已采到的最后一个 sku_key），下次从断点继续</td></tr><tr><td>E06</td><td>登录态失效</td><td>任务失败，通知人工登录</td></tr></tbody></table></div>
+<h4>7. 技术选型参考</h4>
+<div class="tbl"><table><thead><tr><th>模块</th><th>技术</th></tr></thead><tbody><tr><td>移动端自动化</td><td>Appium + UiAutomator2</td></tr><tr><td>小程序自动化</td><td>Appium + 微信客户端</td></tr><tr><td>抓包分析</td><td>Charles、Reqable</td></tr><tr><td>OCR</td><td>PaddleOCR</td></tr></tbody></table></div>
+</article></div>
+</div>
+
+</section>
+
+<section class="view" id="v-xiaoban" data-view="xiaoban">
+  <div class="phead">
+    <span class="eyebrow">Project · 国创赛</span>
+    <h2>孝伴 · 失能老人智慧陪护平台</h2>
+    <p class="lead">大学生志愿者去养老院陪护失能老人，但每次陪护没有记录，老人的状态变化看不见，志愿者也缺少持续参与的动力。孝伴用一次陪护记录把三件事连起来：志愿者现场录入，养老院看到趋势，下一次陪护有建议。</p>
+    <div class="kv"><span><b>角色</b>产品经理（独立完成双端设计）</span><span><b>时间</b>2026.04–2026.07</span><span><b>成果</b>3 家养老院、5 位管理者和 30 位志愿者参与测试 · 国创赛校赛铜奖</span></div>
+  </div>
+
+  <div class="sec"><h3>一次陪护的数据怎么流动</h3>
+    <ol class="chain"><li><span>志愿者查找老人</span></li><li><span>记录活动与备注</span></li><li><span>Barthel / MMSE 量表评估</span></li><li><span>管理端汇总趋势、标记异常</span></li><li><span>AI 给出下次陪护建议</span></li></ol>
+  </div>
+
+  <div class="sec"><h3>我做了什么</h3>
+    <div class="did">
+      <div><h4>需求调研与角色划分</h4><p>访谈养老院管理者和志愿者，确定“管理者 + 志愿者”双边角色，梳理从找到老人到提交记录的业务闭环。</p></div>
+      <div><h4>用专业量表代替主观描述</h4><p>志愿者大多不是护理专业。引入 Barthel 指数（日常生活能力，10 项共 100 分）和 MMSE（认知，30 分），把“老人今天状态还行”变成可以比较的分数，管理端才能画趋势、发现下降。</p></div>
+      <div><h4>双端按场景分工</h4><ul><li><b>志愿者端（小程序）</b>：只做现场要做的事，查老人、录记录、看建议；找不到老人时引导新建档案，不卡住流程。</li><li><b>管理端（PC）</b>：看全院数据、管理老人档案、追溯每一次服务和记录人。</li></ul></div>
+      <div><h4>异常预警与激励闭环</h4><ul><li>评分连续下降的老人自动标为“需关注”，出现在管理者首页。</li><li>服务时长统计 + 电子证书进度条，给志愿者持续参与的理由。</li></ul></div>
+    </div>
+  </div>
+
+  <div class="sec"><h3>管理端原型 <span class="eyebrow">PC</span></h3><div class="proto" id="p-xba" data-kind="desk">
+  <div class="stage"><div class="screen"><iframe title="可交互原型" data-src="proto/xiaoban/admin.html"></iframe></div></div>
+</div></div>
+  <div class="sec"><h3>志愿者端原型 <span class="eyebrow">小程序</span></h3><div class="proto" id="p-xbv" data-kind="phone">
+  <div class="stage"><div class="screen"><iframe title="可交互原型" data-src="proto/xiaoban/volunteer.html"></iframe></div></div>
+</div>
+    <p class="hint-note">作品集重制版：原型最初用墨刀完成（双端 11 个画布），这里重新整理了视觉和交互，量表题目按标准 Barthel / MMSE 补全，数据均为虚构。</p>
+  </div>
+</section>
+
+</div></main>
+</div>
+
+<script>
+(function(){
+  var views=[].slice.call(document.querySelectorAll('.view'));
+  var links=[].slice.call(document.querySelectorAll('.nav a'));
+  var DESIGN={desk:1440,jg:1440,phone:375};
+  var HEIGHT={desk:860,jg:860,phone:760};
+  function fit(p){
+    var kind=p.dataset.kind, w=DESIGN[kind], h=HEIGHT[kind];
+    var stage=p.querySelector('.stage'); if(!stage.clientWidth) return; var screen=p.querySelector('.screen'), fr=p.querySelector('iframe');
+    var cs=getComputedStyle(stage), avail=stage.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+    var border=kind==='phone'?16:0;
+    var s=Math.min(1,(avail-border)/w);
+    fr.style.width=w+'px'; fr.style.height=h+'px'; fr.style.transform='scale('+s+')';
+    screen.style.width=(w*s+border)+'px'; screen.style.height=(h*s+border)+'px';
+  }
+  function load(p){var fr=p.querySelector('iframe'); if(!fr.getAttribute('src')) fr.setAttribute('src',fr.dataset.src); fit(p);}
+  var subs=[].slice.call(document.querySelectorAll('.sub'));
+  var stabs=[].slice.call(document.querySelectorAll('[data-s]'));
+  function show(){
+    var id=(location.hash||'#home').slice(1), sub=null;
+    if(id.indexOf('intern')===0){sub=id.split('-')[1]||'pc'; if(!document.getElementById('s-'+sub)) sub='pc'; id='intern';}
+    if(!document.getElementById('v-'+id)) id='home';
+    views.forEach(function(v){v.classList.toggle('on',v.dataset.view===id);});
+    links.forEach(function(a){if(a.dataset.v) a.classList.toggle('on',a.dataset.v===id);});
+    subs.forEach(function(x){x.classList.toggle('on',x.dataset.sub===sub);});
+    stabs.forEach(function(a){a.classList.toggle('on',a.dataset.s===sub);});
+    var cur=sub?document.getElementById('s-'+sub):document.getElementById('v-'+id);
+    [].forEach.call(cur.querySelectorAll('.proto'),load);
+    var keep=sub&&window.__lastView==='intern';
+    window.__lastView=id;
+    if(!keep) window.scrollTo(0,0);
+  }
+  [].forEach.call(document.querySelectorAll('.proto'),function(p){
+    p.addEventListener('click',function(e){
+      var b=e.target.closest('.vtab'); if(!b) return;
+      [].forEach.call(p.querySelectorAll('.vtab'),function(x){x.classList.toggle('on',x===b);});
+      p.querySelector('iframe').setAttribute('src',b.dataset.src);
+    });
+  });
+  window.addEventListener('hashchange',show);
+  window.addEventListener('resize',function(){[].forEach.call(document.querySelectorAll('.view.on .proto'),fit);});
+  show();
+})();
+</script>
+
+</body>
+</html>
