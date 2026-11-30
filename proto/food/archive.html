@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新增特色生鲜食材档案</title>
+    <style>
+        :root {
+            --primary: #00B42A; /* 改用生鲜行业常用的绿色主题 */
+            --primary-hover: #23C343;
+            --text-main: #1D2129;
+            --text-regular: #4E5969;
+            --border: #E5E6EB;
+            --bg-page: #F7F8FA;
+            --danger: #F53F3F;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "PingFang SC", "Microsoft YaHei", sans-serif; }
+        
+        body { background-color: var(--bg-page); padding: 20px; color: var(--text-main); }
+        
+        .form-container { max-width: 1200px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.03); }
+        
+        .section-title { font-size: 16px; font-weight: 600; padding-bottom: 12px; margin-bottom: 24px; border-bottom: 1px solid var(--border); display: flex; align-items: center; color: #1D2129; }
+        .section-title::before { content: ''; display: inline-block; width: 4px; height: 16px; background-color: var(--primary); margin-right: 10px; border-radius: 2px; }
+
+        /* 栅格表单 */
+        .form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px 32px; margin-bottom: 40px; }
+        .form-item { display: flex; align-items: center; font-size: 14px; }
+        .form-item.full-width { grid-column: span 3; }
+        .form-item.two-col { grid-column: span 2; }
+        
+        /* 标签 */
+        .form-label { width: 100px; text-align: right; margin-right: 16px; color: var(--text-regular); flex-shrink: 0; }
+        .required::before { content: '*'; color: var(--danger); margin-right: 4px; }
+        
+        /* 输入控件 */
+        .form-control, .form-select { flex: 1; height: 34px; border: 1px solid var(--border); border-radius: 4px; padding: 0 12px; outline: none; transition: all 0.2s; color: var(--text-main); background: #fff; }
+        .form-control:focus, .form-select:focus { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(0, 180, 42, 0.1); }
+        .form-control:disabled { background-color: #F2F3F5; color: #86909C; cursor: not-allowed; }
+        
+        /* 单选组组合 */
+        .radio-group { display: flex; gap: 20px; align-items: center; flex: 1; }
+        .radio-item { display: flex; align-items: center; gap: 6px; cursor: pointer; color: var(--text-regular); }
+        .radio-item input[type="radio"] { cursor: pointer; accent-color: var(--primary); }
+
+        /* 复合输入框 (数值+单位组合) */
+        .input-group { display: flex; flex: 1; }
+        .input-group input { flex: 1; border: 1px solid var(--border); border-right: none; border-radius: 4px 0 0 4px; padding: 0 12px; height: 34px; outline: none; }
+        .input-group select { width: 70px; border: 1px solid var(--border); border-radius: 0 4px 4px 0; background-color: #F7F8FA; height: 34px; }
+        .input-group input:focus { border-color: var(--primary); }
+
+        /* 多级联动下拉框 (省市县) */
+        .cascader { display: flex; gap: 8px; flex: 1; }
+        .cascader select { flex: 1; height: 34px; border: 1px solid var(--border); border-radius: 4px; padding: 0 8px; }
+
+        /* 资质上传区 */
+        .upload-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding-left: 116px; }
+        .upload-card { border: 1px dashed #C9CDD4; border-radius: 6px; height: 110px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #86909C; cursor: pointer; font-size: 13px; gap: 8px; background-color: #FAFAFB; transition: all 0.2s; }
+        .upload-card:hover { border-color: var(--primary); color: var(--primary); background-color: #F2FDF4; }
+        .upload-icon { font-size: 24px; font-weight: 300; }
+
+        .footer-actions { text-align: center; margin-top: 20px; padding-top: 24px; border-top: 1px solid var(--border); }
+        .btn { padding: 8px 24px; border-radius: 4px; font-size: 14px; cursor: pointer; border: 1px solid var(--border); background: #fff; margin: 0 12px; transition: all 0.2s; }
+        .btn:hover { background: #F2F3F5; }
+        .btn-primary { background-color: var(--primary); color: #fff; border-color: var(--primary); }
+        .btn-primary:hover { background-color: var(--primary-hover); border-color: var(--primary-hover); }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    
+    <!-- Section 1: 农产品基础与溯源 -->
+    <div class="section-title">特色生鲜基础信息</div>
+    <div class="form-grid">
+        <div class="form-item">
+            <span class="form-label required">食材名称</span>
+            <input type="text" class="form-control" value="蒲江耙耙柑 (春见)">
+        </div>
+        <div class="form-item">
+            <span class="form-label required">内部SKU</span>
+            <input type="text" class="form-control" value="AGR-202303-001" disabled>
+        </div>
+        <div class="form-item">
+            <span class="form-label required">产品类目</span>
+            <select class="form-select">
+                <option>蔬菜水果 - 新鲜水果 - 柑橘类</option>
+            </select>
+        </div>
+        
+        <div class="form-item two-col">
+            <span class="form-label required">核心产地</span>
+            <div class="cascader">
+                <select><option>四川省</option></select>
+                <select><option>成都市</option></select>
+                <select><option>蒲江县</option></select>
+            </div>
+        </div>
+        <div class="form-item">
+            <span class="form-label">地标认证号</span>
+            <input type="text" class="form-control" placeholder="如：AGRI-2015-0219">
+        </div>
+
+        <div class="form-item">
+            <span class="form-label required">应季月份</span>
+            <div class="cascader">
+                <select><option>2月 (初上市)</option></select>
+                <select><option>3月 (旺季)</option></select>
+            </div>
+        </div>
+        <div class="form-item two-col">
+            <span class="form-label required">上市状态</span>
+            <div class="radio-group">
+                <label class="radio-item"><input type="radio" name="status"> 未上市</label>
+                <label class="radio-item"><input type="radio" name="status"> 少量采摘</label>
+                <label class="radio-item"><input type="radio" name="status" checked> 大批集中上市</label>
+                <label class="radio-item"><input type="radio" name="status"> 下市</label>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 2: 供应链与仓储核算 -->
+    <div class="section-title">仓储与核算规则</div>
+    <div class="form-grid">
+        <div class="form-item">
+            <span class="form-label required">计价方式</span>
+            <div class="radio-group">
+                <label class="radio-item"><input type="radio" name="measure" checked> 称重</label>
+                <label class="radio-item"><input type="radio" name="measure"> 计件 (礼盒)</label>
+            </div>
+        </div>
+        <div class="form-item">
+            <span class="form-label required">基本单位</span>
+            <select class="form-select">
+                <option>斤</option>
+                <option>公斤 (KG)</option>
+                <option>件 (标准筐)</option>
+            </select>
+        </div>
+        <div class="form-item">
+            <span class="form-label required">预估损耗率</span>
+            <div class="input-group">
+                <input type="number" value="3.5">
+                <select disabled><option>%</option></select>
+            </div>
+        </div>
+
+        <div class="form-item">
+            <span class="form-label required">储运条件</span>
+            <div class="radio-group">
+                <label class="radio-item"><input type="radio" name="storage"> 冷链 (0-4℃)</label>
+                <label class="radio-item"><input type="radio" name="storage" checked> 常温通风</label>
+            </div>
+        </div>
+        <div class="form-item">
+            <span class="form-label required">参考保质期</span>
+            <div class="input-group">
+                <input type="number" value="15">
+                <select><option>天</option></select>
+            </div>
+        </div>
+        <div class="form-item">
+            <span class="form-label required">商品税率</span>
+            <select class="form-select">
+                <option>免税 (自产农产品)</option>
+                <option selected>9% (初级农产品)</option>
+                <option>13% (深加工)</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Section 3: 供应商与溯源资质 -->
+    <div class="section-title">基地/合作社资质</div>
+    <div class="form-grid" style="margin-bottom: 20px;">
+        <div class="form-item two-col">
+            <span class="form-label required">供应商名称</span>
+            <input type="text" class="form-control" value="蒲江县绿源果业专业合作社">
+        </div>
+        <div class="form-item">
+            <span style="font-size: 13px; color: var(--primary); cursor: pointer;">🔍 OCR 智能识别执照录入</span>
+        </div>
+    </div>
+
+    <div class="upload-grid">
+        <div class="upload-card">
+            <span class="upload-icon">+</span>
+            <span>合作社营业执照</span>
+        </div>
+        <div class="upload-card">
+            <span class="upload-icon">+</span>
+            <span>农产品地理标志证书</span>
+        </div>
+        <div class="upload-card">
+            <span class="upload-icon">+</span>
+            <span>近期农残检测报告</span>
+        </div>
+        <div class="upload-card">
+            <span class="upload-icon">+</span>
+            <span>基地实拍图 (选填)</span>
+        </div>
+    </div>
+
+    <!-- 底部操作 -->
+    <div class="footer-actions">
+        <button class="btn">取消返回</button>
+        <button class="btn btn-primary">保存生鲜档案</button>
+    </div>
+</div>
+
+</body>
+</html>

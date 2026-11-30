@@ -1,0 +1,164 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>课程负责人端 - AI 辅助教学与工程认证系统</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-allowed-roles="leader" data-page="leader">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><button class="brand-mark avatar-link" data-view-group="leader" data-view-target="profile" title="个人中心">L</button><div><strong>课程负责人端</strong><br><span>大纲、OBE、归档</span></div></div>
+      <div class="nav-section">负责人功能</div>
+      <nav class="nav-tree">
+        <button class="nav-leaf active" data-view-group="leader" data-view-target="home">首页</button>
+        <button class="nav-leaf" data-view-group="leader" data-view-target="profile">个人中心</button>
+        <button class="nav-leaf" data-view-group="leader" data-view-target="notices">消息通知</button>
+        <button class="nav-leaf" data-view-group="leader" data-view-target="outline">课程大纲</button>
+        <button class="nav-leaf" data-view-group="leader" data-view-target="obe">OBE 认证</button>
+        <button class="nav-leaf" data-view-group="leader" data-view-target="improve">教学质量改进</button>
+        <button class="nav-leaf" data-view-group="leader" data-view-target="support">帮助与反馈</button>
+      </nav>
+    </aside>
+    <main class="main">
+      <div class="notice-bar" data-notice-bar>
+        <div class="notice-bar-viewport"><div class="notice-bar-track" data-notice-bar-track><span class="notice-bar-item">【大纲】CO2 映射等待确认 · 今天 09:00 · AI 解析后需负责人确认</span><span class="notice-bar-item">【OBE】期中试卷分析报告已生成 · 1 小时前 · 小题得分和知识点得分已汇总</span><span class="notice-bar-item">【归档】认证材料包 5/7 · 昨天 · 还需补齐改进方案和归档记录</span></div></div>
+        <button class="notice-bar-more" type="button" data-view-group="leader" data-view-target="notices">查看全部</button>
+      </div>
+      <header class="topbar app-header"><div class="topbar-actions user-menu"><span class="role-badge" data-current-role>课程负责人</span><span class="topbar-user" data-current-user>小红</span><button class="notification-btn has-unread" data-view-group="leader" data-view-target="notices" title="消息通知"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></button><button class="btn ghost" data-logout>退出登录</button></div></header>
+      <section class="content">
+                <section class="view active" data-view-group="leader" data-view="home">
+          <div class="subpage-title"><div><h2>课程负责人工作台</h2><p>上午好，小红 · 当前共有 4 项课程治理事项待确认</p></div><span class="status-pill">2026-2027学年 第一学期</span></div>
+          <div class="section-stack">
+            <div class="module-block"><h3>待确认事项</h3><div class="grid cols-4"><button class="metric-card function-card" data-open-view="leader:outline"><span class="risk mid">大纲映射</span><div class="metric-value">2</div><p>CO 与知识点待确认</p></button><button class="metric-card function-card" data-open-view="leader:obe" data-panel-group="leader-obe" data-panel-target="obe-analysis-panel"><span class="risk mid">OBE 报告</span><div class="metric-value">1</div><p>试卷分析已生成</p></button><button class="metric-card function-card" data-open-view="leader:improve"><span class="risk high">未达成 CO</span><div class="metric-value">1</div><p>CO2 待改进</p></button><button class="metric-card function-card" data-open-view="leader:obe" data-panel-group="leader-obe" data-panel-target="obe-archive-panel"><span class="tag">认证材料</span><div class="metric-value">5/7</div><p>还需补齐</p></button></div></div>
+            <div class="module-block"><h3>近期负责事项</h3><div class="table-wrap"><table><thead><tr><th>课程</th><th>事项</th><th>信息</th><th>状态</th><th>操作</th></tr></thead><tbody><tr><td>数据库原理</td><td>CO2 映射确认</td><td>AI 解析后需负责人确认</td><td><span class="risk mid">待确认</span></td><td><button class="btn" data-open-view="leader:outline">确认</button></td></tr><tr><td>数据库原理</td><td>期中试卷分析报告</td><td>小题得分和知识点得分已汇总</td><td><span class="risk mid">待确认</span></td><td><button class="btn ghost" data-open-view="leader:obe" data-panel-group="leader-obe" data-panel-target="obe-analysis-panel">查看报告</button></td></tr><tr><td>数据库原理</td><td>认证材料包补齐</td><td>当前 5/7，缺改进方案和归档记录</td><td><span class="tag">待补齐</span></td><td><button class="btn ghost" data-open-view="leader:obe" data-panel-group="leader-obe" data-panel-target="obe-archive-panel">补齐</button></td></tr><tr><td>数据库原理</td><td>CO2 持续改进方案</td><td>达成度 66%，低于目标值</td><td><span class="risk high">需改进</span></td><td><button class="btn ghost" data-open-view="leader:improve">处理</button></td></tr></tbody></table></div></div>
+            <div class="module-block"><h3>负责课程</h3><div class="grid cols-1"><div class="feature-card"><span class="status-pill">进行中</span><h3>数据库原理及应用</h3><p>教师 4 人 · 学生 86 人 · OBE 汇总中</p><div class="action-bar"><button class="btn ghost" data-open-view="leader:outline">进入课程</button></div></div></div></div>
+            <div class="module-block"><h3>CO 达成概况</h3><div class="chart-bars"><div class="bar-row"><span>CO2</span><div class="bar" data-bar="66"></div><strong>66%</strong></div><div class="bar-row"><span>CO3</span><div class="bar" data-bar="78"></div><strong>78%</strong></div><div class="bar-row"><span>CO4</span><div class="bar" data-bar="82"></div><strong>82%</strong></div></div><div class="action-bar"><button class="btn ghost" data-open-view="leader:obe">查看达成表</button><button class="btn secondary" data-open-view="leader:improve">持续改进</button></div></div>
+          </div>
+        </section>
+
+
+<section class="view" data-view-group="leader" data-view="outline">
+          <div class="subpage-title"><div><h2>课程大纲</h2></div></div>
+          <div class="section-stack">
+            <div class="inline-panel active" data-panel-group="leader-outline" data-panel="outline-main">
+              <div class="module-block"><h3>待办总览</h3><div class="table-wrap"><table><thead><tr><th>待办</th><th>来源</th><th>状态</th><th>操作</th></tr></thead><tbody><tr><td>CO2 映射确认</td><td>大纲 AI 解析</td><td><span class="risk mid">待确认</span></td><td><button class="btn ghost" data-detail="leader-confirm">确认</button></td></tr><tr><td>OBE 报告确认</td><td>评阅汇总</td><td><span class="risk mid">待确认</span></td><td><button class="btn ghost" data-open-view="leader:obe">查看详情</button></td></tr><tr><td>证据归档</td><td>工程认证</td><td><span class="tag">5/7</span></td><td><button class="btn ghost" data-open-view="leader:obe">归档</button></td></tr></tbody></table></div></div>
+              <div class="module-block"><h3>课程创建</h3><div class="field-list"><div class="field-row"><span class="field-label">课程名称</span><span class="field-box">数据库原理及应用</span></div><div class="field-row"><span class="field-label">课程代码</span><span class="field-box">DB-2026-FALL</span></div><div class="field-row"><span class="field-label">学期</span><span class="field-box">2026 秋</span></div><div class="field-row"><span class="field-label">负责人</span><span class="field-box">小红</span></div><div class="field-row"><span class="field-label">状态</span><span class="field-box" id="courseStatus">草稿</span></div></div><div class="action-bar"><button class="btn btn-outline-box" type="button" data-panel-group="leader-outline" data-panel-target="outline-binding">信息绑定</button><button class="btn btn-outline-box" type="button" data-panel-group="leader-outline" data-panel-target="outline-ai">上传大纲与AI解析</button><button class="btn btn-outline-box" type="button" data-panel-group="leader-outline" data-panel-target="outline-mapping">配置</button><button class="btn" data-confirm="#courseStatus" data-done-text="已保存">保存课程</button></div></div>
+            </div>
+            <div class="inline-panel" data-panel-group="leader-outline" data-panel="outline-binding">
+              <div class="panel-toolbar"><div><h3>班级 / 教师 / 助教 / 学生绑定</h3><p>绑定课程班级与教师、助教、学生角色。</p></div><button class="btn ghost" data-panel-group="leader-outline" data-panel-target="outline-main">返回课程大纲</button></div>
+              <div class="table-wrap"><table><thead><tr><th>角色</th><th>姓名</th><th>账号</th><th>权限</th><th>状态</th></tr></thead><tbody><tr><td>普通教师</td><td>教师A</td><td>T2001</td><td>发布 / 评阅 / 成绩确认</td><td><span class="risk low">启用</span></td></tr><tr><td>助教</td><td>小刚</td><td>A2031</td><td>跟踪 / 核对 / 复核准备</td><td><span class="risk low">启用</span></td></tr><tr><td>学生</td><td>86 人</td><td>学校统一导入</td><td>学习 / 提交 / 查看反馈</td><td><span class="risk low">启用</span></td></tr></tbody></table></div>
+            </div>
+            <div class="inline-panel" data-panel-group="leader-outline" data-panel="outline-ai">
+              <div class="panel-toolbar"><div><h3>教学大纲上传与 AI 解析确认</h3><p>上传大纲文件，确认 AI 解析出的 CO 与知识点。</p></div><button class="btn ghost" data-panel-group="leader-outline" data-panel-target="outline-main">返回课程大纲</button></div>
+              <div class="grid cols-3"><div class="feature-card"><span class="status-pill">大纲文件</span><h3>outline-v4.docx</h3><p>已上传</p></div><div class="feature-card"><span class="status-pill">AI 解析</span><h3>CO 4 项</h3><p>知识点 26 个</p></div><div class="feature-card"><span class="status-pill">确认状态</span><h3 id="outlineStatus">待负责人确认</h3><p>确认后进入教学执行</p></div></div><div class="action-bar"><button class="btn secondary" type="button" data-upload-picker>上传文件</button><button class="btn" data-confirm="#outlineStatus" data-done-text="已确认并激活">确认并激活</button></div>
+            </div>
+            <div class="inline-panel" data-panel-group="leader-outline" data-panel="outline-mapping">
+              <div class="panel-toolbar"><div><h3>CO / 知识点 / 思政映射</h3><p>确认 CO、知识点与思政元素的映射关系。</p></div><button class="btn ghost" data-panel-group="leader-outline" data-panel-target="outline-main">返回课程大纲</button></div>
+              <div class="table-wrap"><table><thead><tr><th>CO</th><th>知识点</th><th>题目</th><th>思政元素</th><th>状态</th></tr></thead><tbody><tr><td>CO2</td><td>SQL / 事务</td><td>作业 4、期中 3-4</td><td>数据规范、可靠性</td><td><span class="risk mid">待确认</span></td></tr><tr><td>CO4</td><td>工程调试</td><td>iCoding 项目</td><td>工程责任</td><td><span class="risk low">已确认</span></td></tr></tbody></table></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" data-view-group="leader" data-view="obe">
+          <div class="subpage-title"><div><h2>OBE 认证</h2></div></div>
+          <div class="section-stack">
+            <div class="function-grid">
+              <button class="function-card active" data-panel-group="leader-obe" data-panel-target="obe-co-panel"><h3>CO 达成确认</h3><p>查看 CO 达成结果并负责人确认。</p><span class="card-meta"><span class="risk mid">待确认</span><span>确认</span></span></button>
+              <button class="function-card" data-panel-group="leader-obe" data-panel-target="obe-analysis-panel"><h3>试卷分析报告</h3><p>小题得分、知识点得分、未达成原因。</p><span class="card-meta"><span class="tag">报告</span><span>查看详情</span></span></button>
+              <button class="function-card" data-panel-group="leader-obe" data-panel-target="obe-archive-panel"><h3>工程认证材料</h3><p>证据清单、归档、导出材料包。</p><span class="card-meta"><span class="tag">5/7</span><span>查看详情</span></span></button>
+            </div>
+            <div class="inline-panel active" data-panel-group="leader-obe" data-panel="obe-co-panel"><div class="panel-toolbar"><div><h3>CO 达成确认</h3><p>查看教师确认后的课程汇总达成度，确认后写入认证材料。</p></div><button class="btn" data-panel-group="leader-obe" data-panel-target="obe-archive-panel">查看归档</button></div><div class="grid cols-4"><div class="metric-card"><span class="tag">CO1</span><div class="metric-value">78%</div></div><div class="metric-card"><span class="risk mid">CO2</span><div class="metric-value">66%</div></div><div class="metric-card"><span class="tag">CO3</span><div class="metric-value">74%</div></div><div class="metric-card"><span class="risk mid">CO4</span><div class="metric-value">68%</div></div></div><div class="audit-line"><span>证据来源</span><strong>教师确认成绩 / 试卷分析 / 学生诊断汇总</strong></div><div class="audit-line"><span>负责人边界</span><strong>确认课程结论，不修改单题分数</strong></div><div class="action-bar"><button class="btn" data-confirm="#obeStatus" data-done-text="负责人已确认">负责人确认</button><span id="obeStatus" class="muted">待确认</span></div></div>
+            <div class="inline-panel" data-panel-group="leader-obe" data-panel="obe-analysis-panel"><div class="panel-toolbar"><div><h3>试卷分析报告</h3><p>按小题、知识点和 CO 定位未达成原因。</p></div><button class="btn ghost" data-panel-group="leader-obe" data-panel-target="obe-co-panel">返回达成确认</button></div><div class="table-wrap"><table><thead><tr><th>题号</th><th>知识点</th><th>均分</th><th>CO</th><th>结论</th></tr></thead><tbody><tr><td>3</td><td>SQL 聚合</td><td>60%</td><td>CO2</td><td><span class="risk mid">未达成预警</span></td></tr><tr><td>4</td><td>事务隔离</td><td>58%</td><td>CO2</td><td><span class="risk mid">需改进</span></td></tr></tbody></table></div></div>
+            <div class="inline-panel" data-panel-group="leader-obe" data-panel="obe-archive-panel"><div class="panel-toolbar"><div><h3>工程认证材料 / 证据归档</h3><p>确认成绩快照、CO 达成表和改进方案。</p></div><button class="btn ghost" data-panel-group="leader-obe" data-panel-target="obe-analysis-panel">返回分析报告</button></div><div class="table-wrap"><table><thead><tr><th>材料</th><th>文件</th><th>状态</th><th>操作</th></tr></thead><tbody><tr><td>成绩快照</td><td>grade-snapshot.xlsx</td><td><span class="risk low">已确认</span></td><td><button class="btn ghost" data-detail="obe-export">查看详情</button></td></tr><tr><td>CO 达成表</td><td>obe-co-table.xlsx</td><td><span class="risk mid">待确认</span></td><td><button class="btn ghost" data-detail="obe-export">确认</button></td></tr><tr><td>改进方案</td><td>course-improve.md</td><td><span class="tag">草稿</span></td><td><button class="btn ghost" data-open-view="leader:improve">编辑</button></td></tr></tbody></table></div></div>
+          </div>
+        </section>
+
+        <section class="view" data-view-group="leader" data-view="improve">
+          <div class="subpage-title"><div><h2>持续改进</h2></div></div>
+          <div class="section-stack">
+            <div class="module-block"><h3>业务概览</h3><div class="grid cols-3"><div class="feature-card"><span class="status-pill">未达成</span><h3>CO2 / CO4</h3><p>聚合查询和工程实践需改进。</p></div><div class="feature-card"><span class="status-pill">改进方案</span><h3>草案</h3><p>课堂、作业和资料同步调整。</p></div><div class="feature-card"><span class="status-pill">下一轮修订</span><h3>V4.1</h3><p>进入大纲修订。</p></div></div></div>
+            <div class="module-block"><h3>未达成原因</h3><div class="grid cols-3"><div class="feature-card"><span class="status-pill">CO2</span><h3>SQL 聚合</h3><p>HAVING 使用错误集中</p></div><div class="feature-card"><span class="status-pill">事务</span><h3>隔离级别</h3><p>案例迁移能力不足</p></div><div class="feature-card"><span class="status-pill">工程实践</span><h3>测试不足</h3><p>边界样例覆盖不全</p></div></div></div>
+            <div class="module-block"><h3>改进方案</h3><div class="audit-line"><span>课堂</span><strong>增加聚合查询案例课</strong></div><div class="audit-line"><span>作业</span><strong>新增边界样例测试</strong></div><div class="audit-line"><span>资料</span><strong>更新复习清单与思维导图</strong></div><div class="action-bar"><button class="btn" data-confirm="#improveStatus" data-done-text="负责人已确认">确认改进方案</button><span id="improveStatus" class="muted">草案</span></div></div>
+            <div class="module-block"><h3>下一轮教学调整 / 大纲修订</h3><div class="table-wrap"><table><thead><tr><th>调整项</th><th>版本</th><th>状态</th></tr></thead><tbody><tr><td>SQL 聚合课时 +1</td><td>V4.1</td><td><span class="tag">草稿</span></td></tr><tr><td>iCoding 边界用例扩充</td><td>V4.1</td><td><span class="risk mid">待确认</span></td></tr></tbody></table></div></div>
+          </div>
+        </section>
+                        <section class="view" data-view-group="leader" data-view="profile">
+          <div class="subpage-title"><div><h2>个人中心</h2></div></div>
+          <div class="section-stack profile-page">
+            <div class="module-block profile-header">
+              <div class="profile-avatar-wrap">
+                <button class="profile-avatar-btn" data-avatar-toggle type="button" aria-label="头像操作"><span class="brand-mark profile-avatar">红</span></button>
+                <div class="avatar-menu" data-avatar-menu hidden><button type="button" data-avatar-action="view">查看头像</button><button type="button" data-avatar-action="edit">修改头像</button></div>
+              </div>
+              <div><div class="profile-name-row"><h3>小红</h3><button class="profile-nickname" type="button" data-nickname-edit data-nickname="红红" title="点击修改昵称">昵称：红红</button></div><div class="status-strip"><span>账号 T1007</span><span>角色 课程负责人</span><span>计算机与软件学院</span></div></div>
+            </div>
+            <div class="profile-security-cards">
+              <button class="profile-security-card" type="button" data-account-modal="email" data-current="huch@school.edu.cn" data-new="huch2026@school.edu.cn" data-code="638912"><h3>邮箱绑定与修改</h3><p>huch@school.edu.cn</p></button>
+              <button class="profile-security-card" type="button" data-account-modal="phone" data-current="139****1007" data-new="13900001007" data-code="8264"><h3>电话号码绑定与修改</h3><p>139****1007</p></button>
+              <button class="profile-security-card" type="button" data-account-modal="password"><h3>密码修改</h3><p class="password-hint">点击查看密码</p></button>
+            </div>
+          </div>
+        </section>
+
+                        <section class="view" data-view-group="leader" data-view="notices">
+          <div class="subpage-title"><div><h2>消息通知</h2></div></div>
+          <div class="notice-layout">
+            <aside class="notice-filter">
+              <button class="active" data-panel-group="leader-notice" data-panel-target="notice-all">全部通知 <span>14</span></button>
+              <button data-panel-group="leader-notice" data-panel-target="notice-homework">作业 <span>5</span></button>
+              <button data-panel-group="leader-notice" data-panel-target="notice-test">测评 <span>3</span></button>
+              <button data-panel-group="leader-notice" data-panel-target="notice-review">批阅结果 <span>4</span></button>
+              <button data-panel-group="leader-notice" data-panel-target="notice-system">系统 <span>2</span></button>
+            </aside>
+            <div class="notice-main">
+              <div class="notice-toolbar"><div class="notice-unread-header"><button class="unread-toggle" data-unread-toggle type="button"><span class="unread-dot" data-unread-dot></span><strong>未读</strong></button><span class="notice-unread-detail" data-unread-detail>1 条作业通知 · 2 条测评通知 · 1 条系统通知</span></div><button class="btn ghost" data-mark-all-read type="button">全部标为已读</button></div>
+              <div class="unread-panel" data-unread-panel hidden></div>
+              <div class="inline-panel active" data-panel-group="leader-notice" data-panel="notice-all"><div class="notice-list"><div class="notice-row"><span class="status-pill">作业</span><div><strong>SQL 作业提交率 82%</strong><p>课程执行数据已汇总。</p></div><div class="notice-meta"><span class="risk low">已读</span><small>今天 09:00</small></div><button class="btn secondary" data-open-view="leader:outline">查看执行</button></div><div class="notice-row"><span class="status-pill">作业</span><div><strong>助教复核包已提交</strong><p>等待普通教师处理异常材料。</p></div><div class="notice-meta"><span class="risk mid">未读</span><small>昨天</small></div><button class="btn ghost" data-open-view="leader:obe">查看</button></div><div class="notice-row"><span class="status-pill">测评</span><div><strong>期中试卷分析报告已生成</strong><p>请确认 CO 达成与未达成原因。</p></div><div class="notice-meta"><span class="risk mid">未读</span><small>今天 08:30</small></div><button class="btn ghost" data-open-view="leader:obe">查看报告</button></div><div class="notice-row"><span class="status-pill">测评</span><div><strong>CO2 达成度 66%</strong><p>低于目标值，需进入持续改进。</p></div><div class="notice-meta"><span class="risk mid">未读</span><small>周一</small></div><button class="btn ghost" data-open-view="leader:improve">去改进</button></div><div class="notice-row"><span class="status-pill">批阅</span><div><strong>教师已确认成绩 62 份</strong><p>OBE 报表草案正在汇总。</p></div><div class="notice-meta"><span class="tag">汇总中</span><small>昨天</small></div><button class="btn ghost" data-open-view="leader:obe">查看</button></div><div class="notice-row"><span class="status-pill">批阅</span><div><strong>OBE 报表草案更新</strong><p>等待负责人确认本轮结论。</p></div><div class="notice-meta"><span class="risk mid">待确认</span><small>周一</small></div><button class="btn ghost" data-open-view="leader:obe">确认</button></div><div class="notice-row"><span class="status-pill">系统</span><div><strong>认证材料包 5/7</strong><p>还需补齐改进方案和归档记录。</p></div><div class="notice-meta"><span class="risk mid">未读</span><small>08-28</small></div><button class="btn ghost" data-open-view="leader:obe">补齐</button></div><div class="notice-row"><span class="status-pill">系统</span><div><strong>账号安全检查正常</strong><p>手机号和邮箱已绑定。</p></div><div class="notice-meta"><span class="risk low">已读</span><small>08-20</small></div><button class="btn secondary" data-open-view="leader:profile">查看</button></div></div></div><div class="inline-panel" data-panel-group="leader-notice" data-panel="notice-homework"><div class="notice-list"><div class="notice-row"><span class="status-pill">作业</span><div><strong>SQL 作业提交率 82%</strong><p>课程执行数据已汇总。</p></div><div class="notice-meta"><span class="risk low">已读</span><small>今天 09:00</small></div><button class="btn secondary" data-open-view="leader:outline">查看执行</button></div><div class="notice-row"><span class="status-pill">作业</span><div><strong>助教复核包已提交</strong><p>等待普通教师处理异常材料。</p></div><div class="notice-meta"><span class="risk mid">未读</span><small>昨天</small></div><button class="btn ghost" data-open-view="leader:obe">查看</button></div></div></div><div class="inline-panel" data-panel-group="leader-notice" data-panel="notice-test"><div class="notice-list"><div class="notice-row"><span class="status-pill">测评</span><div><strong>期中试卷分析报告已生成</strong><p>请确认 CO 达成与未达成原因。</p></div><div class="notice-meta"><span class="risk mid">未读</span><small>今天 08:30</small></div><button class="btn ghost" data-open-view="leader:obe">查看报告</button></div><div class="notice-row"><span class="status-pill">测评</span><div><strong>CO2 达成度 66%</strong><p>低于目标值，需进入持续改进。</p></div><div class="notice-meta"><span class="risk mid">未读</span><small>周一</small></div><button class="btn ghost" data-open-view="leader:improve">去改进</button></div></div></div><div class="inline-panel" data-panel-group="leader-notice" data-panel="notice-review"><div class="notice-list"><div class="notice-row"><span class="status-pill">批阅</span><div><strong>教师已确认成绩 62 份</strong><p>OBE 报表草案正在汇总。</p></div><div class="notice-meta"><span class="tag">汇总中</span><small>昨天</small></div><button class="btn ghost" data-open-view="leader:obe">查看</button></div><div class="notice-row"><span class="status-pill">批阅</span><div><strong>OBE 报表草案更新</strong><p>等待负责人确认本轮结论。</p></div><div class="notice-meta"><span class="risk mid">待确认</span><small>周一</small></div><button class="btn ghost" data-open-view="leader:obe">确认</button></div></div></div><div class="inline-panel" data-panel-group="leader-notice" data-panel="notice-system"><div class="notice-list"><div class="notice-row"><span class="status-pill">系统</span><div><strong>认证材料包 5/7</strong><p>还需补齐改进方案和归档记录。</p></div><div class="notice-meta"><span class="risk mid">未读</span><small>08-28</small></div><button class="btn ghost" data-open-view="leader:obe">补齐</button></div><div class="notice-row"><span class="status-pill">系统</span><div><strong>账号安全检查正常</strong><p>手机号和邮箱已绑定。</p></div><div class="notice-meta"><span class="risk low">已读</span><small>08-20</small></div><button class="btn secondary" data-open-view="leader:profile">查看</button></div></div></div>
+            </div>
+          </div>
+        </section>
+
+                        <section class="view" data-view-group="leader" data-view="support">
+          <div class="subpage-title"><div><h2>帮助与反馈</h2></div></div>
+          <div class="section-stack">
+            <div class="inline-panel active" data-panel-group="leader-support" data-panel="support-guide">
+              <div class="panel-toolbar"><div><h3>帮助中心</h3><p>按课程负责人与认证流程定位大纲、CO、归档问题，仍无法解决时提交反馈工单。</p></div><button class="btn" data-panel-group="leader-support" data-panel-target="support-ticket">提交问题反馈</button></div>
+              <div class="support-layout">
+                <div class="support-list"><div class="support-item"><span class="status-pill">大纲</span><div><strong>大纲确认问题</strong><p>确认 AI 解析后的 CO、知识点和思政映射。</p></div></div><div class="support-item"><span class="status-pill">OBE</span><div><strong>OBE 认证问题</strong><p>查看 CO 达成表、试卷分析报告和证据清单。</p></div></div><div class="support-item"><span class="status-pill">改进</span><div><strong>持续改进方案</strong><p>确认未达成原因并写入下一轮教学调整。</p></div></div><div class="support-item"><span class="status-pill">账号</span><div><strong>账号与通知</strong><p>个人中心可维护手机号与邮箱，消息通知页可查看课程、测评和系统提醒。</p></div></div></div>
+                <aside class="support-side">
+                  <h3>当前支持状态</h3>
+                  <div class="audit-line"><span>服务状态</span><strong>正常</strong></div><div class="audit-line"><span>联系方式</span><strong>139****1007</strong></div><div class="audit-line"><span>处理方式</span><strong>工单反馈</strong></div>
+                  <button class="btn" data-panel-group="leader-support" data-panel-target="support-ticket">提交问题反馈</button>
+                  <div class="support-ai-entry">
+                    <strong>常见问题即时处理</strong>
+                    <p>账号、提交、批阅、通知等常见问题。</p>
+                    <button class="btn ghost" data-panel-group="leader-support" data-panel-target="support-ai-service">进入 AI客服</button>
+                  </div>
+                </aside>
+              </div>
+            </div>
+            <div class="inline-panel" data-panel-group="leader-support" data-panel="support-ticket">
+              <div class="panel-toolbar"><div><h3>反馈工单</h3><p>提交后由系统支持人员处理。</p></div><button class="btn ghost" data-panel-group="leader-support" data-panel-target="support-guide">返回帮助中心</button></div>
+              <div class="form-grid"><label>问题类型<select><option>OBE 报表</option><option>大纲映射</option><option>归档材料</option><option>账号问题</option></select></label><label>联系方式<input value="139****1007"></label><label>问题描述<textarea>CO 达成表证据来源需要重新核对。</textarea></label><label>状态<input id="leaderTicketStatus" value="待提交"></label></div>
+              <div class="action-bar"><button class="btn" data-confirm="#leaderTicketStatus" data-done-text="工单已提交">提交反馈</button></div>
+            </div>
+            <div class="inline-panel" data-panel-group="leader-support" data-panel="support-ai-service">
+              <div class="panel-toolbar"><div><h3>AI客服</h3><p>处理账号、提交、批阅和通知等常见问题。</p></div><button class="btn ghost" data-panel-group="leader-support" data-panel-target="support-guide">返回帮助中心</button></div>
+              <div class="support-chat">
+                <div class="support-quick-list"><button class="btn secondary" data-support-question="大纲确认">大纲确认</button><button class="btn secondary" data-support-question="CO 达成">CO 达成</button><button class="btn secondary" data-support-question="证据归档">证据归档</button><button class="btn secondary" data-support-question="消息通知">消息通知</button></div>
+                <div class="support-chat-log" data-support-log><div class="chat-line ai">你好，我是 AI客服。可以帮你排查大纲确认、CO 达成、证据归档和改进方案类常见问题。</div></div>
+                <div class="inline-field"><input data-support-input value="无法查看通知详情怎么办？"><button class="btn" data-support-send>发送</button></div>
+                <div class="action-bar"><button class="btn ghost" data-panel-group="leader-support" data-panel-target="support-ticket">转为反馈工单</button></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+  <div class="drawer-backdrop"></div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

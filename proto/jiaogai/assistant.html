@@ -1,0 +1,163 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>助教端 - AI 辅助教学与工程认证系统</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-allowed-roles="assistant" data-page="assistant">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><button class="brand-mark avatar-link" data-view-group="assistant" data-view-target="profile" title="个人中心">A</button><div><strong>助教端</strong><br><span>跟踪、核对、准备</span></div></div>
+      <div class="nav-section">助教功能</div>
+      <nav class="nav-tree">
+        <button class="nav-leaf active" data-view-group="assistant" data-view-target="home">首页</button>
+        <button class="nav-leaf" data-view-group="assistant" data-view-target="profile">个人中心</button>
+        <button class="nav-leaf" data-view-group="assistant" data-view-target="notices">消息通知</button>
+        <button class="nav-leaf" data-view-group="assistant" data-view-target="materials">资料协助</button>
+        <button class="nav-leaf" data-view-group="assistant" data-view-target="submissions">提交跟踪</button>
+        <button class="nav-leaf" data-view-group="assistant" data-view-target="review">异常整理</button>
+        <button class="nav-leaf" data-view-group="assistant" data-view-target="support">帮助与反馈</button>
+      </nav>
+    </aside>
+    <main class="main">
+      <div class="notice-bar" data-notice-bar>
+        <div class="notice-bar-viewport"><div class="notice-bar-track" data-notice-bar-track><span class="notice-bar-item">【作业】小红缺少 report.pdf · 10 分钟前 · 需发送补交提醒</span><span class="notice-bar-item">【测评】期中试卷 OCR 低置信待标注 · 1 小时前 · 6 题需标注低置信区域</span><span class="notice-bar-item">【复核】RV-046 复核包待提交 · 昨天 · 24 份材料等待提交教师</span></div></div>
+        <button class="notice-bar-more" type="button" data-view-group="assistant" data-view-target="notices">查看全部</button>
+      </div>
+      <header class="topbar app-header"><div class="topbar-actions user-menu"><span class="role-badge" data-current-role>助教</span><span class="topbar-user" data-current-user>小刚</span><button class="notification-btn has-unread" data-view-group="assistant" data-view-target="notices" title="消息通知"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></button><button class="btn ghost" data-logout>退出登录</button></div></header>
+      <section class="content">
+                <section class="view active" data-view-group="assistant" data-view="home">
+          <div class="subpage-title"><div><h2>助教协作台</h2><p>上午好，小刚 · 当前共有 6 项协作任务待处理</p></div><span class="status-pill">数据库原理及应用 · 软件 2024-3 班</span></div>
+          <div class="section-stack">
+            <div class="module-block"><h3>待处理事项</h3><div class="grid cols-4"><button class="metric-card function-card" data-open-view="assistant:submissions" data-panel-group="assistant-submission" data-panel-target="assistant-check-panel"><span class="risk mid">附件异常</span><div class="metric-value">5</div><p>缺附件或格式异常</p></button><button class="metric-card function-card" data-open-view="assistant:review" data-panel-group="assistant-review" data-panel-target="assistant-ocr-panel"><span class="risk mid">OCR 低置信</span><div class="metric-value">6</div><p>试卷题目待标注</p></button><button class="metric-card function-card" data-open-view="assistant:review"><span class="tag">相似片段</span><div class="metric-value">2</div><p>待补充证据</p></button><button class="metric-card function-card" data-open-view="assistant:review" data-panel-group="assistant-review" data-panel-target="assistant-pack-panel"><span class="risk mid">复核包待提交</span><div class="metric-value">24</div><p>整理后交教师</p></button></div></div>
+            <div class="module-block"><h3>近期协作任务</h3><div class="table-wrap"><table><thead><tr><th>对象</th><th>任务</th><th>信息</th><th>状态</th><th>操作</th></tr></thead><tbody><tr><td>小红</td><td>缺少 report.pdf</td><td>需站内信和短信提醒</td><td><span class="risk mid">待提醒</span></td><td><button class="btn" data-open-view="assistant:submissions">去跟踪</button></td></tr><tr><td>小可</td><td>iCoding 未同步</td><td>在线练习记录需核对</td><td><span class="risk mid">待核对</span></td><td><button class="btn ghost" data-open-view="assistant:submissions">去核对</button></td></tr><tr><td>期中试卷</td><td>6 题 OCR 低置信</td><td>识别完成，需标注低置信区域</td><td><span class="risk mid">待标注</span></td><td><button class="btn ghost" data-open-view="assistant:review" data-panel-group="assistant-review" data-panel-target="assistant-ocr-panel">去标注</button></td></tr><tr><td>RV-046</td><td>复核包整理</td><td>24 份材料等待提交教师</td><td><span class="tag">待提交</span></td><td><button class="btn ghost" data-open-view="assistant:review" data-panel-group="assistant-review" data-panel-target="assistant-pack-panel">整理</button></td></tr></tbody></table></div></div>
+            <div class="module-block"><h3>负责班级</h3><div class="grid cols-2"><div class="feature-card"><span class="status-pill">软件 2024-3 班</span><h3>数据库原理</h3><p>应交 86 · 已交 71 · 异常 15</p><div class="action-bar"><button class="btn ghost" data-open-view="assistant:submissions">查看提交</button></div></div><div class="feature-card"><span class="status-pill">软件 2024-4 班</span><h3>数据库原理</h3><p>应交 78 · 已交 70 · 异常 8</p><div class="action-bar"><button class="btn ghost" data-open-view="assistant:submissions">查看提交</button></div></div></div></div>
+            <div class="module-block"><h3>异常概况</h3><div class="chart-bars"><div class="bar-row"><span>附件缺失</span><div class="bar" data-bar="34"></div><strong>5</strong></div><div class="bar-row"><span>OCR 低置信</span><div class="bar" data-bar="42"></div><strong>6</strong></div><div class="bar-row"><span>相似片段</span><div class="bar" data-bar="18"></div><strong>2</strong></div></div><div class="action-bar"><button class="btn ghost" data-open-view="assistant:review">查看异常整理</button></div></div>
+          </div>
+        </section>
+
+
+<section class="view" data-view-group="assistant" data-view="materials">
+          <div class="subpage-title"><div><h2>资料协助</h2></div></div>
+          <div class="section-stack">
+            <div class="inline-panel active" data-panel-group="assistant-materials" data-panel="materials-home">
+              <div class="module-block"><h3>资料协助功能</h3><div class="grid cols-3"><button class="preview-card" type="button" data-panel-group="assistant-materials" data-panel-target="materials-todo"><span class="status-pill">待办任务</span><h3>待办任务</h3><p>核对附件、标注相似提交、整理复核包。</p><div class="preview-meta"><span>3 项</span><strong>进入</strong></div></button><button class="preview-card" type="button" data-panel-group="assistant-materials" data-panel-target="materials-organize"><span class="status-pill">资料整理</span><h3>资料整理</h3><p>预习、复习和思维导图版本核对。</p><div class="preview-meta"><span>27 份</span><strong>进入</strong></div></button><button class="preview-card" type="button" data-panel-group="assistant-materials" data-panel-target="materials-version"><span class="status-pill">版本核对</span><h3>预习 / 复习 / 思维导图版本核对</h3><p>核对三类资料的版本与链接状态。</p><div class="preview-meta"><span>3 类</span><strong>进入</strong></div></button></div></div>
+            </div>
+            <div class="inline-panel" data-panel-group="assistant-materials" data-panel="materials-todo">
+              <div class="panel-toolbar"><div><h3>待办任务</h3><p>今日待处理的资料与核对任务。</p></div><button class="btn ghost" data-panel-group="assistant-materials" data-panel-target="materials-home">返回资料协助</button></div>
+              <div class="status-filter" data-status-filter><button class="active" type="button" data-filter-status="all">全部</button><button type="button" data-filter-status="待处理">待处理</button><button type="button" data-filter-status="待标注">待标注</button><button type="button" data-filter-status="待提交">待提交</button></div>
+              <div class="table-wrap"><table><thead><tr><th>任务</th><th>数量</th><th>状态</th><th>操作</th></tr></thead><tbody><tr data-status="待处理"><td>核对纸面试卷附件</td><td>6</td><td><span class="risk mid">待处理</span></td><td><button class="btn ghost" data-open-view="assistant:submissions">查看详情</button></td></tr><tr data-status="待标注"><td>标注相似提交</td><td>2</td><td><span class="risk mid">待标注</span></td><td><button class="btn ghost" data-open-view="assistant:review">标注</button></td></tr><tr data-status="待提交"><td>整理复核包</td><td>24</td><td><span class="risk mid">待提交</span></td><td><button class="btn ghost" data-detail="assistant-pack">整理</button></td></tr></tbody></table></div>
+            </div>
+            <div class="inline-panel" data-panel-group="assistant-materials" data-panel="materials-organize">
+              <div class="panel-toolbar"><div><h3>资料整理</h3><p>核对预习、复习与思维导图资料。</p></div><button class="btn ghost" data-panel-group="assistant-materials" data-panel-target="materials-home">返回资料协助</button></div>
+              <div class="status-filter" data-status-filter><button class="active" type="button" data-filter-status="all">全部</button><button type="button" data-filter-status="已核对">已核对</button><button type="button" data-filter-status="待核对">待核对</button><button type="button" data-filter-status="链接异常">链接异常</button></div>
+              <div class="table-wrap"><table><thead><tr><th>资料</th><th>版本</th><th>核对状态</th><th>操作</th></tr></thead><tbody><tr data-status="已核对"><td>SQL 聚合导读</td><td>预习版</td><td><span class="risk low">已核对</span></td><td><button class="btn ghost" data-detail="assistant-pack">查看详情</button></td></tr><tr data-status="待核对"><td>事务错因清单</td><td>复习版</td><td>待核对</td><td><button class="btn ghost" data-status-cycle="待核对|已核对">核对</button></td></tr><tr data-status="链接异常"><td>数据库设计图谱</td><td>思维导图</td><td><span class="risk high">链接异常</span></td><td><button class="btn ghost" data-detail="assistant-pack">标注</button></td></tr></tbody></table></div>
+            </div>
+            <div class="inline-panel" data-panel-group="assistant-materials" data-panel="materials-version">
+              <div class="panel-toolbar"><div><h3>预习 / 复习 / 思维导图版本核对</h3><p>按类型核对版本、数量与链接状态。</p></div><button class="btn ghost" data-panel-group="assistant-materials" data-panel-target="materials-home">返回资料协助</button></div>
+              <div class="status-filter" data-status-filter><button class="active" type="button" data-filter-status="all">全部</button><button type="button" data-filter-status="预习版">预习版</button><button type="button" data-filter-status="复习版">复习版</button><button type="button" data-filter-status="思维导图">思维导图</button></div>
+              <div class="grid cols-3"><div class="feature-card"><span class="status-pill">预习版</span><h3>12 份</h3><p>11 份已核对</p></div><div class="feature-card"><span class="status-pill">复习版</span><h3>9 份</h3><p>2 份待补充</p></div><div class="feature-card"><span class="status-pill">思维导图</span><h3>6 份</h3><p>1 份链接异常</p></div></div>
+              <div class="table-wrap"><table><thead><tr><th>资料</th><th>类型</th><th>数量</th><th>状态</th><th>操作</th></tr></thead><tbody><tr data-status="预习版"><td>SQL 聚合导读</td><td>预习版</td><td>12 份</td><td><span class="risk low">已核对</span></td><td><button class="btn ghost" data-detail="assistant-pack">查看</button></td></tr><tr data-status="复习版"><td>事务错因清单</td><td>复习版</td><td>9 份</td><td><span class="risk mid">待补充</span></td><td><button class="btn ghost" data-status-cycle="待补充|已补充">核对</button></td></tr><tr data-status="思维导图"><td>数据库设计图谱</td><td>思维导图</td><td>6 份</td><td><span class="risk high">链接异常</span></td><td><button class="btn ghost" data-detail="assistant-pack">标注</button></td></tr></tbody></table></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" data-view-group="assistant" data-view="submissions">
+          <div class="subpage-title"><div><h2>提交跟踪</h2></div></div>
+          <div class="section-stack">
+            <div class="inline-panel active" data-panel-group="assistant-submission" data-panel="assistant-task-info"><div class="panel-toolbar"><div><h3>任务信息</h3><p>当前阶段：跟踪提交、核对附件并准备异常材料。</p></div><button class="btn" data-panel-group="assistant-submission" data-panel-target="assistant-check-panel">提交核对</button></div><div class="grid cols-3"><div class="feature-card"><span class="status-pill">应交</span><h3>86</h3><p>跟踪全班提交和账号激活状态。</p></div><div class="feature-card"><span class="status-pill">已交</span><h3>71</h3><p>核对附件完整性与 iCoding 记录。</p></div><div class="feature-card"><span class="status-pill">缺交 / 异常</span><h3>15 / 5</h3><p>进入沟通提醒、异常整理和复核包准备。</p></div></div><div class="action-bar"><button class="btn ghost" data-panel-group="assistant-submission" data-panel-target="assistant-exception-flow">异常整理</button></div></div>
+            <div class="inline-panel" data-panel-group="assistant-submission" data-panel="assistant-check-panel"><div class="panel-toolbar"><div><h3>提交核对</h3><p>核对附件完整性、iCoding 同步和缺交提醒。</p></div><button class="btn ghost" data-panel-group="assistant-submission" data-panel-target="assistant-task-info">返回任务信息</button></div><div class="grid cols-3"><div class="metric-card"><span class="tag">应交</span><div class="metric-value">86</div></div><div class="metric-card"><span class="tag">已交</span><div class="metric-value">71</div></div><div class="metric-card"><span class="tag">缺交</span><div class="metric-value">15</div></div></div><div class="table-wrap"><table><thead><tr><th>学生</th><th>附件</th><th>iCoding</th><th>核对</th><th>操作</th></tr></thead><tbody><tr><td>小红</td><td>缺 report.pdf</td><td>4/10</td><td><span class="risk high">异常</span></td><td><div class="compact-actions"><button class="btn ghost" data-detail="assistant-pack">查看</button><button class="btn secondary" data-panel-group="assistant-submission" data-panel-target="assistant-pack-flow">加入复核包</button></div></td></tr><tr><td>小明</td><td>完整</td><td>7/10</td><td><span class="risk low">通过</span></td><td><div class="compact-actions"><button class="btn ghost" data-status-cycle="通过|已复查">通过</button></div></td></tr></tbody></table></div><div class="action-bar"><button class="btn" data-panel-group="assistant-submission" data-panel-target="assistant-exception-flow">异常整理</button></div></div>
+            <div class="inline-panel" data-panel-group="assistant-submission" data-panel="assistant-exception-flow"><div class="panel-toolbar"><div><h3>异常整理</h3><p>整理 OCR 低置信、相似片段和 AI 内容检测证据。</p></div><button class="btn ghost" data-panel-group="assistant-submission" data-panel-target="assistant-check-panel">返回提交核对</button></div><div class="table-wrap"><table><thead><tr><th>对象</th><th>异常</th><th>证据</th><th>状态</th><th>操作</th></tr></thead><tbody><tr><td>小红</td><td>附件缺失</td><td>无 PDF</td><td><span class="risk mid">待提交</span></td><td><div class="compact-actions"><button class="btn ghost" data-detail="assistant-pack">标注</button><button class="btn secondary" data-panel-group="assistant-submission" data-panel-target="assistant-pack-flow">整理复核包</button></div></td></tr><tr><td>小蓝</td><td>相似片段</td><td>SQL 片段 82%</td><td><span class="risk mid">待补证</span></td><td><div class="compact-actions"><button class="btn ghost" data-detail="assistant-pack">查看</button></div></td></tr></tbody></table></div></div>
+            <div class="inline-panel" data-panel-group="assistant-submission" data-panel="assistant-pack-flow"><div class="panel-toolbar"><div><h3>复核包</h3><p>汇总异常、附件和低置信项后提交给教师。</p></div><button class="btn ghost" data-panel-group="assistant-submission" data-panel-target="assistant-exception-flow">返回异常整理</button></div><div class="audit-line"><span>已加入</span><strong>24 份</strong></div><div class="audit-line"><span>低置信项</span><strong>6 项</strong></div><div class="audit-line"><span>流转结果</span><strong>提交给普通教师</strong></div><div class="action-bar"><button class="btn" data-confirm="#submissionPackStatus" data-done-text="已提交给教师">提交给教师</button><span id="submissionPackStatus" class="muted">待提交</span></div></div>
+          </div>
+        </section>
+
+        <section class="view" data-view-group="assistant" data-view="review">
+          <div class="subpage-title"><div><h2>异常整理</h2></div></div>
+          <div class="section-stack">
+            <div class="inline-panel active" data-panel-group="assistant-review" data-panel="assistant-exception-panel"><div class="panel-toolbar"><div><h3>异常整理</h3><p>标注附件缺失、相似片段和 AI 内容检测异常，整理为教师复核材料。</p></div><button class="btn" data-panel-group="assistant-review" data-panel-target="assistant-pack-panel">整理复核包</button></div><div class="table-wrap"><table><thead><tr><th>对象</th><th>异常</th><th>证据</th><th>状态</th><th>操作</th></tr></thead><tbody><tr><td>小红</td><td>附件缺失</td><td>无 PDF</td><td><span class="risk mid">待提交</span></td><td><div class="compact-actions"><button class="btn ghost" data-detail="assistant-pack">标注</button><button class="btn secondary" data-panel-group="assistant-review" data-panel-target="assistant-pack-panel">加入复核包</button></div></td></tr><tr><td>小蓝</td><td>相似片段</td><td>SQL 片段 82%</td><td><span class="risk mid">待补证</span></td><td><div class="compact-actions"><button class="btn ghost" data-detail="assistant-pack">查看详情</button></div></td></tr></tbody></table></div><div class="action-bar"><button class="btn ghost" data-open-view="assistant:submissions">返回提交跟踪</button><button class="btn" data-panel-group="assistant-review" data-panel-target="assistant-ocr-panel">查看 OCR 低置信</button></div></div>
+            <div class="inline-panel" data-panel-group="assistant-review" data-panel="assistant-ocr-panel"><div class="panel-toolbar"><div><h3>OCR 低置信与相似片段</h3><p>整理低置信项、相似片段和 AI 内容检测证据。</p></div><button class="btn ghost" data-panel-group="assistant-review" data-panel-target="assistant-exception-panel">返回异常整理</button></div><div class="grid cols-3"><div class="feature-card"><span class="status-pill">OCR 低置信</span><h3>6 题</h3><p>需教师核对</p></div><div class="feature-card"><span class="status-pill">相似片段</span><h3>2 组</h3><p>待补充证据</p></div><div class="feature-card"><span class="status-pill">AI 内容检测</span><h3>3 份</h3><p>待教师判断</p></div></div><div class="action-bar"><button class="btn" data-panel-group="assistant-review" data-panel-target="assistant-pack-panel">整理复核包</button></div></div>
+            <div class="inline-panel" data-panel-group="assistant-review" data-panel="assistant-pack-panel"><div class="panel-toolbar"><div><h3>复核准备包</h3><p>汇总异常、附件和低置信项后提交给教师。</p></div><button class="btn ghost" data-panel-group="assistant-review" data-panel-target="assistant-exception-panel">返回异常整理</button></div><div class="audit-line"><span>已加入</span><strong>24 份</strong></div><div class="audit-line"><span>低置信项</span><strong>6 项</strong></div><div class="audit-line"><span>流转结果</span><strong>提交给普通教师</strong></div><div class="action-bar"><button class="btn" data-confirm="#packStatus" data-done-text="已提交给教师">提交给教师</button><span id="packStatus" class="muted">待提交</span></div></div>
+          </div>
+        </section>
+
+                        <section class="view" data-view-group="assistant" data-view="profile">
+          <div class="subpage-title"><div><h2>个人中心</h2></div></div>
+          <div class="section-stack profile-page">
+            <div class="module-block profile-header">
+              <div class="profile-avatar-wrap">
+                <button class="profile-avatar-btn" data-avatar-toggle type="button" aria-label="头像操作"><span class="brand-mark profile-avatar">刚</span></button>
+                <div class="avatar-menu" data-avatar-menu hidden><button type="button" data-avatar-action="view">查看头像</button><button type="button" data-avatar-action="edit">修改头像</button></div>
+              </div>
+              <div><div class="profile-name-row"><h3>小刚</h3><button class="profile-nickname" type="button" data-nickname-edit data-nickname="刚哥" title="点击修改昵称">昵称：刚哥</button></div><div class="status-strip"><span>账号 A2031</span><span>角色 助教</span><span>软件 2024-3 班</span></div></div>
+            </div>
+            <div class="profile-security-cards">
+              <button class="profile-security-card" type="button" data-account-modal="email" data-current="xuhe@school.edu.cn" data-new="xuhe2026@school.edu.cn" data-code="638912"><h3>邮箱绑定与修改</h3><p>xuhe@school.edu.cn</p></button>
+              <button class="profile-security-card" type="button" data-account-modal="phone" data-current="137****2031" data-new="13900002031" data-code="8264"><h3>电话号码绑定与修改</h3><p>137****2031</p></button>
+              <button class="profile-security-card" type="button" data-account-modal="password"><h3>密码修改</h3><p class="password-hint">点击查看密码</p></button>
+            </div>
+          </div>
+        </section>
+
+                        <section class="view" data-view-group="assistant" data-view="notices">
+          <div class="subpage-title"><div><h2>消息通知</h2></div></div>
+          <div class="notice-layout">
+            <aside class="notice-filter">
+              <button class="active" data-panel-group="assistant-notice" data-panel-target="notice-all">全部通知 <span>22</span></button>
+              <button data-panel-group="assistant-notice" data-panel-target="notice-homework">作业 <span>12</span></button>
+              <button data-panel-group="assistant-notice" data-panel-target="notice-test">测评 <span>6</span></button>
+              <button data-panel-group="assistant-notice" data-panel-target="notice-review">批阅结果 <span>3</span></button>
+              <button data-panel-group="assistant-notice" data-panel-target="notice-system">系统 <span>1</span></button>
+            </aside>
+            <div class="notice-main">
+              <div class="notice-toolbar"><div class="notice-unread-header"><button class="unread-toggle" data-unread-toggle type="button"><span class="unread-dot" data-unread-dot></span><strong>未读</strong></button><span class="notice-unread-detail" data-unread-detail>1 条作业通知 · 1 条测评通知 · 1 条批阅结果</span></div><button class="btn ghost" data-mark-all-read type="button">全部标为已读</button></div>
+              <div class="unread-panel" data-unread-panel hidden></div>
+              <div class="inline-panel active" data-panel-group="assistant-notice" data-panel="notice-all"><div class="notice-list"><div class="notice-row"><span class="status-pill">作业</span><div><strong>小红缺少 report.pdf</strong><p>需要发送补交提醒并记录处理状态。</p></div><div class="notice-meta"><span class="risk mid">未读</span><small>今天 09:15</small></div><button class="btn ghost" data-open-view="assistant:submissions">查看</button></div><div class="notice-row"><span class="status-pill">作业</span><div><strong>小可 iCoding 未同步</strong><p>需核对在线练习记录。</p></div><div class="notice-meta"><span class="risk mid">待核对</span><small>昨天</small></div><button class="btn ghost" data-open-view="assistant:submissions">查看</button></div><div class="notice-row"><span class="status-pill">测评</span><div><strong>期中试卷 6 题 OCR 低置信</strong><p>整理后提交给教师核对。</p></div><div class="notice-meta"><span class="risk mid">未读</span><small>今天 08:40</small></div><button class="btn ghost" data-open-view="assistant:review">标注</button></div><div class="notice-row"><span class="status-pill">测评</span><div><strong>样卷 B 附件缺失</strong><p>请补齐试卷扫描附件。</p></div><div class="notice-meta"><span class="risk mid">待补齐</span><small>周一</small></div><button class="btn ghost" data-open-view="assistant:submissions">查看</button></div><div class="notice-row"><span class="status-pill">批阅</span><div><strong>复核包 RV-046 已被教师接收</strong><p>教师正在处理异常材料。</p></div><div class="notice-meta"><span class="risk low">已提交</span><small>昨天</small></div><button class="btn secondary" data-open-view="assistant:review">查看</button></div><div class="notice-row"><span class="status-pill">批阅</span><div><strong>相似片段材料需补充</strong><p>补充证据后重新提交。</p></div><div class="notice-meta"><span class="risk mid">未读</span><small>周一</small></div><button class="btn ghost" data-open-view="assistant:review">补充</button></div><div class="notice-row"><span class="status-pill">系统</span><div><strong>助教权限已同步</strong><p>提交跟踪和异常标注权限正常。</p></div><div class="notice-meta"><span class="risk low">已读</span><small>08-28</small></div><button class="btn secondary" data-open-view="assistant:profile">确认</button></div></div></div><div class="inline-panel" data-panel-group="assistant-notice" data-panel="notice-homework"><div class="notice-list"><div class="notice-row"><span class="status-pill">作业</span><div><strong>小红缺少 report.pdf</strong><p>需要发送补交提醒并记录处理状态。</p></div><div class="notice-meta"><span class="risk mid">未读</span><small>今天 09:15</small></div><button class="btn ghost" data-open-view="assistant:submissions">查看</button></div><div class="notice-row"><span class="status-pill">作业</span><div><strong>小可 iCoding 未同步</strong><p>需核对在线练习记录。</p></div><div class="notice-meta"><span class="risk mid">待核对</span><small>昨天</small></div><button class="btn ghost" data-open-view="assistant:submissions">查看</button></div></div></div><div class="inline-panel" data-panel-group="assistant-notice" data-panel="notice-test"><div class="notice-list"><div class="notice-row"><span class="status-pill">测评</span><div><strong>期中试卷 6 题 OCR 低置信</strong><p>整理后提交给教师核对。</p></div><div class="notice-meta"><span class="risk mid">未读</span><small>今天 08:40</small></div><button class="btn ghost" data-open-view="assistant:review">标注</button></div><div class="notice-row"><span class="status-pill">测评</span><div><strong>样卷 B 附件缺失</strong><p>请补齐试卷扫描附件。</p></div><div class="notice-meta"><span class="risk mid">待补齐</span><small>周一</small></div><button class="btn ghost" data-open-view="assistant:submissions">查看</button></div></div></div><div class="inline-panel" data-panel-group="assistant-notice" data-panel="notice-review"><div class="notice-list"><div class="notice-row"><span class="status-pill">批阅</span><div><strong>复核包 RV-046 已被教师接收</strong><p>教师正在处理异常材料。</p></div><div class="notice-meta"><span class="risk low">已提交</span><small>昨天</small></div><button class="btn secondary" data-open-view="assistant:review">查看</button></div><div class="notice-row"><span class="status-pill">批阅</span><div><strong>相似片段材料需补充</strong><p>补充证据后重新提交。</p></div><div class="notice-meta"><span class="risk mid">未读</span><small>周一</small></div><button class="btn ghost" data-open-view="assistant:review">补充</button></div></div></div><div class="inline-panel" data-panel-group="assistant-notice" data-panel="notice-system"><div class="notice-list"><div class="notice-row"><span class="status-pill">系统</span><div><strong>助教权限已同步</strong><p>提交跟踪和异常标注权限正常。</p></div><div class="notice-meta"><span class="risk low">已读</span><small>08-28</small></div><button class="btn secondary" data-open-view="assistant:profile">确认</button></div></div></div>
+            </div>
+          </div>
+        </section>
+
+                        <section class="view" data-view-group="assistant" data-view="support">
+          <div class="subpage-title"><div><h2>帮助与反馈</h2></div></div>
+          <div class="section-stack">
+            <div class="inline-panel active" data-panel-group="assistant-support" data-panel="support-guide">
+              <div class="panel-toolbar"><div><h3>帮助中心</h3><p>按助教协作流程定位资料、提交跟踪和复核包问题，仍无法解决时提交反馈工单。</p></div><button class="btn" data-panel-group="assistant-support" data-panel-target="support-ticket">提交问题反馈</button></div>
+              <div class="support-layout">
+                <div class="support-list"><div class="support-item"><span class="status-pill">附件</span><div><strong>附件核对问题</strong><p>核对附件完整性、iCoding 同步状态和异常标注。</p></div></div><div class="support-item"><span class="status-pill">复核</span><div><strong>复核包准备</strong><p>整理异常、低置信项和相似片段后提交给教师。</p></div></div><div class="support-item"><span class="status-pill">沟通</span><div><strong>学生沟通记录</strong><p>发送补交提醒并记录回执，不做最终成绩判断。</p></div></div><div class="support-item"><span class="status-pill">账号</span><div><strong>账号与通知</strong><p>个人中心可维护手机号与邮箱，消息通知页可查看作业、测评和系统提醒。</p></div></div></div>
+                <aside class="support-side">
+                  <h3>当前支持状态</h3>
+                  <div class="audit-line"><span>服务状态</span><strong>正常</strong></div><div class="audit-line"><span>联系方式</span><strong>137****2031</strong></div><div class="audit-line"><span>处理方式</span><strong>工单反馈</strong></div>
+                  <button class="btn" data-panel-group="assistant-support" data-panel-target="support-ticket">提交问题反馈</button>
+                  <div class="support-ai-entry">
+                    <strong>常见问题即时处理</strong>
+                    <p>账号、提交、批阅、通知等常见问题。</p>
+                    <button class="btn ghost" data-panel-group="assistant-support" data-panel-target="support-ai-service">进入 AI客服</button>
+                  </div>
+                </aside>
+              </div>
+            </div>
+            <div class="inline-panel" data-panel-group="assistant-support" data-panel="support-ticket">
+              <div class="panel-toolbar"><div><h3>反馈工单</h3><p>提交后由系统支持人员处理。</p></div><button class="btn ghost" data-panel-group="assistant-support" data-panel-target="support-guide">返回帮助中心</button></div>
+              <div class="form-grid"><label>问题类型<select><option>附件异常</option><option>复核包</option><option>权限问题</option><option>通知问题</option></select></label><label>联系方式<input value="137****2031"></label><label>问题描述<textarea>复核包材料无法提交给教师。</textarea></label><label>状态<input id="assistantTicketStatus" value="待提交"></label></div>
+              <div class="action-bar"><button class="btn" data-confirm="#assistantTicketStatus" data-done-text="工单已提交">提交反馈</button></div>
+            </div>
+            <div class="inline-panel" data-panel-group="assistant-support" data-panel="support-ai-service">
+              <div class="panel-toolbar"><div><h3>AI客服</h3><p>处理账号、提交、批阅和通知等常见问题。</p></div><button class="btn ghost" data-panel-group="assistant-support" data-panel-target="support-guide">返回帮助中心</button></div>
+              <div class="support-chat">
+                <div class="support-quick-list"><button class="btn secondary" data-support-question="附件核对">附件核对</button><button class="btn secondary" data-support-question="复核包">复核包</button><button class="btn secondary" data-support-question="学生沟通">学生沟通</button><button class="btn secondary" data-support-question="消息通知">消息通知</button></div>
+                <div class="support-chat-log" data-support-log><div class="chat-line ai">你好，我是 AI客服。可以帮你排查提交跟踪、附件核对、异常标注和复核包准备类常见问题。</div></div>
+                <div class="inline-field"><input data-support-input value="无法查看通知详情怎么办？"><button class="btn" data-support-send>发送</button></div>
+                <div class="action-bar"><button class="btn ghost" data-panel-group="assistant-support" data-panel-target="support-ticket">转为反馈工单</button></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+  <div class="drawer-backdrop"></div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

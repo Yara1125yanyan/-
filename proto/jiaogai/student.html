@@ -1,0 +1,343 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>学生端 - AI 辅助教学与工程认证系统</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-allowed-roles="student" data-page="student">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><button class="brand-mark avatar-link" data-view-group="student" data-view-target="profile" title="个人中心">S</button><div><strong>学生学习端</strong><br><span>课程、提交、成绩、练习</span></div></div>
+      <div class="nav-section">学生功能</div>
+      <nav class="nav-tree">
+        <button class="nav-leaf active" data-view-group="student" data-view-target="home">首页</button>
+        <button class="nav-leaf" data-view-group="student" data-view-target="profile">个人中心</button>
+        <button class="nav-leaf" data-view-group="student" data-view-target="notices">消息通知</button>
+        <button class="nav-leaf" data-view-group="student" data-view-target="course">课程学习</button>
+        <button class="nav-leaf" data-view-group="student" data-view-target="assignment">作业考试</button>
+        <button class="nav-leaf" data-view-group="student" data-view-target="diagnosis">知识诊断</button>
+        <button class="nav-leaf" data-view-group="student" data-view-target="coding">SQL 在线练习</button>
+        <button class="nav-leaf" data-view-group="student" data-view-target="support">帮助与反馈</button>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <div class="notice-bar" data-notice-bar>
+        <div class="notice-bar-viewport"><div class="notice-bar-track" data-notice-bar-track><span class="notice-bar-item">【作业】SQL 多表查询作业已发布 · 今天 09:10 · 截止 09-28 23:59</span><span class="notice-bar-item">【诊断】聚合查询诊断已生成 · 1 小时前 · 建议完成 6 道专项练习</span><span class="notice-bar-item">【反馈】第 3 周事务作业已反馈 · 昨天 · 含系统反馈与错题解析</span></div></div>
+        <button class="notice-bar-more" type="button" data-view-group="student" data-view-target="notices">查看全部</button>
+      </div>
+      <header class="topbar app-header">
+        <div class="topbar-actions user-menu"><span class="role-badge" data-current-role>学生</span><span class="topbar-user" data-current-user>小明</span><button class="notification-btn has-unread" data-view-group="student" data-view-target="notices" title="消息通知"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></button><button class="btn ghost" data-logout>退出登录</button></div>
+      </header>
+
+      <section class="content">
+        <section class="view active" data-view-group="student" data-view="home">
+          <div class="subpage-title"><div><h2>学习工作台</h2><p>上午好，小明 · 当前共有 4 项学习任务待完成</p></div><span class="status-pill">数据库原理及应用 · 第 4 周</span></div>
+          <div class="section-stack">
+            <div class="module-block"><h3>待完成事项</h3><div class="grid cols-4"><button class="metric-card function-card" data-open-view="student:assignment-work" data-panel-group="student-assignment" data-panel-target="assignment-submit"><span class="risk mid">待提交作业</span><div class="metric-value">1</div><p>09-28 23:59 截止</p></button><button class="metric-card function-card" data-open-view="student:coding"><span class="tag">待练习题</span><div class="metric-value">6</div><p>聚合查询推荐练习</p></button><button class="metric-card function-card" data-open-view="student:assignment-work" data-panel-group="student-assignment" data-panel-target="assignment-review"><span class="risk low">待查看反馈</span><div class="metric-value">2</div><p>作业与考试结果</p></button><button class="metric-card function-card" data-open-view="student:diagnosis" data-panel-group="student-diagnosis" data-panel-target="mistake-book-panel"><span class="risk mid">待复盘错题</span><div class="metric-value">12</div><p>HAVING / 事务隔离</p></button></div></div>
+            <div class="module-block"><h3>近期学习任务</h3><div class="table-wrap"><table><thead><tr><th>课程</th><th>任务</th><th>信息</th><th>状态</th><th>操作</th></tr></thead><tbody><tr><td>数据库原理</td><td>SQL 多表查询作业</td><td>今天 23:59 截止，草稿已保存</td><td><span class="risk mid">未提交</span></td><td><button class="btn" data-open-view="student:assignment-work" data-panel-group="student-assignment" data-panel-target="assignment-submit">去提交</button></td></tr><tr><td>数据库原理</td><td>期中模拟测评</td><td>成绩 82，SQL 应用 70%</td><td><span class="risk low">已反馈</span></td><td><button class="btn ghost" data-open-view="student:assignment-exam">查看结果</button></td></tr><tr><td>SQL 在线练习</td><td>聚合查询 6 题</td><td>AI 根据错题推荐</td><td><span class="tag">待练习</span></td><td><button class="btn ghost" data-open-view="student:coding">开始练习</button></td></tr></tbody></table></div></div>
+            <div class="module-block"><h3>我的课程</h3><div class="grid cols-1"><div class="feature-card"><span class="status-pill">进行中</span><h3>数据库原理及应用</h3><p>第 4 周 SQL 查询 · 掌握度 68%</p><div class="action-bar"><button class="btn ghost" data-open-view="student:course">进入课程</button></div></div></div></div>
+            <div class="module-block"><h3>近期学习画像</h3><div class="chart-bars"><div class="bar-row"><span>多表连接</span><div class="bar" data-bar="68"></div><strong>68%</strong></div><div class="bar-row"><span>GROUP BY</span><div class="bar" data-bar="71"></div><strong>71%</strong></div><div class="bar-row"><span>子查询</span><div class="bar" data-bar="73"></div><strong>73%</strong></div></div><div class="action-bar"><button class="btn ghost" data-open-view="student:diagnosis">查看学情</button><button class="btn secondary" data-open-view="student:coding">针对练习</button></div></div>
+          </div>
+        </section>
+
+        <section class="view" data-view-group="student" data-view="course">
+          <div class="subpage-title"><div><h2>课程学习</h2></div></div>
+          <div class="section-stack">
+            <div class="module-block"><h3>课程进度</h3><div class="grid cols-3"><div class="feature-card"><span class="status-pill">进行中</span><h3>数据库原理及应用</h3><p>第 4 周 / 掌握度 68%</p></div><div class="feature-card"><span class="status-pill">资料更新</span><h3>SQL 聚合查询</h3><p>预习版、复习版、思维导图</p></div><div class="feature-card"><span class="status-pill">学习报告</span><h3>聚合查询偏弱</h3><p>事务隔离与聚合过滤需加强</p></div></div></div>
+            <div class="module-block"><h3>课程大纲</h3><div class="table-wrap"><table><thead><tr><th>章节</th><th>知识点</th><th>学习目标</th><th>思政元素</th><th>考核</th></tr></thead><tbody><tr><td>第 4 章 SQL 查询</td><td>连接、聚合、子查询</td><td>SQL 应用能力</td><td>数据规范与诚信</td><td>作业 + SQL在线练习</td></tr><tr><td>第 5 章 事务</td><td>并发控制、隔离级别</td><td>系统分析能力</td><td>系统可靠性责任</td><td>期中试卷</td></tr><tr><td>第 6 章 数据库设计</td><td>E-R 建模、规范化</td><td>数据库设计能力</td><td>工程规范</td><td>项目报告</td></tr></tbody></table></div></div>
+            <div class="module-block"><h3>知识点图谱</h3><div class="grid cols-5"><div class="feature-card"><span class="status-pill">SQL</span><h3>61%</h3><p>GROUP BY / HAVING</p></div><div class="feature-card"><span class="status-pill">事务</span><h3>58%</h3><p>隔离级别偏弱</p></div><div class="feature-card"><span class="status-pill">E-R</span><h3>74%</h3><p>实体关系清晰</p></div><div class="feature-card"><span class="status-pill">索引</span><h3>70%</h3><p>B+ 树待复习</p></div><div class="feature-card"><span class="status-pill">应用能力</span><h3>66%</h3><p>需加强</p></div></div></div>
+            <div class="module-block"><h3>课程资料</h3><div class="table-wrap"><table><thead><tr><th>资料</th><th>类型</th><th>知识点</th><th>进度</th><th>操作</th></tr></thead><tbody><tr><td>SQL 聚合查询导读</td><td>预习资料</td><td>SQL 聚合</td><td><div class="bar" data-bar="84"></div></td><td><button class="btn ghost" data-open-view="student:assignment-work">去完成作业</button></td></tr><tr><td>事务隔离错因清单</td><td>复习资料</td><td>事务隔离</td><td><div class="bar" data-bar="46"></div></td><td><button class="btn ghost" data-open-view="student:diagnosis">去看诊断</button></td></tr><tr><td>数据库设计知识图</td><td>思维导图</td><td>E-R 建模</td><td><div class="bar" data-bar="62"></div></td><td><button class="btn ghost" data-open-view="student:coding">去练习</button></td></tr></tbody></table></div></div>
+          </div>
+        </section>
+
+        <section class="view" data-view-group="student" data-view="assignment">
+          <div class="subpage-title"><div><h2>作业考试</h2></div></div>
+          <div class="section-stack">
+            <div class="inline-panel active"><div class="panel-toolbar"><div><h3>选择业务</h3><p>进入作业或考试的独立页面。</p></div></div><div class="function-grid"><button class="function-card" data-view-group="student" data-view-target="assignment-work"><h3>我的作业</h3><p>查看作业要求、提交附件并查看批阅反馈。</p></button><button class="function-card" data-view-group="student" data-view-target="assignment-exam"><h3>考试结果</h3><p>查看考试成绩、能力得分并提交复核申请。</p></button></div></div>
+          </div>
+        </section>
+
+        <section class="view" data-view-group="student" data-view="assignment-work">
+          <div class="subpage-title"><div><h2>我的作业</h2></div><button class="btn ghost" data-view-group="student" data-view-target="assignment">返回作业考试</button></div>
+          <div class="section-stack">
+            <div class="inline-panel active" data-panel-group="student-assignment" data-panel="assignment-info"><div class="panel-toolbar"><div><h3>作业信息</h3></div><button class="btn ghost" data-view-group="student" data-view-target="assignment">返回</button></div><div class="assignment-block"><div class="assignment-head"><div><h4>第一次作业</h4><p class="assignment-stage">当前阶段：已提交作业并查看作业批阅结果。</p></div></div><div class="grid cols-3"><div class="feature-card"><span class="status-pill">作业要求</span><h3>SQL 多表查询与聚合分析</h3><p>完成连接、聚合、HAVING 条件与结果说明。</p></div><div class="feature-card"><span class="status-pill">学习目标</span><h3>查询设计 / 工程调试</h3><p>SQL 应用、问题排查与边界数据处理。</p></div><div class="feature-card"><span class="status-pill">评分说明</span><h3>系统反馈 + 教师确认</h3><p>截止后进入批改锁定，最终成绩以发布结果为准。</p></div></div><div class="action-bar"><button class="btn ghost" data-panel-group="student-assignment" data-panel-target="assignment-review">查看批阅结果</button></div></div><div class="assignment-divider"></div><div class="assignment-block"><div class="assignment-head"><div><h4>第二次作业</h4><p class="assignment-stage">当前阶段：已提交作业并等待批阅。</p></div></div><div class="grid cols-3"><div class="feature-card"><span class="status-pill">作业要求</span><h3>事务并发控制与隔离级别分析</h3><p>分析脏读、不可重复读与幻读场景，并给出隔离级别选择。</p></div><div class="feature-card"><span class="status-pill">学习目标</span><h3>并发控制 / 事务分析</h3><p>隔离级别应用、异常场景识别与系统设计权衡。</p></div><div class="feature-card"><span class="status-pill">评分说明</span><h3>系统反馈 + 教师确认</h3><p>截止后进入批改锁定，最终成绩以发布结果为准。</p></div></div><div class="action-bar"><span class="tag">已提交 · 待批阅</span></div></div><div class="assignment-divider"></div><div class="assignment-block"><div class="assignment-head"><div><h4>第三次考试</h4><p class="assignment-stage">当前阶段：查看要求并准备提交。</p></div></div><div class="grid cols-3"><div class="feature-card"><span class="status-pill">考试范围</span><h3>第 4-5 章 期中测评</h3><p>覆盖 SQL 查询、事务并发与隔离级别。</p></div><div class="feature-card"><span class="status-pill">CO 考核</span><h3>CO2 / CO4</h3><p>查询设计与工程调试能力。</p></div><div class="feature-card"><span class="status-pill">评分说明</span><h3>系统反馈 + 教师确认</h3><p>考试结束后进入批改锁定，成绩以发布结果为准。</p></div></div><div class="action-bar"><button class="btn" data-panel-group="student-assignment" data-panel-target="assignment-submit">提交作业</button></div></div></div>
+            <div class="inline-panel" data-panel-group="student-assignment" data-panel="assignment-submit"><div class="panel-toolbar"><div><h3>提交作业</h3><p>上传附件并确认 SQL 在线练习记录。</p></div><button class="btn ghost" data-panel-group="student-assignment" data-panel-target="assignment-info">返回作业信息</button></div><div class="field-list"><div class="field-row"><span class="field-label">作业附件</span><span class="field-box">sql-week4-xiaoming.sql</span></div><div class="field-row"><span class="field-label">SQL 练习</span><span class="field-box">#SQL-2048 / 7-10 通过</span></div><div class="field-row"><span class="field-label">诚信确认</span><span class="field-box">本人独立完成，允许检测</span></div><div class="field-row"><span class="field-label">提交状态</span><span class="field-box" id="submitStatus">草稿已保存</span></div></div><div class="action-bar center"><button class="btn secondary" data-confirm="#submitStatus" data-done-text="已保存">保存结果</button><button class="btn" data-confirm="#submitStatus" data-done-text="已提交">最终提交</button><button class="btn ghost" data-panel-group="student-assignment" data-panel-target="assignment-review">查看批阅结果</button></div></div>
+            <div class="inline-panel" data-panel-group="student-assignment" data-panel="assignment-review"><div class="panel-toolbar"><div><h3>批阅结果与诊断建议</h3><p>AI初评与教师复核后，错题进入诊断和 SQL 推荐练习。</p></div><button class="btn ghost" data-panel-group="student-assignment" data-panel-target="assignment-info">返回作业信息</button></div><div class="grid cols-4"><div class="metric-card"><span class="tag">系统反馈</span><div class="metric-value">74</div></div><div class="metric-card"><span class="tag">最终成绩</span><div class="metric-value">72</div></div><div class="metric-card"><span class="tag">扣分点</span><div class="metric-value">3</div></div><div class="metric-card"><span class="tag">推荐练习</span><div class="metric-value">6</div></div></div><div class="table-wrap"><table><thead><tr><th>错题</th><th>原因</th><th>建议</th><th>操作</th></tr></thead><tbody><tr><td>HAVING 条件位置</td><td>聚合前后过滤混淆</td><td>完成聚合查询 6 题</td><td><button class="btn ghost" data-open-view="student:coding">开始 SQL 练习</button></td></tr><tr><td>事务隔离</td><td>隔离级别应用不稳</td><td>复盘错题本并刷新画像</td><td><button class="btn ghost" data-open-view="student:diagnosis">查看错题本</button></td></tr></tbody></table></div></div>
+          </div>
+        </section>
+
+        <section class="view" data-view-group="student" data-view="assignment-exam">
+          <div class="subpage-title"><div><h2>考试结果</h2></div><button class="btn ghost" data-view-group="student" data-view-target="assignment">返回作业考试</button></div>
+          <div class="section-stack">
+            <div class="inline-panel active" data-panel-group="student-exam" data-panel="exam-list"><div class="panel-toolbar"><div><h3>考试结果</h3><p>当前阶段：查看结果或提交复核申请。</p></div></div><div class="table-wrap"><table><thead><tr><th>考试</th><th>时间</th><th>反馈状态</th><th>成绩</th><th>能力得分</th><th>操作</th></tr></thead><tbody><tr><td>期中模拟测评</td><td>10-15 14:00</td><td>已反馈</td><td>82</td><td>SQL 应用 70%</td><td><div class="compact-actions"><button class="btn ghost" data-detail="student-exam">查看结果</button><button class="btn secondary" data-panel-group="student-exam" data-panel-target="exam-appeal">申请复核</button></div></td></tr><tr><td>第 4 章测评</td><td>09-22 20:00</td><td>分析完成</td><td>76</td><td>查询设计 66%</td><td><div class="compact-actions"><button class="btn ghost" data-detail="student-exam">查看结果</button><button class="btn secondary" data-panel-group="student-exam" data-panel-target="exam-appeal">申请复核</button></div></td></tr></tbody></table></div></div>
+            <div class="inline-panel" data-panel-group="student-exam" data-panel="exam-appeal"><div class="panel-toolbar"><div><h3>考试成绩复核申请</h3><p>提交后等待教师或课程负责人处理。</p></div><button class="btn ghost" data-panel-group="student-exam" data-panel-target="exam-list">返回考试结果</button></div><div class="field-list"><div class="field-row"><span class="field-label">复核考试</span><span class="field-box">期中模拟测评</span></div><div class="field-row"><span class="field-label">联系方式</span><span class="field-box">138****2048</span></div><div class="field-row"><span class="field-label">复核原因 <span class="field-hint">（详情说明）</span></span><span class="field-box">申请复核 SQL 应用题评分细则。</span></div><div class="field-row"><span class="field-label"></span><button class="upload-box" type="button" data-upload-picker>＋<span>上传凭证</span></button></div><div class="field-row"><span class="field-label">申请状态</span><span class="field-box" id="examAppealStatus">待提交</span></div></div><div class="action-bar center"><button class="btn" data-confirm="#examAppealStatus" data-done-text="复核申请已提交">提交复核申请</button></div></div>
+          </div>
+        </section>
+
+        <section class="view" data-view-group="student" data-view="diagnosis">
+          <div class="subpage-title"><div><h2>知识诊断</h2></div></div>
+          <div class="section-stack">
+            <div class="inline-panel active" data-panel-group="student-diagnosis" data-panel="diagnosis-home">
+              <div class="diagnosis-entry-grid">
+                <button class="preview-card" data-panel-group="student-diagnosis" data-panel-target="diagnosis-report-panel"><span class="status-pill">知识诊断</span><h3>查看本次诊断报告</h3><p>来自作业、考试、SQL练习和错题记录的学情画像。</p><div class="preview-meta"><span>薄弱点 2 项</span><strong>进入</strong></div></button>
+                <button class="preview-card" data-panel-group="student-diagnosis" data-panel-target="mistake-book-panel"><span class="status-pill">错题本</span><h3>复盘错题与错因</h3><p>按知识点归类错题，查看解析并定位错因。</p><div class="preview-meta"><span>待复盘 12 道</span><strong>进入</strong></div></button>
+              </div>
+            </div>
+            <div class="inline-panel" data-panel-group="student-diagnosis" data-panel="diagnosis-report-panel">
+              <div class="panel-toolbar"><div><h3>知识诊断详情</h3><p>数据来源：作业批阅、考试结果、SQL练习提交和错题记录。</p></div><button class="btn ghost" data-panel-group="student-diagnosis" data-panel-target="diagnosis-home">返回</button></div>
+              <div class="section-stack">
+                <div class="diagnosis-report">
+                  <div>
+                    <span class="status-pill">本次诊断结论</span>
+                    <h3>薄弱点集中在聚合查询与事务隔离</h3>
+                    <p>建议先完成 6 道聚合查询专项练习，再复盘事务隔离级别的应用场景。</p>
+                  </div>
+                  <div class="diagnosis-actions">
+                    <button class="btn" data-open-view="student:coding">开始针对练习</button>
+                    <button class="btn ghost" data-confirm="#practiceStatus" data-done-text="能力画像已更新">刷新画像</button>
+                  </div>
+                </div>
+                <div class="diagnosis-layout">
+                  <div class="module-block">
+                    <h3>能力证据</h3>
+                    <div class="ability-list">
+                      <div class="ability-row"><div><strong>SQL 查询设计</strong><span>聚合查询偏弱</span></div><b>61%</b><div class="bar" data-bar="61"></div></div>
+                      <div class="ability-row"><div><strong>事务隔离</strong><span>隔离级别应用不稳</span></div><b>58%</b><div class="bar" data-bar="58"></div></div>
+                      <div class="ability-row"><div><strong>工程调试</strong><span>边界数据处理需加强</span></div><b>66%</b><div class="bar" data-bar="66"></div></div>
+                      <div class="ability-row"><div><strong>理论理解</strong><span>基础概念掌握较好</span></div><b>78%</b><div class="bar" data-bar="78"></div></div>
+                    </div>
+                  </div>
+                  <div class="module-block">
+                    <h3>AI 诊断建议</h3>
+                    <div class="advice-list">
+                      <div class="advice-item"><span>1</span><p>复盘 HAVING 与 WHERE 的过滤阶段，重点区分聚合前后条件。</p></div>
+                      <div class="advice-item"><span>2</span><p>加强事务隔离级别应用场景，结合脏读、不可重复读、幻读做对照。</p></div>
+                      <div class="advice-item"><span>3</span><p>完成聚合查询专项练习，并在提交后刷新能力画像。</p></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="module-block">
+                  <div class="panel-toolbar"><div><h3>推荐练习</h3><p>按薄弱知识点生成的练习任务。</p></div></div>
+                  <div class="table-wrap"><table><thead><tr><th>练习</th><th>类型</th><th>难度</th><th>状态</th><th>操作</th></tr></thead><tbody><tr><td>聚合查询 6 题</td><td>AI 推荐</td><td>中</td><td><button class="btn ghost" data-status-cycle="未开始|练习中|已完成">未开始</button></td><td><button class="btn secondary" data-open-view="student:coding">开始练习</button></td></tr><tr><td>事务隔离 5 题</td><td>错题变式</td><td>中高</td><td><span class="tag">待练习</span></td><td><button class="btn secondary" data-panel-group="student-diagnosis" data-panel-target="mistake-book-panel">查看错题</button></td></tr><tr><td>边界条件复盘</td><td>结果分析</td><td>基础</td><td><span id="practiceStatus" class="tag">等待练习结果回流</span></td><td><button class="btn ghost" data-confirm="#practiceStatus" data-done-text="能力画像已更新">刷新画像</button></td></tr></tbody></table></div>
+                </div>
+              </div>
+            </div>
+            <div class="inline-panel" data-panel-group="student-diagnosis" data-panel="mistake-book-panel">
+              <div class="panel-toolbar"><div><h3>错题本</h3><p>按知识点归类错题，定位错因并查看解析。</p></div><button class="btn ghost" data-panel-group="student-diagnosis" data-panel-target="diagnosis-home">返回</button></div>
+              <div class="status-filter" data-status-filter><button class="active" type="button" data-filter-status="all">全部</button><button type="button" data-filter-status="待复盘">待复盘</button><button type="button" data-filter-status="已整理">已整理</button></div>
+              <div class="table-wrap"><table><thead><tr><th>错题</th><th>知识点</th><th>错因</th><th>状态</th><th>操作</th></tr></thead><tbody><tr data-status="待复盘"><td>HAVING 条件位置</td><td>聚合查询</td><td>聚合前后过滤混淆</td><td><span class="risk mid">待复盘</span></td><td><div class="compact-actions"><button class="btn ghost" data-panel-group="student-diagnosis" data-panel-target="mistake-analysis-panel">查看解析</button></div></td></tr><tr data-status="待复盘"><td>事务隔离级别</td><td>事务</td><td>应用场景判断不稳</td><td><span class="risk mid">待复盘</span></td><td><div class="compact-actions"><button class="btn ghost" data-panel-group="student-diagnosis" data-panel-target="mistake-analysis-panel">查看解析</button></div></td></tr><tr data-status="已整理"><td>边界条件处理</td><td>工程调试</td><td>空结果和临界数量处理不足</td><td><span class="tag">已整理</span></td><td><div class="compact-actions"><button class="btn ghost" data-panel-group="student-diagnosis" data-panel-target="mistake-analysis-panel">查看解析</button></div></td></tr></tbody></table></div>
+            </div>
+            <div class="inline-panel" data-panel-group="student-diagnosis" data-panel="mistake-analysis-panel">
+              <div class="panel-toolbar"><div><h3>错题解析</h3><p>只展示题目信息、错误解答和正确解答。</p></div><button class="btn ghost" data-panel-group="student-diagnosis" data-panel-target="mistake-book-panel">返回错题本</button></div>
+              <div class="section-stack">
+                <div class="detail-section"><h3>题目信息</h3><div class="status-strip"><span>错题：HAVING 条件位置</span><span>知识点：聚合查询</span><span>要求：查询订单数不少于 3 的客户</span></div></div>
+                <div class="detail-section"><h3>错误解答</h3><pre class="code-box">SELECT c.name, COUNT(o.id) AS order_count
+FROM customer c
+LEFT JOIN orders o ON c.id = o.customer_id
+WHERE COUNT(o.id) &gt;= 3
+GROUP BY c.name;</pre></div>
+                <div class="detail-section"><h3>正确解答</h3><pre class="code-box">SELECT c.name, COUNT(o.id) AS order_count
+FROM customer c
+LEFT JOIN orders o ON c.id = o.customer_id
+GROUP BY c.name
+HAVING COUNT(o.id) &gt;= 3;</pre><p class="muted">聚合函数条件需要放在 HAVING 中，WHERE 用于聚合前过滤普通字段。</p></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" data-view-group="student" data-view="coding">
+          <div class="subpage-title"><div><h2>SQL 在线练习</h2><p>承接知识诊断、错题变式和作业反馈的实践训练。</p></div></div>
+          <div class="sql-workbench">
+            <div class="sql-stage">
+              <div class="inline-panel sql-panel active" data-panel-group="student-sql" data-panel="sql-editor">
+                <div class="panel-toolbar"><div><h3>编写 SQL</h3><p>题目：查询订单数不少于 3 的客户姓名和订单数。</p></div></div>
+                <div class="sql-brief">
+                  <div><span class="status-pill">数据表</span><strong>customer(id, name)</strong><p>客户基础信息。</p></div>
+                  <div><span class="status-pill">数据表</span><strong>orders(id, customer_id)</strong><p>客户订单记录。</p></div>
+                  <div><span class="status-pill">要求</span><strong>保留边界判断</strong><p>仅返回订单数不少于 3 的客户。</p></div>
+                </div>
+                <pre class="code-box">SELECT c.name, COUNT(o.id) AS order_count
+FROM customer c
+LEFT JOIN orders o ON c.id = o.customer_id
+WHERE COUNT(o.id) &gt;= 3
+GROUP BY c.name;</pre>
+                <div class="action-bar"><button class="btn" data-panel-group="student-sql" data-panel-target="sql-tests">运行测试</button><button class="btn secondary" data-panel-group="student-sql" data-panel-target="sql-submit">提交 SQL</button><button class="btn ghost" data-panel-group="student-sql" data-panel-target="sql-hints">获取提示</button></div>
+              </div>
+
+              <div class="inline-panel sql-panel" data-panel-group="student-sql" data-panel="sql-tests">
+                <div class="panel-toolbar"><div><h3>测试用例</h3><p>先看失败用例，再进入错误分析。</p></div><button class="btn ghost" data-panel-group="student-sql" data-panel-target="sql-editor">返回编辑</button></div>
+                <div class="table-wrap"><table><thead><tr><th>用例</th><th>期望</th><th>实际结果</th><th>状态</th><th>操作</th></tr></thead><tbody><tr><td>正常订单客户</td><td>返回小明、订单数 4</td><td>返回小明、订单数 4</td><td><span class="risk low">通过</span></td><td><span class="tag">无需处理</span></td></tr><tr><td>空订单客户</td><td>不返回客户</td><td>SQL 执行报错</td><td><span class="risk high">失败</span></td><td><button class="btn ghost" data-panel-group="student-sql" data-panel-target="sql-analysis">查看错误分析</button></td></tr><tr><td>边界数量客户</td><td>返回小红、订单数 3</td><td>未执行</td><td><span class="risk mid">待确认</span></td><td><button class="btn secondary" data-panel-group="student-sql" data-panel-target="sql-hints">获取提示</button></td></tr></tbody></table></div>
+                <div class="action-bar"><button class="btn" data-panel-group="student-sql" data-panel-target="sql-analysis">查看错误分析</button></div>
+              </div>
+
+              <div class="inline-panel sql-panel" data-panel-group="student-sql" data-panel="sql-analysis">
+                <div class="panel-toolbar"><div><h3>错误分析</h3><p>失败原因集中在聚合条件的位置。</p></div><button class="btn ghost" data-panel-group="student-sql" data-panel-target="sql-tests">返回测试用例</button></div>
+                <div class="detail-grid">
+                  <div class="detail-section"><h3>错误位置</h3><p>当前 SQL 在 <code>WHERE</code> 中直接使用 <code>COUNT(o.id)</code>，聚合函数还没有完成计算。</p></div>
+                  <div class="detail-section"><h3>影响结果</h3><p>测试无法正确判断订单数边界，导致空订单和临界数量用例无法稳定通过。</p></div>
+                </div>
+                <pre class="code-box">WHERE COUNT(o.id) &gt;= 3
+GROUP BY c.name;</pre>
+                <div class="action-bar"><button class="btn" data-panel-group="student-sql" data-panel-target="sql-hints">获取 AI 引导提示</button></div>
+              </div>
+
+              <div class="inline-panel sql-panel" data-panel-group="student-sql" data-panel="sql-hints">
+                <div class="panel-toolbar"><div><h3>AI 引导提示</h3><p>按提示逐步修正，不直接跳到答案。</p></div><button class="btn ghost" data-panel-group="student-sql" data-panel-target="sql-analysis">返回错误分析</button></div>
+                <div class="advice-list">
+                  <div class="advice-item"><span>1</span><p>先判断条件属于“原始行过滤”还是“分组后的结果过滤”。</p></div>
+                  <div class="advice-item"><span>2</span><p><code>WHERE</code> 发生在分组前，<code>HAVING</code> 发生在 <code>GROUP BY</code> 之后。</p></div>
+                  <div class="advice-item"><span>3</span><p>把订单数量的条件移动到 <code>HAVING COUNT(o.id) &gt;= 3</code>，再运行边界用例。</p></div>
+                </div>
+                <div class="action-bar"><button class="btn" data-panel-group="student-sql" data-panel-target="sql-editor">返回编辑</button></div>
+              </div>
+
+              <div class="inline-panel sql-panel" data-panel-group="student-sql" data-panel="sql-submit">
+                <div class="panel-toolbar"><div><h3>提交 SQL</h3><p>确认测试通过后保存本次 SQL 练习结果。</p></div><button class="btn ghost" data-panel-group="student-sql" data-panel-target="sql-editor">返回编辑</button></div>
+                <pre class="code-box">SELECT c.name, COUNT(o.id) AS order_count
+FROM customer c
+LEFT JOIN orders o ON c.id = o.customer_id
+GROUP BY c.name
+HAVING COUNT(o.id) &gt;= 3;</pre>
+                <div class="field-list"><div class="field-row"><span class="field-label">提交状态</span><span class="field-box" id="sqlSubmitStatus">待提交</span></div><div class="field-row"><span class="field-label">本次测试</span><span class="field-box">3 / 3 通过</span></div></div>
+                <div class="action-bar"><button class="btn" data-confirm="#sqlSubmitStatus" data-done-text="已提交">提交 SQL</button><button class="btn ghost" data-panel-group="student-sql" data-panel-target="sql-ability">查看能力分析</button></div>
+              </div>
+
+              <div class="inline-panel sql-panel" data-panel-group="student-sql" data-panel="sql-ability">
+                <div class="panel-toolbar"><div><h3>编程能力分析</h3><p>基于本次 SQL 测试和最近提交记录生成。</p></div><button class="btn ghost" data-panel-group="student-sql" data-panel-target="sql-submit">返回提交</button></div>
+                <div class="diagnosis-layout">
+                  <div class="ability-list">
+                    <div class="ability-row"><div><strong>连接查询</strong><span>能正确使用 LEFT JOIN</span></div><b>82%</b><div class="bar" data-bar="82"></div></div>
+                    <div class="ability-row"><div><strong>聚合过滤</strong><span>HAVING 与 WHERE 仍需巩固</span></div><b>64%</b><div class="bar" data-bar="64"></div></div>
+                    <div class="ability-row"><div><strong>边界处理</strong><span>临界数量判断有所提升</span></div><b>70%</b><div class="bar" data-bar="70"></div></div>
+                    <div class="ability-row"><div><strong>调试能力</strong><span>能根据失败用例定位原因</span></div><b>76%</b><div class="bar" data-bar="76"></div></div>
+                  </div>
+                  <div class="table-wrap compact"><table><thead><tr><th>时间</th><th>结果</th><th>说明</th></tr></thead><tbody><tr><td>10:24</td><td><span class="risk low">通过</span></td><td>修正 HAVING 条件</td></tr><tr><td>10:18</td><td><span class="risk high">失败</span></td><td>WHERE 中使用聚合函数</td></tr><tr><td>10:11</td><td><span class="risk mid">待完善</span></td><td>边界用例未覆盖</td></tr></tbody></table></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" data-view-group="student" data-view="profile">
+          <div class="subpage-title"><div><h2>个人中心</h2></div></div>
+          <div class="section-stack profile-page">
+            <div class="module-block profile-header">
+              <div class="profile-avatar-wrap">
+                <button class="profile-avatar-btn" data-avatar-toggle type="button" aria-label="头像操作"><span class="brand-mark profile-avatar">明</span></button>
+                <div class="avatar-menu" data-avatar-menu hidden><button type="button" data-avatar-action="view">查看头像</button><button type="button" data-avatar-action="edit">修改头像</button></div>
+              </div>
+              <div><div class="profile-name-row"><h3>小明</h3><button class="profile-nickname" type="button" data-nickname-edit data-nickname="小明天才" title="点击修改昵称">昵称：小明天才</button></div><div class="status-strip"><span>账号 2024210348</span><span>角色 学生</span><span>数据库原理 02 班</span></div></div>
+            </div>
+            <div class="profile-security-cards">
+              <button class="profile-security-card" type="button" data-account-modal="email" data-current="limingzhe@school.edu.cn" data-new="limingzhe2024@school.edu.cn" data-code="638912"><h3>邮箱绑定与修改</h3><p>limingzhe@school.edu.cn</p></button>
+              <button class="profile-security-card" type="button" data-account-modal="phone" data-current="138****2048" data-new="13900002048" data-code="8264"><h3>电话号码绑定与修改</h3><p>138****2048</p></button>
+              <button class="profile-security-card" type="button" data-account-modal="password"><h3>密码修改</h3><p class="password-hint">点击查看密码</p></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" data-view-group="student" data-view="notices">
+          <div class="subpage-title"><div><h2>消息通知</h2></div></div>
+          <div class="notice-layout">
+            <aside class="notice-filter">
+              <button class="active" data-panel-group="student-notice" data-panel-target="notice-all">全部通知 <span>6</span></button>
+              <button data-panel-group="student-notice" data-panel-target="notice-homework">作业 <span>2</span></button>
+              <button data-panel-group="student-notice" data-panel-target="notice-test">测评 <span>1</span></button>
+              <button data-panel-group="student-notice" data-panel-target="notice-review">批阅结果 <span>2</span></button>
+              <button data-panel-group="student-notice" data-panel-target="notice-system">系统 <span>1</span></button>
+            </aside>
+            <div class="notice-main">
+              <div class="notice-toolbar"><div class="notice-unread-header"><button class="unread-toggle" data-unread-toggle type="button"><span class="unread-dot" data-unread-dot></span><strong>未读</strong></button><span class="notice-unread-detail" data-unread-detail>2 条作业通知 · 1 条测评通知 · 1 条批阅结果</span></div><button class="btn ghost" data-mark-all-read type="button">全部标为已读</button></div>
+              <div class="unread-panel" data-unread-panel hidden></div>
+              <div class="inline-panel active" data-panel-group="student-notice" data-panel="notice-all">
+                <div class="notice-list">
+                  <div class="notice-row"><span class="status-pill">作业</span><div><strong>SQL 多表查询与聚合分析已发布</strong><p>数据库原理及应用 · 截止 09-28 23:59</p></div><div class="notice-meta"><span class="risk mid">未读</span><small>10 分钟前</small></div><button class="btn ghost" data-open-view="student:assignment-work">去提交</button></div>
+                  <div class="notice-row"><span class="status-pill">作业</span><div><strong>第 3 周事务作业补交通道关闭提醒</strong><p>补交通道将在今晚 22:00 关闭。</p></div><div class="notice-meta"><span class="tag">已读</span><small>昨天</small></div><button class="btn secondary" data-open-view="student:assignment-work">查看</button></div>
+                  <div class="notice-row"><span class="status-pill">测评</span><div><strong>聚合查询知识诊断已生成</strong><p>建议先查看诊断，再完成 6 道聚合查询专项练习。</p></div><div class="notice-meta"><span class="risk mid">未读</span><small>今天 09:20</small></div><button class="btn ghost" data-open-view="student:diagnosis">看诊断</button></div>
+                  <div class="notice-row"><span class="status-pill">批阅</span><div><strong>SQL 作业 02 已发布反馈</strong><p>包含系统反馈、最终成绩和错题解析。</p></div><div class="notice-meta"><span class="risk low">已反馈</span><small>昨天</small></div><button class="btn ghost" data-open-view="student:assignment-work">查看结果</button></div>
+                  <div class="notice-row"><span class="status-pill">批阅</span><div><strong>期中模拟测评成绩可查看</strong><p>可查看成绩详情，如有疑问可申请复核。</p></div><div class="notice-meta"><span class="risk mid">未读</span><small>周一</small></div><button class="btn ghost" data-open-view="student:assignment-exam">查看结果</button></div>
+                  <div class="notice-row"><span class="status-pill">系统</span><div><strong>账号已同步，模型服务正常</strong><p>个人信息与课程数据已同步完成。</p></div><div class="notice-meta"><span class="tag">已读</span><small>08-28</small></div><button class="btn secondary" data-status-cycle="已读|已确认">已读</button></div>
+                </div>
+              </div>
+              <div class="inline-panel" data-panel-group="student-notice" data-panel="notice-homework">
+                <div class="notice-list">
+                  <div class="notice-row"><span class="status-pill">作业</span><div><strong>SQL 多表查询与聚合分析已发布</strong><p>数据库原理及应用 · 截止 09-28 23:59</p></div><div class="notice-meta"><span class="risk mid">未读</span><small>10 分钟前</small></div><button class="btn ghost" data-open-view="student:assignment-work">去提交</button></div>
+                  <div class="notice-row"><span class="status-pill">作业</span><div><strong>第 3 周事务作业补交通道关闭提醒</strong><p>补交通道将在今晚 22:00 关闭。</p></div><div class="notice-meta"><span class="tag">已读</span><small>昨天</small></div><button class="btn secondary" data-open-view="student:assignment-work">查看</button></div>
+                </div>
+              </div>
+              <div class="inline-panel" data-panel-group="student-notice" data-panel="notice-test">
+                <div class="notice-list"><div class="notice-row"><span class="status-pill">测评</span><div><strong>聚合查询知识诊断已生成</strong><p>建议先查看诊断，再完成 6 道聚合查询专项练习。</p></div><div class="notice-meta"><span class="risk mid">未读</span><small>今天 09:20</small></div><button class="btn ghost" data-open-view="student:diagnosis">看诊断</button></div></div>
+              </div>
+              <div class="inline-panel" data-panel-group="student-notice" data-panel="notice-review">
+                <div class="notice-list">
+                  <div class="notice-row"><span class="status-pill">批阅</span><div><strong>SQL 作业 02 已发布反馈</strong><p>包含系统反馈、最终成绩和错题解析。</p></div><div class="notice-meta"><span class="risk low">已反馈</span><small>昨天</small></div><button class="btn ghost" data-open-view="student:assignment-work">查看结果</button></div>
+                  <div class="notice-row"><span class="status-pill">批阅</span><div><strong>期中模拟测评成绩可查看</strong><p>可查看成绩详情，如有疑问可申请复核。</p></div><div class="notice-meta"><span class="risk mid">未读</span><small>周一</small></div><button class="btn ghost" data-open-view="student:assignment-exam">查看结果</button></div>
+                </div>
+              </div>
+              <div class="inline-panel" data-panel-group="student-notice" data-panel="notice-system">
+                <div class="notice-list"><div class="notice-row"><span class="status-pill">系统</span><div><strong>账号已同步，模型服务正常</strong><p>个人信息与课程数据已同步完成。</p></div><div class="notice-meta"><span class="tag">已读</span><small>08-28</small></div><button class="btn secondary" data-status-cycle="已读|已确认">已读</button></div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" data-view-group="student" data-view="support">
+          <div class="subpage-title"><div><h2>帮助与反馈</h2></div></div>
+          <div class="section-stack">
+            <div class="inline-panel active" data-panel-group="student-support" data-panel="support-guide">
+              <div class="panel-toolbar"><div><h3>帮助中心</h3><p>按常见学习流程定位问题，仍无法解决时提交反馈工单。</p></div><button class="btn" data-panel-group="student-support" data-panel-target="support-ticket">提交问题反馈</button></div>
+              <div class="support-layout">
+                <div class="support-list">
+                  <div class="support-item"><span class="status-pill">作业</span><div><strong>作业提交问题</strong><p>检查附件格式、诚信确认、提交状态和截止时间。</p></div></div>
+                  <div class="support-item"><span class="status-pill">批阅</span><div><strong>批阅结果查看</strong><p>提交后可在我的作业页查看系统反馈、最终成绩和错题解析。</p></div></div>
+                  <div class="support-item"><span class="status-pill">SQL</span><div><strong>SQL 在线练习</strong><p>先运行测试，再根据失败用例查看错误分析和 AI 引导提示。</p></div></div>
+                  <div class="support-item"><span class="status-pill">账号</span><div><strong>账号与通知</strong><p>个人中心可维护手机号与邮箱，消息通知页可查看作业、测评和系统提醒。</p></div></div>
+                </div>
+                <aside class="support-side">
+                  <h3>当前支持状态</h3>
+                  <div class="audit-line"><span>服务状态</span><strong>正常</strong></div>
+                  <div class="audit-line"><span>联系方式</span><strong>138****2048</strong></div>
+                  <div class="audit-line"><span>处理方式</span><strong>工单反馈</strong></div>
+                  <button class="btn" data-panel-group="student-support" data-panel-target="support-ticket">提交问题反馈</button>
+                  <div class="support-ai-entry">
+                    <strong>常见问题即时处理</strong>
+                    <p>账号、提交、批阅、通知等常见问题。</p>
+                    <button class="btn ghost" data-panel-group="student-support" data-panel-target="support-ai-service">进入 AI客服</button>
+                  </div>
+                </aside>
+              </div>
+            </div>
+            <div class="inline-panel" data-panel-group="student-support" data-panel="support-ticket">
+              <div class="panel-toolbar"><div><h3>反馈工单</h3><p>提交后由课程支持人员处理。</p></div><button class="btn ghost" data-panel-group="student-support" data-panel-target="support-guide">返回帮助中心</button></div>
+              <div class="field-list"><div class="field-row"><span class="field-label">问题类型</span><span class="field-box">批阅结果</span></div><div class="field-row"><span class="field-label">联系方式</span><span class="field-box">138****2048</span></div><div class="field-row"><span class="field-label">问题描述</span><span class="field-box">无法查看批阅详情。</span></div><div class="field-row"><span class="field-label">状态</span><span class="field-box" id="studentTicketStatus">待提交</span></div></div>
+              <div class="action-bar center"><button class="btn" data-confirm="#studentTicketStatus" data-done-text="工单已提交">提交反馈</button></div>
+            </div>
+            <div class="inline-panel" data-panel-group="student-support" data-panel="support-ai-service">
+              <div class="panel-toolbar"><div><h3>AI客服</h3><p>处理账号、提交、批阅和通知等常见问题。</p></div><button class="btn ghost" data-panel-group="student-support" data-panel-target="support-guide">返回帮助中心</button></div>
+              <div class="support-chat">
+                <div class="support-quick-list">
+                  <button class="btn secondary" data-support-question="账号问题">账号问题</button>
+                  <button class="btn secondary" data-support-question="作业提交">作业提交</button>
+                  <button class="btn secondary" data-support-question="批阅结果">批阅结果</button>
+                  <button class="btn secondary" data-support-question="消息通知">消息通知</button>
+                </div>
+                <div class="support-chat-log" data-support-log><div class="chat-line ai">你好，我是 AI客服。可以帮你排查账号、提交、批阅查看和通知类常见问题。</div></div>
+                <div class="inline-field"><input data-support-input value="无法查看批阅详情怎么办？"><button class="btn" data-support-send>发送</button></div>
+                <div class="action-bar"><button class="btn ghost" data-panel-group="student-support" data-panel-target="support-ticket">转为反馈工单</button></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+  <div class="drawer-backdrop"></div>
+  <div class="assistant-panel"><h3>AI 学习助手</h3><div class="chat-log" data-ai-log><div class="chat-line ai">我可以答疑、定位错题原因和推荐练习，学习评价以课程发布结果为准。</div></div><div class="field"><input data-ai-input value="HAVING 和 WHERE 有什么区别？"></div><button class="btn" data-ai-send>发送</button></div>
+  <button class="btn assistant-fab" data-ai-toggle>AI学习助手</button>
+  <script src="assets/app.js"></script>
+</body>
+</html>

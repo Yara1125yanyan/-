@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>孝伴管理端</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+:root{--g:#1F8F6A;--g2:#E5F3EC;--g3:#C9E7D8;--ink:#1D2A24;--mu:#6C7A72;--line:#E3E9E4;--bg:#F4F6F3;--card:#fff;--warn:#E8892B;--warn2:#FDF0E2;--red:#D64545;--red2:#FBE8E8;--blue:#3B7DD8;--blue2:#E7F0FB;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-size:14px;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+.hide{display:none!important}
+/* login */
+.login{min-height:100%;display:grid;grid-template-columns:1.1fr 1fr}
+.login .art{background:linear-gradient(150deg,#1F8F6A,#2BA37C 55%,#7CC9A6);color:#fff;padding:56px;display:flex;flex-direction:column;justify-content:space-between}
+.login .art h1{font-size:40px;margin:0 0 8px;letter-spacing:.06em}
+.login .art p{margin:0;opacity:.9;font-size:16px}
+.login .art blockquote{margin:0;font-size:22px;line-height:1.6;font-weight:500}
+.login .form{display:flex;align-items:center;justify-content:center;padding:40px}
+.login .box{width:340px}
+.login h2{margin:0 0 6px;font-size:24px}
+.login .sub{color:var(--mu);margin:0 0 28px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.field label{font-size:13px;color:var(--mu)}
+.inp{height:42px;border:1px solid var(--line);border-radius:8px;padding:0 12px;background:#fff;outline:none}
+.inp:focus{border-color:var(--g);box-shadow:0 0 0 3px var(--g2)}
+.btn{height:38px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.btn:hover{border-color:var(--g);color:var(--g)}
+.btn.pri{background:var(--g);border-color:var(--g);color:#fff}
+.btn.pri:hover{background:#187858}
+.btn.full{width:100%;height:44px;font-size:15px}
+.btn.sm{height:30px;padding:0 12px;font-size:13px}
+.chk{display:flex;gap:8px;align-items:center;color:var(--mu);font-size:13px;margin:-4px 0 20px}
+/* shell */
+.app{display:grid;grid-template-columns:220px 1fr;min-height:100%}
+.side{background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:20px 14px}
+.logo{display:flex;align-items:center;gap:10px;padding:0 8px 22px;font-weight:700;font-size:17px}
+.logo i{width:32px;height:32px;border-radius:9px;background:var(--g);display:grid;place-items:center;color:#fff;font-style:normal;font-size:15px}
+.nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;margin-bottom:4px;cursor:pointer}
+.nav a:hover{background:var(--bg)}
+.nav a.on{background:var(--g2);color:var(--g);font-weight:500}
+.nav svg{width:18px;height:18px}
+.me{margin-top:auto;display:flex;gap:10px;align-items:center;padding:12px 8px;border-top:1px solid var(--line)}
+.ava{width:36px;height:36px;border-radius:50%;background:var(--g3);color:var(--g);display:grid;place-items:center;font-weight:700;flex:none}
+.me b{display:block;font-size:13px}.me span{font-size:12px;color:var(--mu)}
+main{padding:22px 28px 40px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.top h1{font-size:20px;margin:0}
+.top .date{color:var(--mu);font-size:13px}
+.crumb{color:var(--mu);font-size:13px;margin-bottom:4px}
+.crumb a{color:var(--g);cursor:pointer}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g2{grid-template-columns:1.4fr 1fr}
+.g2e{grid-template-columns:1fr 1fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;min-width:0}
+.card h3{margin:0 0 12px;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.card h3 small{font-weight:400;color:var(--mu);font-size:12px}
+.kpi .lab{color:var(--mu);font-size:13px}
+.kpi .num{font-size:28px;font-weight:700;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.kpi .num small{font-size:14px;color:var(--mu);font-weight:400;margin-left:2px}
+.delta{font-size:12px}.up{color:var(--g)}.down{color:var(--red)}
+.kpi.alert{border-color:#F3C6C6;background:linear-gradient(0deg,#fff,#fff8f8)}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--mu)}
+.legend i{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.bars{display:flex;flex-direction:column;gap:10px}
+.bar{display:grid;grid-template-columns:72px 1fr 36px;gap:10px;align-items:center;font-size:13px}
+.bar .t{height:10px;border-radius:5px;background:var(--bg);overflow:hidden}
+.bar .t b{display:block;height:100%;border-radius:5px}
+.bar em{font-style:normal;text-align:right;color:var(--mu);font-variant-numeric:tabular-nums}
+.ai{background:linear-gradient(135deg,#F2FAF6,#fff);border-color:var(--g3)}
+.ai .tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:10px;background:var(--g);color:#fff;margin-right:6px}
+.ai ul{margin:8px 0 0;padding-left:18px;color:#3A4740}
+.ai li{margin:4px 0}
+.alist{display:flex;flex-direction:column}
+.alist div{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+.alist div:last-child{border:0}
+.alist small{color:var(--mu)}
+/* table */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.toolbar .inp{height:36px;min-width:240px}
+.toolbar select.inp{min-width:120px}
+.toolbar .sp{flex:1}
+table{width:100%;border-collapse:collapse}
+th{font-weight:500;color:var(--mu);font-size:13px;text-align:left;padding:10px 12px;background:#FAFBFA;border-bottom:1px solid var(--line)}
+td{padding:12px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+tr:hover td{background:#FAFCFB}
+.pill{display:inline-block;font-size:12px;padding:2px 10px;border-radius:12px}
+.pill.ok{background:var(--g2);color:var(--g)}.pill.low{background:var(--blue2);color:var(--blue)}.pill.mid{background:var(--warn2);color:var(--warn)}.pill.high{background:var(--red2);color:var(--red)}
+.link{color:var(--g);cursor:pointer;background:none;border:0;padding:0}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:6px}
+.pager{display:flex;justify-content:space-between;align-items:center;margin-top:14px;color:var(--mu);font-size:13px}
+.pager span b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:6px;margin-left:4px;font-weight:400}
+.pager span b.on{background:var(--g);color:#fff}
+/* detail */
+.prof{display:flex;gap:16px;align-items:center}
+.prof .ava{width:56px;height:56px;font-size:20px}
+.prof h2{margin:0;font-size:20px}
+.prof p{margin:4px 0 0;color:var(--mu)}
+.mini4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.mini4 div{background:var(--bg);border-radius:10px;padding:12px}
+.mini4 small{color:var(--mu);font-size:12px}.mini4 b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.tl{display:flex;flex-direction:column}
+.tl .it{display:grid;grid-template-columns:64px 1fr auto;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.tl .it:last-child{border:0}
+.tl .d{color:var(--mu);font-size:12px}.tl .d b{display:block;color:var(--ink);font-size:14px}
+.tl p{margin:2px 0 0;color:#3A4740}
+.tl .s{text-align:right;font-size:12px;color:var(--mu)}
+.tl .s b{display:block;font-size:16px;color:var(--ink)}
+.score{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.score div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.score small{color:var(--mu);font-size:12px}
+.score b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.score b span{font-size:12px;color:var(--mu);font-weight:400}
+.score .lo b{color:var(--warn)}
+.total{display:flex;align-items:baseline;gap:8px}
+.total b{font-size:32px;color:var(--g)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:12px;padding:3px 10px;border-radius:12px;background:var(--bg);color:#3A4740}
+/* modal */
+.mask{position:fixed;inset:0;background:rgba(20,30,25,.35);display:grid;place-items:center;z-index:9}
+.modal{width:560px;max-width:92vw;background:#fff;border-radius:14px;padding:24px}
+.modal h3{margin:0 0 18px;font-size:18px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.fgrid .full{grid-column:1/-1}
+textarea.inp{height:84px;padding:10px 12px;resize:vertical}
+.hint{font-size:12px;color:var(--mu)}
+.acts{display:flex;justify-content:flex-end;gap:10px;margin-top:6px}
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:8px;z-index:10}
+</style>
+</head>
+<body>
+
+<!-- 登录 -->
+<section class="login" id="login">
+  <div class="art">
+    <div><h1>孝伴</h1><p>失能老人智慧陪护平台 · 管理端</p></div>
+    <blockquote>科技赋能陪伴<br>数据见证温度</blockquote>
+    <p style="font-size:13px;opacity:.75">示例原型 · 数据均为虚构</p>
+  </div>
+  <div class="form"><div class="box">
+    <h2>管理员登录</h2><p class="sub">欢迎使用孝伴管理端</p>
+    <div class="field"><label for="acc">账号</label><input id="acc" class="inp" value="admin_wang"></div>
+    <div class="field"><label for="pwd">密码</label><input id="pwd" class="inp" type="password" value="12345678"></div>
+    <label class="chk"><input type="checkbox" checked> 记住我</label>
+    <button class="btn pri full" id="doLogin">登录</button>
+  </div></div>
+</section>
+
+<!-- 主界面 -->
+<div class="app hide" id="app">
+  <aside class="side">
+    <div class="logo"><i>孝</i>孝伴管理端</div>
+    <nav class="nav">
+      <a data-go="dash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13h8V3H3zM13 21h8V11h-8zM13 3v6h8V3zM3 21h8v-6H3z"/></svg>数据监控</a>
+      <a data-go="elders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg>老人管理</a>
+      <a data-go="records"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 4h8l3 3v13H5V4z"/><path d="M9 11h6M9 15h6"/></svg>服务记录</a>
+    </nav>
+    <div class="me"><span class="ava">王</span><div><b>王主任</b><span>阳光养老院 · 管理员</span></div></div>
+  </aside>
+  <main id="main"></main>
+</div>
+
+<div id="modal"></div>
+
+<script src="data.js"></script>
+<script>
+(function(){
+var X=window.XB, main=document.getElementById('main');
+var stack=[];
+function pill(l){return '<span class="pill '+l.c+'">'+l.t+'</span>';}
+function top(title,crumb){return '<div class="top"><div>'+(crumb?'<div class="crumb">'+crumb+'</div>':'')+'<h1>'+title+'</h1></div><span class="date">2026年4月28日 星期二</span></div>';}
+function toast(t){var d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove();},1800);}
+
+function dash(){
+  var E=X.elders, avgB=Math.round(E.reduce(function(s,e){return s+X.last(e.barthel);},0)/E.length), avgM=Math.round(E.reduce(function(s,e){return s+X.last(e.mmse);},0)/E.length);
+  var alerts=E.filter(function(e){return e.alert;});
+  var dist={ok:0,low:0,mid:0,high:0}; E.forEach(function(e){dist[X.barthelLevel(X.last(e.barthel)).c]++;});
+  var trendB=[0,1,2,3,4].map(function(i){return Math.round(E.reduce(function(s,e){return s+e.barthel[i];},0)/E.length);});
+  var trendM=[0,1,2,3,4].map(function(i){return Math.round(E.reduce(function(s,e){return s+e.mmse[i];},0)/E.length);});
+  var mx=Math.max(1,E.length);
+  var lv=[['自理','ok','#1F8F6A'],['轻度依赖','low','#3B7DD8'],['中度依赖','mid','#E8892B'],['重度依赖','high','#D64545']];
+  main.innerHTML=top('您好，王主任')+
+  '<div class="grid g4">'+
+   '<div class="card kpi"><div class="lab">在院老人</div><div class="num">128<small>人</small></div><span class="delta up">较上月 +2</span></div>'+
+   '<div class="card kpi"><div class="lab">本月服务次数</div><div class="num">456<small>次</small></div><span class="delta up">较上月 +12%</span></div>'+
+   '<div class="card kpi"><div class="lab">平均 Barthel 指数</div><div class="num">'+avgB+'<small>/100</small></div><span class="delta up">较上月 +1.6</span></div>'+
+   '<div class="card kpi alert"><div class="lab">状态异常待关注</div><div class="num" style="color:var(--red)">'+alerts.length+'<small>人</small></div><span class="delta down">评分连续下降</span></div>'+
+  '</div>'+
+  '<div class="grid g2" style="margin-top:16px">'+
+   '<div class="card"><h3>全院平均分趋势<small class="legend"><span><i style="background:#1F8F6A"></i>Barthel（/100）</span><span><i style="background:#3B7DD8"></i>MMSE（/30，已换算）</span></small></h3>'+X.lineChart([{data:trendB,color:'#1F8F6A',area:true},{data:trendM.map(function(v){return Math.round(v/30*100);}),color:'#3B7DD8'}])+'</div>'+
+   '<div class="card"><h3>失能等级分布<small>按最新 Barthel 评分</small></h3><div class="bars">'+lv.map(function(l){return '<div class="bar"><span>'+l[0]+'</span><div class="t"><b style="width:'+(dist[l[1]]/mx*100)+'%;background:'+l[2]+'"></b></div><em>'+dist[l[1]]+'人</em></div>';}).join('')+'</div>'+
+   '<p class="hint" style="margin:14px 0 0">样例仅展示 6 位老人</p></div>'+
+  '</div>'+
+  '<div class="grid g2e" style="margin-top:16px">'+
+   '<div class="card"><h3>需关注老人<small>Barthel 或 MMSE 连续 3 次下降</small></h3><div class="alist">'+alerts.map(function(e){return '<div data-elder="'+e.id+'"><span><span class="dot"></span><b>'+e.name+'</b>　'+e.room+'室</span><small>Barthel '+e.barthel[2]+' → '+X.last(e.barthel)+'　MMSE '+e.mmse[2]+' → '+X.last(e.mmse)+'　›</small></div>';}).join('')+'</div></div>'+
+   '<div class="card ai"><h3><span><span class="tag">AI</span>运营建议</span><small>基于近 30 天服务记录</small></h3>'+
+   '<div style="color:#3A4740">全院平均自理能力稳步提升，进食、穿衣两项进步最明显；2 位老人评分连续下降，建议优先安排有护理背景的志愿者。</div>'+
+   '<ul><li>陈桂英近一月饮食减少、Barthel 下降 15 分，建议联系家属并安排营养评估。</li><li>李国华反映睡眠差，可增加午后散步类活动。</li><li>本周文娱活动占比 45%，康复训练偏少，可在周三、周五增加肢体训练排班。</li></ul></div>'+
+  '</div>';
+}
+
+function elders(filter){
+  filter=filter||{q:'',lv:'all',ab:'all'};
+  var rows=X.elders.filter(function(e){
+    var b=X.barthelLevel(X.last(e.barthel));
+    return (!filter.q||e.name.indexOf(filter.q)>-1||e.room.indexOf(filter.q)>-1)&&(filter.lv==='all'||b.c===filter.lv)&&(filter.ab==='all'||(filter.ab==='y')===e.alert);
+  });
+  main.innerHTML=top('老人管理')+'<div class="card">'+
+   '<div class="toolbar"><input class="inp" id="q" placeholder="搜索姓名 / 房间号" value="'+filter.q+'">'+
+   '<select class="inp" id="lv"><option value="all">全部失能等级</option><option value="ok">自理</option><option value="low">轻度依赖</option><option value="mid">中度依赖</option><option value="high">重度依赖</option></select>'+
+   '<select class="inp" id="ab"><option value="all">是否异常：全部</option><option value="y">异常</option><option value="n">正常</option></select>'+
+   '<span class="sp"></span><button class="btn pri" id="add">+ 新增老人</button></div>'+
+   '<table><thead><tr><th>姓名</th><th>性别 / 年龄</th><th>房间</th><th>Barthel</th><th>失能等级</th><th>MMSE</th><th>认知状态</th><th>最近评估</th><th>状态</th><th></th></tr></thead><tbody>'+
+   (rows.length?rows.map(function(e){var b=X.last(e.barthel),m=X.last(e.mmse);return '<tr><td><b>'+e.name+'</b></td><td>'+e.sex+' · '+e.age+'</td><td>'+e.room+'</td><td>'+b+'</td><td>'+pill(X.barthelLevel(b))+'</td><td>'+m+'</td><td>'+pill(X.mmseLevel(m))+'</td><td>2026-04-2'+(e.id%9)+'</td><td>'+(e.alert?'<span class="dot"></span>需关注':'<span style="color:var(--mu)">正常</span>')+'</td><td><button class="link" data-elder="'+e.id+'">查看</button></td></tr>';}).join(''):'<tr><td colspan="10" style="text-align:center;color:var(--mu);padding:40px">没有符合条件的老人</td></tr>')+
+   '</tbody></table><div class="pager"><span>共 128 位老人（示例展示 '+rows.length+' 位）</span><span><b class="on">1</b><b>2</b><b>3</b><b>…</b><b>13</b></span></div></div>';
+  document.getElementById('lv').value=filter.lv;document.getElementById('ab').value=filter.ab;
+  ['q','lv','ab'].forEach(function(id){document.getElementById(id).addEventListener(id==='q'?'input':'change',function(){var f={q:document.getElementById('q').value,lv:document.getElementById('lv').value,ab:document.getElementById('ab').value};elders(f);var q=document.getElementById('q');q.focus();q.setSelectionRange(q.value.length,q.value.length);});});
+  document.getElementById('add').onclick=newElder;
+}
+
+function elderDetail(id){
+  var e=X.elder(id),b=X.last(e.barthel),m=X.last(e.mmse);
+  var recs=X.records.filter(function(r){return r.elder===id;});
+  main.innerHTML=top(e.name,'<a data-go="elders">老人管理</a> / 老人详情')+
+  '<div class="grid g2"><div class="card">'+
+   '<div class="prof"><span class="ava">'+e.name[0]+'</span><div><h2>'+e.name+' '+pill(X.barthelLevel(b))+' '+pill(X.mmseLevel(m))+'</h2><p>'+e.sex+' · '+e.age+'岁 · '+e.room+'室 · '+e.since+'年入住 · 学历：'+e.edu+'</p></div></div>'+
+   '<div class="mini4"><div><small>累计服务</small><b>'+e.visits+'</b></div><div><small>本月服务</small><b>'+e.month+'</b></div><div><small>Barthel</small><b>'+b+'</b></div><div><small>MMSE</small><b>'+m+'</b></div></div>'+
+   '<p class="hint" style="margin:14px 0 0">备注：'+e.note+'</p></div>'+
+   '<div class="card ai"><h3><span><span class="tag">AI</span>陪护建议</span><small>基于最近 3 次评估</small></h3><div style="color:#3A4740">'+(e.alert?'近 3 次评分持续下降，建议本周内复评并通知家属。':'近 3 次评分平稳上升，精细动作有改善。')+'下次陪护建议：</div><ul><li>互动时加入握力球训练，每次约 5 分钟。</li><li>引导老人回忆年轻时的职业细节，有助于认知维持。</li></ul></div></div>'+
+  '<div class="grid g2" style="margin-top:16px"><div class="card"><h3>评分趋势<small class="legend"><span><i style="background:#1F8F6A"></i>Barthel</span><span><i style="background:#3B7DD8"></i>MMSE（换算为百分制）</span></small></h3>'+X.lineChart([{data:e.barthel,color:'#1F8F6A',area:true},{data:e.mmse.map(function(v){return Math.round(v/30*100);}),color:'#3B7DD8'}])+'</div>'+
+  '<div class="card"><h3>近期服务记录</h3><div class="tl">'+(recs.length?recs.map(function(r){var v=X.vol(r.vol);return '<div class="it"><div class="d"><b>'+r.date.slice(5)+'</b>'+r.dur+' 分钟</div><div><div class="chips">'+r.acts.map(function(a){return '<span class="chip">'+a+'</span>';}).join('')+'</div><p>'+r.note+'</p><small class="hint">记录人：'+v.name+'</small></div><div class="s"><b>'+r.barthel+'</b>Barthel</div></div>';}).join(''):'<p class="hint">暂无服务记录</p>')+'</div></div></div>';
+}
+
+function records(q){
+  q=q||'';
+  var rows=X.records.filter(function(r){var e=X.elder(r.elder),v=X.vol(r.vol);return !q||e.name.indexOf(q)>-1||v.name.indexOf(q)>-1||r.date.indexOf(q)>-1;});
+  main.innerHTML=top('服务记录')+'<div class="card"><div class="toolbar"><input class="inp" id="rq" placeholder="按老人 / 志愿者 / 日期搜索" value="'+q+'"><select class="inp"><option>最新服务</option><option>最早服务</option></select></div>'+
+  '<table><thead><tr><th>服务日期</th><th>老人</th><th>志愿者</th><th>活动内容</th><th>时长</th><th>本次 Barthel</th><th>本次 MMSE</th><th></th></tr></thead><tbody>'+
+  rows.map(function(r){var e=X.elder(r.elder),v=X.vol(r.vol);return '<tr><td>'+r.date+'</td><td><button class="link" data-elder="'+e.id+'">'+e.name+'</button></td><td><button class="link" data-vol="'+v.id+'">'+v.name+'</button></td><td>'+r.acts.join('、')+'</td><td>'+r.dur+' 分钟</td><td>'+r.barthel+'</td><td>'+r.mmse+'</td><td><button class="link" data-rec="'+r.id+'">查看</button></td></tr>';}).join('')+
+  '</tbody></table><div class="pager"><span>本月共 456 条（示例展示 '+rows.length+' 条）</span><span><b class="on">1</b><b>2</b><b>…</b><b>23</b></span></div></div>';
+  var i=document.getElementById('rq');i.addEventListener('input',function(){records(i.value);var n=document.getElementById('rq');n.focus();n.setSelectionRange(n.value.length,n.value.length);});
+}
+
+function split(total,parts){var out=[],left=total;parts.forEach(function(p,i){var v=i===parts.length-1?Math.min(p.max,left):Math.min(p.max,Math.round(total*p.max/100/5)*5||0);out.push(v);left-=v;});return out;}
+function recordDetail(id){
+  var r=X.records.filter(function(x){return x.id===id;})[0],e=X.elder(r.elder),v=X.vol(r.vol);
+  var bs=fillBarthel(r.barthel), ms=fillMmse(r.mmse);
+  main.innerHTML=top('服务记录详情','<a data-go="records">服务记录</a> / 详情')+
+  '<div class="grid g2"><div class="card"><div class="prof"><span class="ava">'+e.name[0]+'</span><div><h2>'+e.name+'</h2><p>'+r.date+' · '+r.dur+' 分钟 · 记录人 <button class="link" data-vol="'+v.id+'">'+v.name+'</button></p></div></div>'+
+  '<div style="margin-top:14px" class="chips">'+r.acts.map(function(a){return '<span class="chip">'+a+'</span>';}).join('')+'</div><p style="margin:12px 0 0;color:#3A4740">'+r.note+'</p></div>'+
+  '<div class="card"><h3>本次与历史对比</h3>'+X.lineChart([{data:e.barthel,color:'#1F8F6A',area:true},{data:e.mmse.map(function(x){return Math.round(x/30*100);}),color:'#3B7DD8'}],{h:150})+'</div></div>'+
+  '<div class="card" style="margin-top:16px"><h3>Barthel 指数（日常生活能力）<span class="total"><b>'+r.barthel+'</b><span class="hint">/ 100　'+pill(X.barthelLevel(r.barthel))+'</span></span></h3><div class="score">'+X.BARTHEL.map(function(it,i){var mx=it.opts[it.opts.length-1];return '<div class="'+(bs[i]<mx?'lo':'')+'"><small>'+it.n+'</small><b>'+bs[i]+'<span> / '+mx+'</span></b></div>';}).join('')+'</div></div>'+
+  '<div class="card" style="margin-top:16px"><h3>MMSE 简易精神状态检查<span class="total"><b>'+r.mmse+'</b><span class="hint">/ 30　'+pill(X.mmseLevel(r.mmse))+'</span></span></h3><div class="score">'+X.MMSE.map(function(d,i){return '<div class="'+(ms[i]<d.max?'lo':'')+'"><small>'+d.n+'</small><b>'+ms[i]+'<span> / '+d.max+'</span></b></div>';}).join('')+'</div></div>';
+}
+function fillBarthel(total){var res=X.BARTHEL.map(function(){return 0;}),left=total,order=[0,3,6,7,8,4,5,9,1,2];var i=0;while(left>0&&i<200){var k=order[i%10];var it=X.BARTHEL[k];var nx=it.opts.filter(function(o){return o>res[k];})[0];if(nx!==undefined&&nx-res[k]<=left){left-=nx-res[k];res[k]=nx;}i++;}return res;}
+function fillMmse(total){var res=X.MMSE.map(function(){return 0;}),left=total,order=[0,1,4,2,3];var i=0;while(left>0&&i<200){var k=order[i%5];if(res[k]<X.MMSE[k].max){res[k]++;left--;}i++;}return res;}
+
+function volDetail(id){
+  var v=X.vol(id),recs=X.records.filter(function(r){return r.vol===id;});
+  main.innerHTML=top(v.name,'<a data-go="records">服务记录</a> / 志愿者详情')+
+  '<div class="card"><div class="prof"><span class="ava">'+v.name[0]+'</span><div><h2>'+v.name+'</h2><p>'+v.school+'</p></div></div><div class="mini4"><div><small>累计服务</small><b>'+v.visits+' 次</b></div><div><small>总时长</small><b>'+v.hours+' h</b></div><div><small>陪护老人</small><b>'+v.elders+' 位</b></div><div><small>本月时长</small><b>'+X.last(v.monthHours)+' h</b></div></div></div>'+
+  '<div class="card" style="margin-top:16px"><h3>历史服务记录</h3><table><thead><tr><th>日期</th><th>老人</th><th>活动</th><th>Barthel</th><th>MMSE</th><th></th></tr></thead><tbody>'+recs.map(function(r){var e=X.elder(r.elder);return '<tr><td>'+r.date+'</td><td>'+e.name+'</td><td>'+r.acts.join('、')+'</td><td>'+r.barthel+'</td><td>'+r.mmse+'</td><td><button class="link" data-rec="'+r.id+'">查看</button></td></tr>';}).join('')+'</tbody></table></div>';
+}
+
+function newElder(){
+  var m=document.getElementById('modal');
+  m.innerHTML='<div class="mask"><div class="modal"><h3>新增老人档案</h3><div class="fgrid">'+
+  '<div class="field"><label>姓名 *</label><input class="inp" id="nn"></div><div class="field"><label>性别 *</label><select class="inp"><option>女</option><option>男</option></select></div>'+
+  '<div class="field"><label>年龄 *</label><input class="inp" type="number"></div><div class="field"><label>学历（影响 MMSE 判定线）</label><select class="inp"><option>文盲</option><option>小学</option><option selected>初中及以上</option></select></div>'+
+  '<div class="field"><label>养老院</label><input class="inp" value="阳光养老院" disabled></div><div class="field"><label>房间号 *</label><input class="inp"></div>'+
+  '<div class="field full"><label>备注</label><textarea class="inp" placeholder="失能情况、过往病史、兴趣爱好等"></textarea></div></div>'+
+  '<div class="acts"><button class="btn" id="cx">取消</button><button class="btn pri" id="ok">确认新建</button></div></div></div>';
+  document.getElementById('cx').onclick=function(){m.innerHTML='';};
+  document.getElementById('ok').onclick=function(){var n=document.getElementById('nn').value.trim();if(!n){document.getElementById('nn').focus();document.getElementById('nn').style.borderColor='var(--red)';return;}m.innerHTML='';toast('已新建：'+n+'（示例，不会保存）');};
+}
+
+var views={dash:dash,elders:elders,records:records};
+function go(v,arg){
+  document.querySelectorAll('.nav a').forEach(function(a){a.classList.toggle('on',a.dataset.go===v||(v==='elder'&&a.dataset.go==='elders')||((v==='rec'||v==='vol')&&a.dataset.go==='records'));});
+  if(v==='elder')elderDetail(arg);else if(v==='rec')recordDetail(arg);else if(v==='vol')volDetail(arg);else views[v]();
+  window.scrollTo(0,0);
+}
+document.addEventListener('click',function(ev){
+  var t=ev.target.closest('[data-go],[data-elder],[data-rec],[data-vol]');if(!t)return;
+  if(t.dataset.go)go(t.dataset.go);else if(t.dataset.elder)go('elder',+t.dataset.elder);else if(t.dataset.rec)go('rec',+t.dataset.rec);else go('vol',+t.dataset.vol);
+});
+document.getElementById('doLogin').onclick=function(){document.getElementById('login').classList.add('hide');document.getElementById('app').classList.remove('hide');go('dash');};
+if(location.hash==='#app'){document.getElementById('doLogin').click();}
+})();
+</script>
+</body>
+</html>

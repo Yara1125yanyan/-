@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>孝伴志愿者</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+:root{--g:#1F8F6A;--g2:#E5F3EC;--g3:#C9E7D8;--ink:#1D2A24;--mu:#6C7A72;--line:#E6ECE7;--bg:#F4F6F3;--warn:#E8892B;--warn2:#FDF0E2;--red:#D64545;--red2:#FBE8E8;--blue:#3B7DD8;--blue2:#E7F0FB;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-size:14px;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer;color:inherit}
+input,textarea{font:inherit;color:inherit}
+.phone{max-width:420px;margin:0 auto;min-height:100%;background:var(--bg);position:relative;padding-bottom:72px}
+.status{height:28px;display:flex;justify-content:space-between;align-items:center;padding:0 18px;font-size:12px;font-weight:500}
+.hide{display:none!important}
+.bar{height:44px;display:flex;align-items:center;justify-content:center;position:relative;font-weight:500;font-size:16px}
+.bar .back{position:absolute;left:8px;border:0;background:none;font-size:22px;padding:4px 10px;line-height:1}
+.pad{padding:0 16px}
+.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:12px}
+.card h4{margin:0 0 10px;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.card h4 small{font-weight:400;color:var(--mu);font-size:12px}
+.btn{height:44px;border-radius:22px;border:0;background:var(--g);color:#fff;width:100%;font-size:15px;font-weight:500}
+.btn.ghost{background:#fff;color:var(--g);border:1px solid var(--g)}
+.btn.sm{height:34px;width:auto;padding:0 16px;font-size:14px}
+.hint{font-size:12px;color:var(--mu)}
+/* login */
+.lg{min-height:calc(100vh - 28px);display:flex;flex-direction:column;align-items:center;padding:70px 28px 30px;background:linear-gradient(180deg,#E5F3EC,#F4F6F3 55%)}
+.lg .mark{width:76px;height:76px;border-radius:22px;background:var(--g);color:#fff;display:grid;place-items:center;font-size:34px;font-weight:700;box-shadow:0 10px 24px rgba(31,143,106,.25)}
+.lg h1{margin:18px 0 4px;font-size:26px;letter-spacing:.1em}
+.lg p{margin:0;color:var(--mu)}
+.lg .acts{margin-top:auto;width:100%;display:flex;flex-direction:column;gap:12px}
+.agree{display:flex;gap:6px;align-items:flex-start;font-size:12px;color:var(--mu);margin-top:6px}
+.agree a{color:var(--g)}
+/* header */
+.hello{background:linear-gradient(135deg,#1F8F6A,#35A982);color:#fff;padding:18px 16px 40px;border-radius:0 0 22px 22px}
+.hello .row{display:flex;align-items:center;gap:12px}
+.ava{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-weight:700;font-size:18px;flex:none}
+.hello b{font-size:17px}.hello small{display:block;opacity:.85;font-size:12px}
+.badge{margin-left:auto;font-size:12px;background:rgba(255,255,255,.2);padding:3px 10px;border-radius:12px}
+.lift{margin-top:-26px}
+.search{display:flex;gap:8px}
+.search input{flex:1;height:42px;border:1px solid var(--line);border-radius:21px;padding:0 16px;background:var(--bg);outline:none;min-width:0}
+.search input:focus{border-color:var(--g)}
+.elder{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--g3);background:#F7FCF9;border-radius:12px;margin-top:12px}
+.elder .ava{background:var(--g2);color:var(--g)}
+.elder b{display:block}.elder small{color:var(--mu);font-size:12px}
+.elder button{margin-left:auto;border:0;background:none;color:var(--g);font-size:13px}
+.recent{display:flex;flex-direction:column}
+.recent div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--line);font-size:13px;cursor:pointer}
+.recent div:last-child{border:0}
+.recent small{color:var(--mu)}
+/* form */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:16px;padding:6px 14px;font-size:13px}
+.chip.on{background:var(--g2);border-color:var(--g);color:var(--g)}
+.dur{display:flex;align-items:center;gap:10px;margin-top:12px}
+.dur input{width:80px;height:36px;border:1px solid var(--line);border-radius:8px;text-align:center}
+textarea{width:100%;height:80px;border:1px solid var(--line);border-radius:10px;padding:10px;resize:none;outline:none;margin-top:4px}
+.tabs{display:flex;background:#fff;border-radius:12px;padding:4px;margin-bottom:12px}
+.tabs button{flex:1;border:0;background:none;height:36px;border-radius:9px;font-size:14px;color:var(--mu)}
+.tabs button.on{background:var(--g);color:#fff;font-weight:500}
+.tot{display:flex;justify-content:space-between;align-items:center;background:var(--g2);border-radius:12px;padding:12px 16px;margin-bottom:12px;position:sticky;top:0;z-index:2}
+.tot b{font-size:26px;color:var(--g);font-variant-numeric:tabular-nums}
+.tot span{font-size:12px;color:var(--mu)}
+.item{padding:12px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}
+.item .n{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px}
+.item .n small{color:var(--mu)}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;height:32px;border:1px solid var(--line);background:#fff;border-radius:8px;font-size:13px;font-variant-numeric:tabular-nums}
+.seg button.on{background:var(--g);border-color:var(--g);color:#fff}
+.q{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line);font-size:13.5px;gap:10px}
+.q:last-child{border:0}
+.yn{display:flex;gap:6px;flex:none}
+.yn button{width:44px;height:28px;border-radius:14px;border:1px solid var(--line);background:#fff;font-size:12px}
+.yn button.y.on{background:var(--g);border-color:var(--g);color:#fff}
+.yn button.n.on{background:var(--red2);border-color:#F0BDBD;color:var(--red)}
+.tip{font-size:12px;color:var(--mu);background:var(--bg);border-radius:8px;padding:8px 10px;margin:4px 0 6px}
+/* stats */
+.st4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+.st4 b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.st4 small{font-size:11px;color:var(--mu)}
+.mbar{display:flex;align-items:flex-end;gap:14px;height:120px;padding:0 6px;border-bottom:1px solid var(--line)}
+.mbar div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:11px;color:var(--mu)}
+.mbar i{display:block;width:100%;max-width:34px;border-radius:6px 6px 0 0;background:var(--g3)}
+.mbar div:last-child i{background:var(--g)}
+.mlab{display:flex;gap:14px;padding:6px 6px 0}
+.mlab span{flex:1;text-align:center;font-size:11px;color:var(--mu)}
+.list .it{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.list .it:last-child{border:0}
+.list .ava{width:38px;height:38px;font-size:15px;background:var(--g2);color:var(--g)}
+.list b{display:block;font-size:14px}.list small{font-size:12px;color:var(--mu)}
+.list .h{margin-left:auto;text-align:right;font-size:12px;color:var(--mu);white-space:nowrap}
+.list .h b{color:var(--ink)}
+.sort{display:flex;gap:6px;margin-bottom:6px}
+.sort button{border:0;background:var(--bg);border-radius:12px;padding:4px 12px;font-size:12px;color:var(--mu)}
+.sort button.on{background:var(--g2);color:var(--g)}
+.cert{background:linear-gradient(135deg,#FFF8EC,#fff);border:1px solid #F3DDB5;border-radius:14px;padding:16px;display:flex;align-items:center;gap:14px;cursor:pointer}
+.cert .medal{width:46px;height:46px;border-radius:50%;background:#F2B544;color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.cert b{display:block}.cert small{color:#9A7A3E;font-size:12px}
+.prog{height:6px;background:#F5E7CC;border-radius:3px;margin-top:6px;overflow:hidden}
+.prog i{display:block;height:100%;background:#F2B544}
+.pill{display:inline-block;font-size:11px;padding:1px 8px;border-radius:10px;margin-left:4px}
+.pill.ok{background:var(--g2);color:var(--g)}.pill.low{background:var(--blue2);color:var(--blue)}.pill.mid{background:var(--warn2);color:var(--warn)}.pill.high{background:var(--red2);color:var(--red)}
+.mini4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;margin-top:12px}
+.mini4 div{background:var(--bg);border-radius:10px;padding:8px 2px}
+.mini4 b{display:block;font-size:17px}.mini4 small{font-size:11px;color:var(--mu)}
+.ai{background:linear-gradient(135deg,#F2FAF6,#fff);border:1px solid var(--g3)}
+.ai ul{margin:6px 0 0;padding-left:18px;font-size:13px;color:#3A4740}
+.tl .it{padding:10px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.tl .it:last-child{border:0}
+.tl .it small{color:var(--mu)}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:13px;color:var(--mu);margin-bottom:4px}
+.field input,.field select{width:100%;height:40px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:#fff;font:inherit}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* tabbar */
+.tabbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:420px;height:64px;background:#fff;border-top:1px solid var(--line);display:flex;z-index:5}
+.tabbar button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;color:var(--mu)}
+.tabbar button.on{color:var(--g)}
+.tabbar svg{width:22px;height:22px}
+.mask{position:fixed;inset:0;background:rgba(20,30,25,.4);display:grid;place-items:center;z-index:9;padding:24px}
+.dlg{background:#fff;border-radius:16px;padding:22px;width:100%;max-width:320px;text-align:center}
+.dlg h3{margin:0 0 6px;font-size:17px}
+.dlg p{margin:0 0 18px;color:var(--mu);font-size:13px}
+.dlg .two{display:flex;gap:10px}
+.toast{position:fixed;top:40%;left:50%;transform:translateX(-50%);background:rgba(29,42,36,.9);color:#fff;padding:12px 20px;border-radius:10px;z-index:10;font-size:14px}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="status"><span>12:00</span><span>●●● 100%</span></div>
+  <div id="view"></div>
+  <nav class="tabbar hide" id="tabbar">
+    <button data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/><circle cx="12" cy="12" r="10"/></svg>陪护录入</button>
+    <button data-tab="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg>我的</button>
+  </nav>
+</div>
+<div id="layer"></div>
+
+<script src="data.js"></script>
+<script>
+(function(){
+var X=window.XB, V=document.getElementById('view'), L=document.getElementById('layer'), TB=document.getElementById('tabbar');
+var me=X.vol(1), state={elder:null,acts:['聊天'],dur:60,note:'',b:{},m:{},tab:'b'};
+function pill(l){return '<span class="pill '+l.c+'">'+l.t+'</span>';}
+function toast(t){var d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove();},1600);}
+function tab(t){TB.classList.remove('hide');TB.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===t);});}
+function bar(title,back){return '<div class="bar">'+(back?'<button class="back" data-back="'+back+'" aria-label="返回">‹</button>':'')+title+'</div>';}
+
+function login(){
+  TB.classList.add('hide');
+  V.innerHTML='<div class="lg"><div class="mark">孝</div><h1>孝伴</h1><p>失能老人智慧陪护平台 · 志愿者端</p>'+
+  '<div class="acts"><button class="btn" id="wx">微信授权登录</button><button class="btn ghost" id="ph">手机号登录</button>'+
+  '<label class="agree"><input type="checkbox" id="ag"> 我已阅读并同意 <a>《孝伴服务协议》</a>与<a>《隐私政策》</a></label></div></div>';
+  function enter(){if(!document.getElementById('ag').checked){toast('请先勾选同意协议');return;}home();}
+  document.getElementById('wx').onclick=enter;document.getElementById('ph').onclick=enter;
+}
+
+function head(){return '<div class="hello"><div class="row"><span class="ava">'+me.name[0]+'</span><div><b>'+me.name+'</b><small>'+me.school+'</small></div><span class="badge">● 服务中</span></div></div>';}
+
+function home(){
+  tab('home');
+  V.innerHTML=head()+'<div class="pad lift"><div class="card"><h4>查找老人档案<small>阳光养老院</small></h4>'+
+  '<div class="search"><input id="kw" placeholder="输入姓名或房间号，如：张 / 202"><button class="btn sm" id="find">查找</button></div><div id="res"></div></div>'+
+  '<div class="card"><h4>最近陪护</h4><div class="recent">'+X.records.filter(function(r){return r.vol===me.id;}).map(function(r){var e=X.elder(r.elder);return '<div data-elder="'+e.id+'"><span><b>'+e.name+'</b>　<small>'+r.acts.join('、')+'</small></span><small>'+r.date.slice(5)+' ›</small></div>';}).join('')+'</div></div></div>';
+  var kw=document.getElementById('kw');
+  function find(){var k=kw.value.trim();if(!k)return;var hit=X.elders.filter(function(e){return e.name.indexOf(k)>-1||e.room===k;});
+    var res=document.getElementById('res');
+    if(!hit.length){notFound(k);res.innerHTML='';return;}
+    res.innerHTML=hit.map(function(e){return '<div class="elder"><span class="ava">'+e.name[0]+'</span><div><b>'+e.name+' · '+(2026-e.age)+'年生</b><small>'+e.room+'室 · 上次 Barthel '+X.last(e.barthel)+'</small></div><button data-elder="'+e.id+'">详情 ›</button></div><button class="btn" style="margin-top:10px" data-start="'+e.id+'">开始本次陪护记录</button>';}).join('');
+  }
+  document.getElementById('find').onclick=find;kw.addEventListener('keydown',function(e){if(e.key==='Enter')find();});
+  kw.value='张';
+}
+
+function notFound(k){
+  L.innerHTML='<div class="mask"><div class="dlg"><h3>未找到“'+k+'”</h3><p>养老院里还没有这位老人的档案，是否新建？</p><div class="two"><button class="btn ghost" id="no">取消</button><button class="btn" id="yes">新建档案</button></div></div></div>';
+  document.getElementById('no').onclick=function(){L.innerHTML='';};
+  document.getElementById('yes').onclick=function(){L.innerHTML='';newArchive(k);};
+}
+
+function newArchive(k){
+  TB.classList.add('hide');
+  V.innerHTML=bar('新建老人档案','home')+'<div class="pad"><div class="card">'+
+  '<div class="field"><label>姓名 *</label><input value="'+(k||'')+'"></div>'+
+  '<div class="row2"><div class="field"><label>性别 *</label><select><option>女</option><option>男</option></select></div><div class="field"><label>年龄 *</label><input type="number" placeholder="如 82"></div></div>'+
+  '<div class="row2"><div class="field"><label>房间号 *</label><input placeholder="如 203"></div><div class="field"><label>学历</label><select><option>文盲</option><option>小学</option><option>初中及以上</option></select></div></div>'+
+  '<div class="field"><label>养老院</label><input value="阳光养老院" disabled></div>'+
+  '<div class="field"><label>备注</label><textarea placeholder="失能情况、过往病史、兴趣爱好等"></textarea></div>'+
+  '<p class="hint">学历会影响认知评估（MMSE）的判定线。</p></div><button class="btn" id="mk">确认新建</button></div>';
+  document.getElementById('mk').onclick=function(){toast('档案已提交，待养老院确认');setTimeout(home,900);};
+}
+
+function elderView(id,back){
+  TB.classList.add('hide');
+  var e=X.elder(id),b=X.last(e.barthel),m=X.last(e.mmse);
+  var recs=X.records.filter(function(r){return r.elder===id;});
+  V.innerHTML=bar('老人详情',back||'home')+'<div class="pad">'+
+  '<div class="card"><div style="display:flex;gap:12px;align-items:center"><span class="ava" style="background:var(--g2);color:var(--g)">'+e.name[0]+'</span><div><b style="font-size:17px">'+e.name+'</b>'+pill(X.barthelLevel(b))+'<br><small class="hint">'+e.age+'岁 · '+e.since+'年入住 · '+e.room+'室</small></div></div>'+
+  '<div class="mini4"><div><b>'+e.visits+'</b><small>累计服务</small></div><div><b>'+e.month+'</b><small>本月服务</small></div><div><b>'+b+'</b><small>Barthel</small></div><div><b>'+m+'</b><small>MMSE</small></div></div>'+
+  '<p class="hint" style="margin:10px 0 0">注意：'+e.note+'</p></div>'+
+  '<div class="card ai"><h4>AI 陪护建议<small>基于最近 3 次评估</small></h4><ul><li>互动时加入握力球训练，每次约 5 分钟。</li><li>引导老人回忆年轻时的职业细节，有助于认知维持。</li></ul></div>'+
+  '<div class="card"><h4>Barthel 趋势</h4>'+X.lineChart([{data:e.barthel,color:'#1F8F6A',area:true}],{w:360,h:150})+'</div>'+
+  '<div class="card"><h4>近期陪护</h4><div class="tl">'+(recs.length?recs.map(function(r){return '<div class="it"><b>'+r.date.slice(5)+'</b> · '+r.acts.join('、')+' · '+X.vol(r.vol).name+'<br><small>'+r.note+'</small></div>';}).join(''):'<p class="hint">暂无记录</p>')+'</div></div>'+
+  '<button class="btn" data-start="'+e.id+'">开始本次陪护记录</button></div>';
+}
+
+function record(id){
+  TB.classList.add('hide');
+  state.elder=id;state.b={};state.m={};state.tab='info';
+  var e=X.elder(id);
+  X.BARTHEL.forEach(function(it){state.b[it.k]=it.opts[Math.min(1,it.opts.length-1)];});
+  X.MMSE.forEach(function(d,i){d.qs.forEach(function(q,j){state.m[i+'-'+j]=1;});});
+  drawRecord();
+}
+function bTotal(){return X.BARTHEL.reduce(function(s,it){return s+state.b[it.k];},0);}
+function mTotal(){var s=0;for(var k in state.m)s+=state.m[k];return s;}
+function drawRecord(){
+  var e=X.elder(state.elder),acts=['聊天','文娱活动','体育活动','散步','康复训练','心理疏导'];
+  var h=bar('陪护记录 · '+e.name,'home')+'<div class="pad"><div class="tabs"><button data-t="info" class="'+(state.tab==='info'?'on':'')+'">① 活动</button><button data-t="b" class="'+(state.tab==='b'?'on':'')+'">② 生活能力</button><button data-t="m" class="'+(state.tab==='m'?'on':'')+'">③ 认知</button></div>';
+  if(state.tab==='info'){
+    h+='<div class="card"><h4>本次活动<small>可多选</small></h4><div class="chips">'+acts.map(function(a){return '<button class="chip '+(state.acts.indexOf(a)>-1?'on':'')+'" data-act="'+a+'">'+a+'</button>';}).join('')+'</div>'+
+    '<div class="dur"><span>陪护时长</span><input id="dur" type="number" value="'+state.dur+'"><span class="hint">分钟</span></div></div>'+
+    '<div class="card"><h4>活动备注</h4><textarea id="note" placeholder="老人状态、情绪、特别情况等">'+state.note+'</textarea><p class="hint" style="margin:6px 0 0">例：午饭只吃了半碗，比上周少。</p></div>'+
+    '<button class="btn" data-t="b">下一步：生活能力评估</button>';
+  }else if(state.tab==='b'){
+    var t=bTotal();
+    h+='<div class="tot"><div><span>Barthel 指数</span><br><b>'+t+'</b> <span>/ 100</span></div>'+pill(X.barthelLevel(t))+'</div><div class="card">'+
+    X.BARTHEL.map(function(it){return '<div class="item"><div class="n">'+it.n+'<small>满分 '+it.opts[it.opts.length-1]+'</small></div><div class="seg">'+it.opts.map(function(o){return '<button class="'+(state.b[it.k]===o?'on':'')+'" data-b="'+it.k+'" data-v="'+o+'">'+o+'</button>';}).join('')+'</div></div>';}).join('')+
+    '</div><button class="btn" data-t="m">下一步：认知评估</button>';
+  }else{
+    var mt=mTotal();
+    h+='<div class="tot"><div><span>MMSE 总分</span><br><b>'+mt+'</b> <span>/ 30</span></div>'+pill(X.mmseLevel(mt))+'</div>'+
+    X.MMSE.map(function(d,i){return '<div class="card"><h4>'+d.n+'<small>'+d.max+' 分</small></h4>'+(d.tip?'<div class="tip">'+d.tip+'</div>':'')+d.qs.map(function(q,j){var v=state.m[i+'-'+j];return '<div class="q"><span>'+q+'</span><span class="yn"><button class="y '+(v?'on':'')+'" data-m="'+i+'-'+j+'" data-v="1">正确</button><button class="n '+(v?'':'on')+'" data-m="'+i+'-'+j+'" data-v="0">错误</button></span></div>';}).join('')+'</div>';}).join('')+
+    '<button class="btn" id="sub">提交本次服务记录</button>';
+  }
+  V.innerHTML=h+'<div style="height:16px"></div></div>';
+  var d=document.getElementById('dur');if(d)d.oninput=function(){state.dur=+d.value;};
+  var n=document.getElementById('note');if(n)n.oninput=function(){state.note=n.value;};
+  var s=document.getElementById('sub');if(s)s.onclick=function(){toast('已提交 · Barthel '+bTotal()+' · MMSE '+mTotal());setTimeout(home,1000);};
+}
+
+function mine(sort){
+  tab('me');sort=sort||'new';
+  var mh=me.monthHours,mx=Math.max.apply(null,mh);
+  var list=[{n:'张淑芳',a:84,d:'2026.04.28',h:1},{n:'陈桂英',a:81,d:'2026.04.25',h:0.5},{n:'李国华',a:78,d:'2026.03.15',h:4},{n:'王秀兰',a:88,d:'2026.03.02',h:1},{n:'赵德明',a:76,d:'2026.02.17',h:2}];
+  if(sort==='old')list.reverse();if(sort==='most')list.sort(function(a,b){return b.h-a.h;});
+  V.innerHTML=head()+'<div class="pad lift">'+
+  '<div class="card"><div class="st4"><div><b>'+me.visits+'</b><small>累计服务</small></div><div><b>'+me.elders+'</b><small>陪护老人</small></div><div><b>'+X.last(mh)+'</b><small>本月时长 h</small></div><div><b>'+me.hours+'</b><small>总时长 h</small></div></div></div>'+
+  '<div class="cert" id="cert"><span class="medal">证</span><div style="flex:1"><b>志愿服务电子证书</b><small>已累计 '+me.hours+' 小时 · 距 40 小时证书还差 '+(40-me.hours)+' 小时</small><div class="prog"><i style="width:'+(me.hours/40*100)+'%"></i></div></div><span style="color:#9A7A3E">›</span></div>'+
+  '<div class="card" style="margin-top:12px"><h4>月度服务时长<small>单位：小时</small></h4><div class="mbar">'+mh.map(function(v){return '<div>'+v+'<i style="height:'+(v/mx*85)+'%"></i></div>';}).join('')+'</div><div class="mlab"><span>1月</span><span>2月</span><span>3月</span><span>4月</span></div></div>'+
+  '<div class="card"><h4>我的志愿记录</h4><div class="sort">'+[['new','最新'],['old','最早'],['most','时长最多']].map(function(s){return '<button data-sort="'+s[0]+'" class="'+(s[0]===sort?'on':'')+'">'+s[1]+'</button>';}).join('')+'</div><div class="list">'+
+  list.map(function(r){return '<div class="it"><span class="ava">'+r.n[0]+'</span><div><b>'+r.n+'</b><small>'+r.a+'岁 · '+r.d+'</small></div><div class="h"><b>'+r.h+'</b> h</div></div>';}).join('')+'</div></div></div>';
+  document.getElementById('cert').onclick=function(){
+    L.innerHTML='<div class="mask"><div class="dlg" style="text-align:left;border:6px double #E8C77F"><p style="margin:0;color:#9A7A3E;font-size:12px;letter-spacing:.2em;text-align:center">志 愿 服 务 证 书</p><h3 style="text-align:center;margin:10px 0 12px;font-size:20px">'+me.name+' 同学</h3><p style="color:var(--ink);font-size:13px;line-height:1.8;margin:0 0 16px">在阳光养老院参与失能老人陪护志愿服务，累计服务 <b>'+me.hours+'</b> 小时，陪护老人 '+me.elders+' 位。特发此证，以资鼓励。</p><p class="hint" style="text-align:right;margin:0 0 16px">孝伴平台 · 阳光养老院<br>2026 年 4 月</p><button class="btn" id="cc">关闭</button></div></div>';
+    document.getElementById('cc').onclick=function(){L.innerHTML='';};
+  };
+}
+
+document.addEventListener('click',function(ev){
+  var t=ev.target.closest('button,[data-elder]');if(!t)return;
+  if(t.dataset.tab){t.dataset.tab==='home'?home():mine();}
+  else if(t.dataset.back){home();}
+  else if(t.dataset.start){record(+t.dataset.start);}
+  else if(t.dataset.elder){elderView(+t.dataset.elder);}
+  else if(t.dataset.t){state.tab=t.dataset.t;drawRecord();window.scrollTo(0,0);}
+  else if(t.dataset.act){var a=t.dataset.act,i=state.acts.indexOf(a);i>-1?state.acts.splice(i,1):state.acts.push(a);drawRecord();}
+  else if(t.dataset.b){state.b[t.dataset.b]=+t.dataset.v;var y=window.scrollY;drawRecord();window.scrollTo(0,y);}
+  else if(t.dataset.m){state.m[t.dataset.m]=+t.dataset.v;var y2=window.scrollY;drawRecord();window.scrollTo(0,y2);}
+  else if(t.dataset.sort){mine(t.dataset.sort);}
+});
+login();
+})();
+</script>
+</body>
+</html>
