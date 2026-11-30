@@ -63,6 +63,10 @@ a.prow:hover{background:var(--surface)}
 .phead{padding-bottom:24px;border-bottom:1px solid var(--line);margin-bottom:28px}
 .phead h2{font-size:clamp(26px,3.4vw,38px);font-weight:900;margin:8px 0 10px;line-height:1.2}
 .phead .lead{max-width:66ch;color:var(--muted);margin:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin-top:18px}
+.stats div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.stats b{display:block;font-size:22px;line-height:1.2;color:var(--accent);font-variant-numeric:tabular-nums}
+.stats span{font-size:13px;color:var(--muted)}
 .kv{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:16px;font-size:14px}
 .kv b{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.08em;font-weight:400;margin-right:6px}
 .sec{margin:40px 0}
@@ -176,12 +180,12 @@ td:first-child{font-weight:500;white-space:nowrap}
 
 <div class="shell">
 <aside class="side">
-  <div class="me"><b>颜永艺</b><span>AI PRODUCT MANAGER</span></div>
+  <div class="me"><b>颜永艺</b></div>
   <nav class="nav" aria-label="作品目录">
     <a href="#home" data-v="home">简历</a>
     <div class="grp">项目</div>
-    <a href="#jiaogai" data-v="jiaogai">AI 辅助教学系统</a>
     <a href="#intern" data-v="intern">宏图智能 · 实习项目</a>
+    <a href="#jiaogai" data-v="jiaogai">AI 辅助教学系统</a>
     <a href="#xiaoban" data-v="xiaoban">孝伴 · 国创赛项目</a>
   </nav>
   <div class="foot">原型均可点击操作。<br>联系方式见简历。</div>
@@ -195,7 +199,7 @@ td:first-child{font-weight:500;white-space:nowrap}
   <header class="rv-top">
     <div>
       <h1>颜永艺</h1>
-      <p class="intent">求职意向：<em>AI 产品经理（实习）</em></p>
+      <p class="intent">求职意向：<em>产品经理（实习）</em></p>
       <div class="sub2">可连续实习 6 个月以上</div>
       <div class="contact"><span>17761190424</span><span>mixxxyanyan@iCloud.com</span></div>
     </div>
@@ -219,18 +223,19 @@ td:first-child{font-weight:500;white-space:nowrap}
     <div class="rv-row"><b>宏图智能数字科技股份有限公司</b><span class="r"><strong>产品经理实习生（B 端 / 数据方向）</strong>2026.06 — 2026.08</span></div>
     <div class="rv-proj">项目一：零售商品价格采集方案（某零售商）<a href="#intern-metro">查看方案 →</a></div>
     <ul>
-      <li><b>路径评估与止损：</b>从成本、周期、稳定性、合规风险 4 个维度评估官方接口、小程序抓包、OCR 三条路径；验证脚本爬取不可行后及时止损，推动抓包方案被团队采纳，并输出 OCR 备用方案。</li>
+      <li><b>方案选型：</b>从成本、周期、稳定性、合规风险 4 个维度对比官方接口、脚本爬取、小程序抓包、OCR 共 4 条采集路径；脚本爬取验证不可行后及时止损，抓包方案被团队采纳为主方案。</li>
+      <li><b>备用方案：</b>设计 OCR 备用采集流程，定义接口连续失败 3 次自动切换、6 类异常错误码及断点续采规则，降低平台风控和页面改版带来的停采风险。</li>
     </ul>
     <div class="rv-proj">项目二：供应链采购看板（PC 端 + 小程序端，多轮迭代）<a href="#intern-pc">PC 端原型 →</a><a href="#intern-mini">小程序原型 →</a></div>
     <ul>
-      <li><b>角色拆分：</b>参考甄云、SAP Ariba 等采购 SaaS，区分采购员（PC 端）与供应商（小程序端）两类角色，输出 Xmind 功能梳理、PRD 与 Axure 可交互原型。</li>
-      <li><b>PC 端迭代：</b>① 补齐索证、检疫溯源模块与到期预警，覆盖食品采购合规风险；② 比价由单一溢价对比升级为“市场均价 / 成本价 / 内部价”趋势图，按拦截、预警、正常分级；③ 统计数字改为“X 份待审核”的可操作待办，并按京东、线下商超等数据源显示同步断点，让采购员判断价格数据是否可信。</li>
-      <li><b>小程序端迭代：</b>① 区分未认证 / 已认证首页，以“认证—签约—上传”三步引导供应商入驻；② 删去经营概览等低频数据，改为按报告缺失 / 驳回 / 过期着色的待办，快捷操作精简为 3 个高频入口。</li>
+      <li><b>角色拆分：</b>调研甄云、SAP Ariba 等 7 款采购与价格产品，区分采购员（PC 端）与供应商（小程序端）两类角色，输出 Xmind 功能梳理、PRD 与 Axure 可交互原型。</li>
+      <li><b>PC 端迭代：</b>把分散在索证、供应商、商品、合同 4 个子系统里的 7 类待办集中到首页，数字点击即可处理；比价由单一溢价对比改为市场均价、成本价、内部价三价对比，按拦截、预警、正常 3 级判定；补齐检疫溯源与合同到期预警，并在首屏标出未同步的价格数据源。</li>
+      <li><b>小程序端迭代：</b>区分未认证和已认证首页，用认证、签约、上传 3 步引导供应商入驻；去掉经营概览等低频数据，首页改为 4 类按颜色区分的报告任务，快捷操作精简为 3 个高频入口。</li>
     </ul>
     <div class="rv-proj">项目三：全国县域特色食材选购模块<a href="#intern-food">查看原型 →</a></div>
     <ul>
-      <li><b>需求与建库：</b>输出需求分析文档与检索筛选 PC 端原型；以地理标志名录为权威来源，编写 Python 脚本调用 DeepSeek API 补全 1795 个县的特色食材与供应商，按“权威来源 / 仅供参考”分级。</li>
-      <li><b>AI 输出可信度验证：</b>人工比对多版提示词结果与名录、企业公开信息，发现供应商名称各版不一致、法人多为跨省重复人名等幻觉，判断 AI 不宜作为供应商信息来源，建议接入企业信息查询服务。</li>
+      <li><b>需求与建库：</b>输出需求分析文档与检索筛选 PC 端原型；以地理标志名录为权威来源，编写 Python 脚本调用 DeepSeek API 补全 1795 个县的特色食材与供应商，数据按权威来源和仅供参考两级标注。</li>
+      <li><b>数据可信度验证：</b>对比 4 个版本提示词的结果，同一县的供应商仅 6.4%（88/1378）完全一致，29.3% 的法人是跨省高频重复人名；据此判断供应商信息不能由大模型生成，建议接入企业信息查询服务。</li>
     </ul>
   </section>
 
@@ -238,22 +243,22 @@ td:first-child{font-weight:500;white-space:nowrap}
     <div class="rv-item">
       <div class="rv-row"><b>AI 辅助教学与工程认证系统（教改项目）<a href="#jiaogai">&nbsp;查看可交互原型 →</a></b><span class="r"><strong>产品经理</strong>2026.7 — 2026.10</span></div>
       <ul>
-        <li><b>需求定义：</b>以《数据库原理及应用》为试点，针对批阅工作量大、难定位薄弱知识点、认证数据整理繁琐等痛点，规划“AI 初评—教师复核—学情诊断—个性化练习—OBE 达成度分析”教学闭环。</li>
-        <li><b>多角色设计：</b>负责学生、教师、助教、课程负责人、管理员 5 类角色的模块与数据流设计，输出功能与数据流说明书（开发对接版）及可交互原型，制定 AI 评阅须教师复核、OCR 低置信转人工等规则。</li>
-        <li><b>原型走查：</b>逐角色走查原型，推动返回路径统一、消息未读筛选、快捷操作与待办去重等优化。</li>
+        <li><b>项目背景：</b>以《数据库原理及应用》为试点，面向批阅工作量大、薄弱知识点难定位、工程认证数据整理繁琐 3 个问题，建设覆盖学生、教师、助教、课程负责人、管理员 5 类角色的教学辅助系统。</li>
+        <li><b>交互与功能：</b>负责项目初期各角色端的页面布局与交互；新增 SQL 在线编程练习、学情数据回流教师端 2 项功能，让教师备课时能直接看到班级薄弱知识点。</li>
+        <li><b>原型评审：</b>初版原型生成后逐个角色走查，提出 7 类修改建议，包括按角色区分信息优先级、统一返回规则、增加学科筛选以支持多课程推广、补齐缺失页面等。</li>
       </ul>
     </div>
     <div class="rv-item">
       <div class="rv-row"><b>志愿者服务平台（国创赛项目）<a href="#xiaoban">&nbsp;查看可交互原型 →</a></b><span class="r"><strong>产品经理</strong>2026.4 — 2026.7</span></div>
       <ul>
-        <li><b>需求与设计：</b>挖掘社区养老服务门槛高、志愿者管理低效痛点，独立完成管理端与志愿者小程序双端原型（共 16 页），引入 Barthel 指数辅助评估老人状态，以时长统计与电子证书建立激励闭环。</li>
+        <li><b>需求与设计：</b>挖掘社区养老服务门槛高、志愿者管理低效痛点，独立完成管理端与志愿者小程序双端原型（共 16 页），引入 Barthel 指数辅助评估老人状态，用服务时长统计和电子证书激励志愿者持续参与。</li>
         <li><b>项目成果：</b>输出 PRD 与业务流程图，推动小程序上线体验版；3 家养老院 5 位管理者及 30 位志愿者参与测试，获国创赛校赛铜奖。</li>
       </ul>
     </div>
   </section>
 
   <section class="rv-sec"><h2><span>个人总结</span></h2>
-    <p class="small"><b>AI 产品能力：</b>能用 Python 脚本调用大模型 API 批量处理数据，并通过比对权威来源验证 AI 输出可信度、判断 AI 适用边界；了解提示词、知识库（RAG）与工作流。</p>
+    <p class="small"><b>数据能力：</b>会用 Python 调用大模型 API 批量处理数据，并对照权威来源核查结果准确性；了解提示词、知识库（RAG）与工作流。</p>
     <p class="small"><b>工具与编程：</b>Axure、墨刀、Xmind、ProcessOn；Python、SQL（PostgreSQL 取数）；熟练使用 Cursor、Codex 快速搭建可交互 Demo。</p>
     <p class="small"><b>综合素质：</b>英语四级 560 分、六级 516 分；有 B 端多角色设计与多版本迭代经验，擅长跨团队协同。</p>
   </section>
@@ -264,36 +269,37 @@ td:first-child{font-weight:500;white-space:nowrap}
 <!-- 教改 -->
 <section class="view" id="v-jiaogai" data-view="jiaogai">
   <div class="phead">
-    <span class="eyebrow">Project · 教改项目</span>
+    <span class="eyebrow">教改项目</span>
     <h2>AI 辅助教学与工程认证系统</h2>
     <p class="lead">以《数据库原理及应用》为试点，解决教师批阅工作量大、难以定位学生薄弱知识点、工程认证数据整理繁琐的问题。</p>
     <div class="kv"><span><b>角色</b>产品经理</span><span><b>时间</b>2026.07–2026.10</span><span><b>负责</b>交互与页面布局 · 新功能设计 · 原型评审</span></div>
+    <div class="stats"><div><b>5 类</b><span>用户角色</span></div><div><b>2 项</b><span>我新增的功能</span></div><div><b>7 类</b><span>原型评审建议</span></div><div><b>8 个</b><span>可交互页面</span></div></div>
   </div>
 
-  <div class="sec"><h3>教学闭环</h3>
+  <div class="sec"><h3>系统主流程</h3>
     <ol class="chain"><li><span>大纲 AI 解析</span></li><li><span>AI 初评</span></li><li><span>教师复核</span></li><li><span>学情诊断</span></li><li><span>个性化练习</span></li><li><span>OBE 达成度分析</span></li></ol>
     <p style="color:var(--muted);font-size:14px;margin-top:10px">练习与成绩数据回流到教师备课、负责人的持续改进，必要时修订下一轮课程大纲。</p>
   </div>
 
   <div class="sec"><h3>我做了什么</h3>
     <div class="did">
-      <div><h4>交互与页面布局</h4><p>项目初期负责各角色端的页面分布和交互调整：确定每个角色首页放什么、二级页面怎么组织、页面之间怎么跳转。</p></div>
-      <div><h4>新增两个功能</h4><ul><li><b>SQL 在线编程练习</b>：学生写 SQL → 跑测试用例 → 看错误分析和 AI 提示 → 提交。数据库课的核心能力是写 SQL，只做选择题测不出来。</li><li><b>学情回流教师端</b>：学生的作业、练习结果自动汇总给教师，辅助教师制作教学 PPT。让 AI 诊断的结果有人用，形成“学 → 测 → 教”的闭环。</li></ul></div>
-      <div class="wide"><h4>初版原型评审：逐个角色提出修改建议</h4>
+      <div><h4>交互与页面布局</h4><p>项目初期我负责各角色端的页面分布和交互：每个角色的首页放什么，二级页面怎么组织，页面之间怎么跳转。</p></div>
+      <div><h4>新增 2 个功能</h4><ul><li><b>SQL 在线编程练习</b>：学生在页面里直接写 SQL，系统用测试用例判分，给出错误分析和提示后再提交。数据库课要考的是写 SQL 的能力，选择题测不出来。</li><li><b>学情回流教师端</b>：学生的作业和练习结果自动汇总到教师端，教师做教学 PPT 时可以针对班级的薄弱知识点备课，诊断结果也就有了实际用处。</li></ul></div>
+      <div class="wide"><h4>初版原型评审：7 类修改建议</h4>
         <ul>
-          <li><b>按角色区分信息优先级</b>：学生首页的快捷操作和“待完成事项”重复，建议并入待办，因为学生更关心还有什么没做完；教师首页保留快捷操作并放在任务上方，因为教师常收到指令后主动发布作业。同一个组件，不同角色给出不同取舍。</li>
-          <li><b>返回规则跟着入口走</b>：从首页看板跳进二级页才显示“&lt;”返回，从侧边导航直接进入则不显示，避免多余按钮。</li>
-          <li><b>为多课程推广留口子</b>：系统要扩展到其他学科，但原型里数据库和软件工程的内容混在一起。建议课程大纲、知识点图谱、OBE 看板、管理员监控都加学科筛选，OBE 看板按学科列完成度。</li>
-          <li><b>理清业务流程</b>：课程负责人端把“创建课程 → 上传大纲 / 绑定学生 → AI 解析 CO”拆成独立页面按顺序走；去掉没有数据也没有操作的“业务概览”。</li>
+          <li><b>按角色区分信息优先级</b>：学生首页的快捷操作和“待完成事项”重复，建议并入待办，因为学生更关心还有什么没做完；教师首页保留快捷操作并放在任务上方，因为教师常收到指令后主动发布作业。</li>
+          <li><b>统一返回规则</b>：从首页看板跳进二级页才显示“&lt;”返回，从侧边导航直接进入则不显示，避免多余按钮。</li>
+          <li><b>支持多学科推广</b>：系统要扩展到其他学科，但原型里数据库和软件工程的内容混在一起。建议课程大纲、知识点图谱、OBE 看板、管理员监控都加学科筛选，OBE 看板按学科列完成度。</li>
+          <li><b>理清业务流程</b>：课程负责人端把创建课程、上传大纲与绑定学生、解析课程目标拆成独立页面，按顺序完成；去掉没有数据也没有操作的“业务概览”。</li>
           <li><b>补齐缺失页面和入口</b>：学生端缺“成绩详情”和“申请复核 / 进入诊断练习”；教师发布作业缺文件上传通道；助教的提交跟踪、异常整理缺状态筛选（待提交、待补证、异常、通过）。</li>
           <li><b>账号体系前置确认</b>：学生账号由学校统一导入还是自行注册，决定了要不要做注册页、院系 / 学号能不能改，提前和团队对齐。</li>
-          <li><b>Less is more</b>：助教端“学生沟通”短期用不上，建议暂缓；消息通知加“未读”筛选和一键已读，重要的逐条看，不重要的一次清掉。</li>
+          <li><b>暂缓低频功能</b>：助教端“学生沟通”短期用不上，建议暂缓；消息通知加“未读”筛选和一键已读。</li>
         </ul>
       </div>
     </div>
   </div>
 
-  <div class="sec"><h3>可交互原型 <span class="eyebrow">Live</span></h3>
+  <div class="sec"><h3>可交互原型</h3>
     <div class="proto" id="p-jg" data-kind="jg">
   <div class="proto-bar"><div class="vtabs"><button type="button" class="vtab on" data-src="proto/jiaogai/index.html">系统入口</button><button type="button" class="vtab" data-src="proto/jiaogai/login.html">登录</button><button type="button" class="vtab" data-src="proto/jiaogai/student.html">学生端</button><button type="button" class="vtab" data-src="proto/jiaogai/teacher.html">教师端</button><button type="button" class="vtab" data-src="proto/jiaogai/leader.html">课程负责人</button><button type="button" class="vtab" data-src="proto/jiaogai/assistant.html">助教端</button><button type="button" class="vtab" data-src="proto/jiaogai/admin.html">管理员</button><button type="button" class="vtab" data-src="proto/jiaogai/obe.html">认证报表</button></div><span class="hint">可点击操作，切换角色看不同工作台</span></div>
   <div class="stage"><div class="screen"><iframe title="可交互原型" data-src="proto/jiaogai/index.html"></iframe></div></div>
@@ -303,10 +309,11 @@ td:first-child{font-weight:500;white-space:nowrap}
 
 <section class="view" id="v-intern" data-view="intern">
   <div class="phead">
-    <span class="eyebrow">Internship · 宏图智能</span>
+    <span class="eyebrow">实习经历</span>
     <h2>宏图智能数字科技 · 产品经理实习</h2>
     <p class="lead">数智化物流领域，在 5 人产研团队中围绕团餐食堂采购场景，参与并负责 4 个项目：商品价格采集方案、供应链采购看板 PC 端、供应链采购看板小程序端、全国县域特色食材选购模块。</p>
     <div class="kv"><span><b>岗位</b>产品经理实习生（B 端 / 数据方向）</span></div>
+    <div class="stats"><div><b>4 个</b><span>参与并负责的项目</span></div><div><b>4 份</b><span>需求文档</span></div><div><b>3 套</b><span>可交互原型</span></div><div><b>1795 个</b><span>县的食材数据</span></div></div>
     <div class="subtabs" role="tablist">
       <a href="#intern-metro" data-s="metro"><small>项目一</small>商品价格采集方案</a>
       <a href="#intern-pc" data-s="pc"><small>项目二</small>采购看板 · PC 端</a>
@@ -320,6 +327,7 @@ td:first-child{font-weight:500;white-space:nowrap}
         <h2>供应链采购看板 · PC 端</h2>
     <p class="lead">采购方（团餐食堂采购员）使用的 PC 端首页。采购员原来要在 Excel 里逐条比对报价和市场均价；看板把超均价报价、到期合同、待准入供应商主动推到首页。</p>
     <div class="kv"><span><b>角色</b>产品经理实习生</span><span><b>产出</b>竞品调研 · PRD · Axure 可交互原型</span></div>
+    <div class="stats"><div><b>7 款</b><span>竞品调研</span></div><div><b>4 → 1</b><span>4 个子系统的待办集中到首页</span></div><div><b>7 类</b><span>首页待办</span></div><div><b>3 级</b><span>报价判定</span></div></div>
   </div>
   <div class="sec"><h3>可交互原型</h3><div class="proto" id="p-pc" data-kind="desk">
   <div class="stage"><div class="screen"><iframe title="可交互原型" data-src="proto/pc/v7.html"></iframe></div></div>
@@ -361,6 +369,7 @@ td:first-child{font-weight:500;white-space:nowrap}
         <h2>供应链采购看板 · 小程序端</h2>
     <p class="lead">供应商（向食堂供货的企业）使用的小程序首页。首页只放供应商必须处理的报告任务和最高频的上传操作，订单统计等经营数据移到二级页面。</p>
     <div class="kv"><span><b>角色</b>产品经理实习生</span><span><b>产出</b>需求文档 · 可交互原型</span></div>
+    <div class="stats"><div><b>3 步</b><span>入驻引导</span></div><div><b>4 类</b><span>分色任务</span></div><div><b>3 个</b><span>高频快捷入口</span></div><div><b>5 种</b><span>报告状态</span></div></div>
   </div>
   <div class="sec"><h3>可交互原型</h3><div class="proto" id="p-mini" data-kind="phone">
   <div class="stage"><div class="screen"><iframe title="可交互原型" data-src="proto/mini/v7.html"></iframe></div></div>
@@ -380,7 +389,7 @@ td:first-child{font-weight:500;white-space:nowrap}
 <h4>4. 接口建议</h4>
 <div class="tbl"><table><thead><tr><th>接口</th><th>用途</th><th>主要返回</th></tr></thead><tbody><tr><td>GET /supplier/profile</td><td>认证状态分流</td><td>auth_status、current_step</td></tr><tr><td>GET /supplier/home/tasks</td><td>任务中心</td><td>[{type, count, route, filter}]</td></tr><tr><td>GET /notice/list?scope=supplier</td><td>公告栏</td><td>[{id, title, publish_at}]</td></tr></tbody></table></div>
 <h4>5. 设计取舍</h4>
-<ul><li>删去首版的经营概览（订单量、订货重量）：供应商在现场最关心的是哪些报告要补，不是订单统计；订单数据放到【订统】页。</li><li>快捷操作只保留 3 个报告入口作为主操作：现场最频繁的动作是上传报告。</li><li>按缺失、驳回、过期分色：三种问题的处理方式不同，颜色让供应商一眼分清先处理哪个。</li></ul>
+<ul><li>删去首版的经营概览（订单量、订货重量）：供应商在现场主要处理报告补传，订单统计看得少，移到【订统】页。</li><li>快捷操作只保留 3 个报告入口作为主操作：现场最频繁的动作是上传报告。</li><li>按缺失、驳回、过期分色：三种问题的处理方式不同，颜色让供应商一眼分清先处理哪个。</li></ul>
 </article></div>
 </div>
 
@@ -388,10 +397,11 @@ td:first-child{font-weight:500;white-space:nowrap}
 <div class="sub" id="s-food" data-sub="food">
   <div class="shead">
         <h2>全国县域特色食材选购模块</h2>
-    <p class="lead">帮采购员在竞标时快速拿出有地域特色的食材方案。我负责需求分析、原型，以及用 AI 批量补全数据并验证可信度。</p>
+    <p class="lead">帮采购员在竞标时快速拿出有地域特色的食材方案。我负责需求分析和原型，并用大模型批量补全数据、核查准确性。</p>
     <div class="kv"><span><b>角色</b>产品经理实习生</span><span><b>产出</b>需求文档 · 原型 · 1795 县食材数据</span></div>
+    <div class="stats"><div><b>1795 个</b><span>县的数据补全</span></div><div><b>4 版</b><span>提示词结果对比</span></div><div><b>6.4%</b><span>供应商完全一致</span></div><div><b>29.3%</b><span>法人为跨省重名</span></div></div>
   </div>
-  <div class="sec"><div class="insight"><b>AI 能用在哪，不能用在哪</b><p>用 DeepSeek 补全 1795 个县的特色食材和供应商后，人工比对名录和企业公开信息：特色食材可作参考，但供应商名称各版本不一致、法人多为跨省重复人名。结论是 AI 不能作为供应商信息来源，建议接入企业信息查询服务。</p></div></div>
+  <div class="sec"><div class="insight"><b>大模型补全的数据能不能用</b><p>用 DeepSeek 补全 1795 个县的特色食材和供应商后，对照地理标志名录和企业公开信息核查。特色食材可以作参考；供应商不行：4 个版本提示词给出的供应商只有 6.4%（88/1378）完全一致，29.3% 的法人是跨省高频重复的人名。所以供应商信息改为接入企业信息查询服务。</p></div></div>
   <div class="sec"><h3>可交互原型</h3><div class="proto" id="p-food" data-kind="desk">
   <div class="proto-bar"><div class="vtabs"><button type="button" class="vtab on" data-src="proto/food/search.html">食材选购列表</button><button type="button" class="vtab" data-src="proto/food/archive.html">新增食材档案</button></div><span class="hint"></span></div>
   <div class="stage"><div class="screen"><iframe title="可交互原型" data-src="proto/food/search.html"></iframe></div></div>
@@ -429,6 +439,7 @@ td:first-child{font-weight:500;white-space:nowrap}
         <h2>零售商品价格自动采集方案</h2>
     <p class="lead">客户要建商品库、做比价选品，需要定期获取某零售商 App / 小程序上的商品价格。脚本直接爬取验证不可行后，转向抓包方案，并设计了 OCR 备用方案应对风控和页面改版。</p>
     <div class="kv"><span><b>角色</b>产品经理实习生</span><span><b>产出</b>方案选型 · 采集需求文档</span></div>
+    <div class="stats"><div><b>4 条</b><span>采集路径对比</span></div><div><b>4 个</b><span>评估维度</span></div><div><b>3 次</b><span>失败自动切换备用</span></div><div><b>6 类</b><span>异常处理规则</span></div></div>
   </div>
   <div class="sec"><article class="prd"><header class="prd-head"><span class="eyebrow">产品需求文档</span><h3>零售商品价格采集 需求文档</h3><p class="meta">宏图智能 · 产品经理实习</p></header>
 <h4>1. 概述</h4>
@@ -465,22 +476,23 @@ td:first-child{font-weight:500;white-space:nowrap}
 
 <section class="view" id="v-xiaoban" data-view="xiaoban">
   <div class="phead">
-    <span class="eyebrow">Project · 国创赛</span>
+    <span class="eyebrow">国创赛项目</span>
     <h2>孝伴 · 失能老人智慧陪护平台</h2>
-    <p class="lead">大学生志愿者去养老院陪护失能老人，但每次陪护没有记录，老人的状态变化看不见，志愿者也缺少持续参与的动力。孝伴用一次陪护记录把三件事连起来：志愿者现场录入，养老院看到趋势，下一次陪护有建议。</p>
-    <div class="kv"><span><b>角色</b>产品经理（独立完成双端设计）</span><span><b>时间</b>2026.04–2026.07</span><span><b>成果</b>3 家养老院、5 位管理者和 30 位志愿者参与测试 · 国创赛校赛铜奖</span></div>
+    <p class="lead">大学生志愿者去养老院陪护失能老人，但每次陪护没有记录，老人的状态变化看不见，志愿者也缺少持续参与的动力。孝伴让志愿者在现场录入陪护记录，养老院据此看到老人状态的变化，下一次陪护前也能看到建议。</p>
+    <div class="kv"><span><b>角色</b>产品经理（独立完成双端设计）</span><span><b>时间</b>2026.04–2026.07</span><span><b>成果</b>小程序上线体验版 · 国创赛校赛铜奖</span></div>
+    <div class="stats"><div><b>3 家</b><span>养老院参与测试</span></div><div><b>5 位</b><span>管理者试用</span></div><div><b>30 位</b><span>志愿者试用</span></div><div><b>2 套</b><span>标准评估量表</span></div></div>
   </div>
 
-  <div class="sec"><h3>一次陪护的数据怎么流动</h3>
-    <ol class="chain"><li><span>志愿者查找老人</span></li><li><span>记录活动与备注</span></li><li><span>Barthel / MMSE 量表评估</span></li><li><span>管理端汇总趋势、标记异常</span></li><li><span>AI 给出下次陪护建议</span></li></ol>
+  <div class="sec"><h3>陪护记录流程</h3>
+    <ol class="chain"><li><span>志愿者查找老人</span></li><li><span>记录活动与备注</span></li><li><span>Barthel / MMSE 量表评估</span></li><li><span>管理端汇总趋势、标记异常</span></li><li><span>生成下次陪护建议</span></li></ol>
   </div>
 
   <div class="sec"><h3>我做了什么</h3>
     <div class="did">
-      <div><h4>需求调研与角色划分</h4><p>访谈养老院管理者和志愿者，确定“管理者 + 志愿者”双边角色，梳理从找到老人到提交记录的业务闭环。</p></div>
-      <div><h4>用专业量表代替主观描述</h4><p>志愿者大多不是护理专业。引入 Barthel 指数（日常生活能力，10 项共 100 分）和 MMSE（认知，30 分），把“老人今天状态还行”变成可以比较的分数，管理端才能画趋势、发现下降。</p></div>
+      <div><h4>需求调研与角色划分</h4><p>访谈养老院管理者和志愿者，确定“管理者 + 志愿者”双边角色，梳理从找到老人到提交记录的完整流程。</p></div>
+      <div><h4>用专业量表代替主观描述</h4><p>志愿者大多不是护理专业。引入 Barthel 指数（日常生活能力，10 项共 100 分）和 MMSE（认知，30 分），用分数代替“状态还行”这类描述，管理端才能比较前后变化，及时发现下降。</p></div>
       <div><h4>双端按场景分工</h4><ul><li><b>志愿者端（小程序）</b>：只做现场要做的事，查老人、录记录、看建议；找不到老人时引导新建档案，不卡住流程。</li><li><b>管理端（PC）</b>：看全院数据、管理老人档案、追溯每一次服务和记录人。</li></ul></div>
-      <div><h4>异常预警与激励闭环</h4><ul><li>评分连续下降的老人自动标为“需关注”，出现在管理者首页。</li><li>服务时长统计 + 电子证书进度条，给志愿者持续参与的理由。</li></ul></div>
+      <div><h4>异常预警与志愿者激励</h4><ul><li>评分连续下降的老人自动标为“需关注”，出现在管理者首页。</li><li>统计服务时长，显示电子证书进度，鼓励志愿者长期参与。</li></ul></div>
     </div>
   </div>
 
@@ -517,7 +529,7 @@ td:first-child{font-weight:500;white-space:nowrap}
   var stabs=[].slice.call(document.querySelectorAll('[data-s]'));
   function show(){
     var id=(location.hash||'#home').slice(1), sub=null;
-    if(id.indexOf('intern')===0){sub=id.split('-')[1]||'pc'; if(!document.getElementById('s-'+sub)) sub='pc'; id='intern';}
+    if(id.indexOf('intern')===0){sub=id.split('-')[1]||'metro'; if(!document.getElementById('s-'+sub)) sub='metro'; id='intern';}
     if(!document.getElementById('v-'+id)) id='home';
     views.forEach(function(v){v.classList.toggle('on',v.dataset.view===id);});
     links.forEach(function(a){if(a.dataset.v) a.classList.toggle('on',a.dataset.v===id);});
