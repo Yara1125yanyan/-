@@ -86,6 +86,11 @@ a.prow:hover{background:var(--surface)}
 .insight{border-left:3px solid var(--mark);padding:12px 16px;background:var(--surface);border-radius:0 8px 8px 0;max-width:72ch}
 .insight b{display:block;margin-bottom:2px}
 .insight p{margin:0;color:var(--muted);font-size:14px}
+.insight p+p,.insight ul+p{margin-top:8px}
+.insight .find{margin:8px 0;padding-left:20px;color:var(--muted);font-size:14px}
+.insight .find b{display:inline;margin:0;color:var(--ink)}
+.insight .dl{display:inline-block;margin-top:10px;font-size:13px;padding:6px 12px;border:1px solid var(--accent);border-radius:6px;text-decoration:none}
+.insight .dl:hover{background:var(--accent-soft)}
 /* prototype viewer */
 .proto{border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden}
 .proto-bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid var(--line)}
@@ -235,7 +240,7 @@ td:first-child{font-weight:500;white-space:nowrap}
     <div class="rv-proj">项目三：全国县域特色食材选购模块<a href="#intern-food">查看原型 →</a></div>
     <ul>
       <li><b>需求与建库：</b>输出需求分析文档与检索筛选 PC 端原型；以地理标志名录为权威来源，编写 Python 脚本调用 DeepSeek API 补全 1795 个县的特色食材与供应商，数据按权威来源和仅供参考两级标注。</li>
-      <li><b>数据可信度验证：</b>对比 4 个版本提示词的结果，同一县的供应商仅 6.4%（88/1378）完全一致，29.3% 的法人是跨省高频重复人名；据此判断供应商信息不能由大模型生成，建议接入企业信息查询服务。</li>
+      <li><b>数据可信度验证：</b>从 AI 生成的 1378 条供应商中分层抽取 30 家，逐一到企业信息平台人工核对：83.3%（25/30）查无此企业，查得到的 5 家里有 4 家法人不符，可直接使用的仅 1 家（3.3%）；4 版提示词给出的供应商也仅 6.4% 一致。据此判断供应商信息不能由大模型生成，推动改为接入企业信息查询服务。</li>
     </ul>
   </section>
 
@@ -251,8 +256,8 @@ td:first-child{font-weight:500;white-space:nowrap}
     <div class="rv-item">
       <div class="rv-row"><b>志愿者服务平台（国创赛项目）<a href="#xiaoban">&nbsp;查看可交互原型 →</a></b><span class="r"><strong>产品经理</strong>2026.4 — 2026.7</span></div>
       <ul>
-        <li><b>需求与设计：</b>挖掘社区养老服务门槛高、志愿者管理低效痛点，独立完成管理端与志愿者小程序双端原型（共 16 页），引入 Barthel 指数辅助评估老人状态，用服务时长统计和电子证书激励志愿者持续参与。</li>
-        <li><b>项目成果：</b>输出 PRD 与业务流程图，推动小程序上线体验版；3 家养老院 5 位管理者及 30 位志愿者参与测试，获国创赛校赛铜奖。</li>
+        <li><b>需求与设计：</b>挖掘社区养老服务门槛高、志愿者管理低效痛点，独立完成管理端与志愿者小程序双端原型（共 16 页），引入 Barthel、MMSE 两套标准量表（共 40 个评估题项）量化老人状态，用服务时长统计和电子证书激励志愿者持续参与。</li>
+        <li><b>项目成果：</b>输出 PRD 与业务流程图，推动小程序上线体验版；3 家养老院 5 位管理者及 30 位志愿者参与测试，根据试用反馈完成 2 轮修改，获国创赛校赛铜奖。</li>
       </ul>
     </div>
   </section>
@@ -399,9 +404,12 @@ td:first-child{font-weight:500;white-space:nowrap}
         <h2>全国县域特色食材选购模块</h2>
     <p class="lead">帮采购员在竞标时快速拿出有地域特色的食材方案。我负责需求分析和原型，并用大模型批量补全数据、核查准确性。</p>
     <div class="kv"><span><b>角色</b>产品经理实习生</span><span><b>产出</b>需求文档 · 原型 · 1795 县食材数据</span></div>
-    <div class="stats"><div><b>1795 个</b><span>县的数据补全</span></div><div><b>4 版</b><span>提示词结果对比</span></div><div><b>6.4%</b><span>供应商完全一致</span></div><div><b>29.3%</b><span>法人为跨省重名</span></div></div>
+    <div class="stats"><div><b>1795 个</b><span>县的数据由 AI 补全</span></div><div><b>83.3%</b><span>抽检供应商查无此企业</span></div><div><b>3.3%</b><span>名称、法人、注册地全对</span></div><div><b>6.4%</b><span>4 版提示词结果一致</span></div></div>
   </div>
-  <div class="sec"><div class="insight"><b>大模型补全的数据能不能用</b><p>用 DeepSeek 补全 1795 个县的特色食材和供应商后，对照地理标志名录和企业公开信息核查。特色食材可以作参考；供应商不行：4 个版本提示词给出的供应商只有 6.4%（88/1378）完全一致，29.3% 的法人是跨省高频重复的人名。所以供应商信息改为接入企业信息查询服务。</p></div></div>
+  <div class="sec"><div class="insight"><b>AI 补全的供应商信息能不能用？我做了一次人工抽检</b><p>用 Python 调用 DeepSeek API 补全 1795 个县的特色食材和供应商，共得到 1378 条供应商。我按省份分层抽取 30 家，逐一在企业信息平台搜索核对名称、法人和注册地：</p>
+<ul class="find"><li><b>25 家（83.3%）查无此企业</b>，名称是 AI 编出来的，95% 置信区间 66%–93%</li><li>查得到的 5 家里，<b>4 家法人对不上</b></li><li>三项全对的只有 <b>1 家（3.3%）</b></li><li>另外，同一个县用 4 版提示词各跑一次，供应商名称只有 <b>6.4%</b>（88/1378）一致，<b>29.3%</b> 的法人是跨省反复出现的同一批人名</li></ul>
+<p>结论：AI 补全的特色食材可以标注为“仅供参考”使用，供应商信息不行。需求文档里，供应商字段改为接入企业信息查询服务，不再由大模型生成。</p>
+<a class="dl" href="files/supplier-check.xlsx" download="供应商人工核对表.xlsx">下载核对表（30 家明细 + 统计结果）</a></div></div>
   <div class="sec"><h3>可交互原型</h3><div class="proto" id="p-food" data-kind="desk">
   <div class="proto-bar"><div class="vtabs"><button type="button" class="vtab on" data-src="proto/food/search.html">食材选购列表</button><button type="button" class="vtab" data-src="proto/food/archive.html">新增食材档案</button></div><span class="hint"></span></div>
   <div class="stage"><div class="screen"><iframe title="可交互原型" data-src="proto/food/search.html"></iframe></div></div>
@@ -425,7 +433,7 @@ td:first-child{font-weight:500;white-space:nowrap}
 <p>导出条件：season_months 包含当月，且 is_gi = 是，且 risk_status = 合规，且 status = 已发布。导出列：食材名称、产地（省市县）、上市状态、计价方式、单位、储运条件、供应商。</p>
 <h4>6. 数据来源与可信等级</h4>
 <div class="tbl"><table><thead><tr><th>数据</th><th>来源</th><th>可信等级</th><th>展示</th></tr></thead><tbody><tr><td>食材名称、产地、地标证号</td><td>农产品地理标志名录</td><td>权威来源</td><td>正常展示</td></tr><tr><td>应季月份、简介等补充信息</td><td>大模型批量补全</td><td>仅供参考</td><td>展示时标注“仅供参考”</td></tr><tr><td>供应商、法人</td><td>企业信息查询服务</td><td>权威来源</td><td>不使用大模型生成的数据</td></tr></tbody></table></div>
-<p>依据：用 Python 调用 DeepSeek API 补全 1795 个县的数据后，人工比对名录和企业公开信息。多个版本的提示词给出的供应商名称互不一致，法人多为跨省重复的人名，因此供应商信息不能由大模型生成。</p>
+<p>依据：用 Python 调用 DeepSeek API 补全 1795 个县的数据后，从 1378 条供应商中分层抽取 30 家人工核对，83.3% 查无此企业，三项全对仅 3.3%；4 版提示词的供应商结果仅 6.4% 一致。因此供应商信息不能由大模型生成。</p>
 <h4>7. 接口建议</h4>
 <div class="tbl"><table><thead><tr><th>接口</th><th>用途</th></tr></thead><tbody><tr><td>GET /food/list</td><td>列表与筛选，参数同 3.1，分页</td></tr><tr><td>GET /food/{id} · POST /food · PUT /food/{id}</td><td>档案查看、新增、编辑</td></tr><tr><td>POST /food/import</td><td>Excel 导入，返回成功数和失败行明细</td></tr><tr><td>GET /food/export?ids= / 筛选参数</td><td>批量导出</td></tr><tr><td>GET /food/export/monthly?month=</td><td>月度采购清单</td></tr><tr><td>POST /food/sync-gi</td><td>同步地理标志名录</td></tr></tbody></table></div>
 <h4>8. 待确认</h4>
@@ -478,9 +486,9 @@ td:first-child{font-weight:500;white-space:nowrap}
   <div class="phead">
     <span class="eyebrow">国创赛项目</span>
     <h2>孝伴 · 失能老人智慧陪护平台</h2>
-    <p class="lead">大学生志愿者去养老院陪护失能老人，但每次陪护没有记录，老人的状态变化看不见，志愿者也缺少持续参与的动力。孝伴让志愿者在现场录入陪护记录，养老院据此看到老人状态的变化，下一次陪护前也能看到建议。</p>
+    <p class="lead">大学生志愿者去养老院陪护失能老人，但每次陪护没有记录，老人的状态变化看不见，志愿者也缺少持续参与的动力。孝伴让志愿者在现场录入陪护记录，养老院据此看到老人状态的变化，下一次陪护前也能看到建议。项目在 3 家养老院试用，5 位管理者和 30 位志愿者参与测试；根据试用反馈改了 2 轮，最终交付管理端和志愿者端共 16 个页面。</p>
     <div class="kv"><span><b>角色</b>产品经理（独立完成双端设计）</span><span><b>时间</b>2026.04–2026.07</span><span><b>成果</b>小程序上线体验版 · 国创赛校赛铜奖</span></div>
-    <div class="stats"><div><b>3 家</b><span>养老院参与测试</span></div><div><b>5 位</b><span>管理者试用</span></div><div><b>30 位</b><span>志愿者试用</span></div><div><b>2 套</b><span>标准评估量表</span></div></div>
+    <div class="stats"><div><b>3 家</b><span>养老院参与测试</span></div><div><b>35 人</b><span>试用（5 位管理者 + 30 位志愿者）</span></div><div><b>2 轮</b><span>根据试用反馈修改</span></div><div><b>40 项</b><span>可打分的评估题项</span></div><div><b>16 个</b><span>双端页面</span></div></div>
   </div>
 
   <div class="sec"><h3>陪护记录流程</h3>
@@ -490,7 +498,8 @@ td:first-child{font-weight:500;white-space:nowrap}
   <div class="sec"><h3>我做了什么</h3>
     <div class="did">
       <div><h4>需求调研与角色划分</h4><p>访谈养老院管理者和志愿者，确定“管理者 + 志愿者”双边角色，梳理从找到老人到提交记录的完整流程。</p></div>
-      <div><h4>用专业量表代替主观描述</h4><p>志愿者大多不是护理专业。引入 Barthel 指数（日常生活能力，10 项共 100 分）和 MMSE（认知，30 分），用分数代替“状态还行”这类描述，管理端才能比较前后变化，及时发现下降。</p></div>
+      <div><h4>用专业量表代替主观描述</h4><p>志愿者大多不是护理专业。引入 Barthel 指数（日常生活能力，10 项共 100 分）和 MMSE（认知，30 题共 30 分），一次陪护的评估拆成 40 个可打分的题项，用分数代替“状态还行”这类描述，管理端才能比较前后变化，及时发现下降。</p></div>
+      <div class="wide"><h4>试用反馈与 2 轮修改</h4><ul><li><b>第 1 轮，来自 5 位管理者</b>：管理端原来展示了大量志愿者个人信息，管理者反馈日常用不上，他们关心的是老人状态和服务是否到位。于是精简了志愿者信息，首页改为老人评分趋势和需关注名单。</li><li><b>第 2 轮，来自 30 位志愿者</b>：志愿者反馈“老人今天怎么样”很难写清楚，不同人的描述也没法比较。于是引入 Barthel 和 MMSE 两套标准量表，陪护记录从自由填写改为按题打分。</li></ul></div>
       <div><h4>双端按场景分工</h4><ul><li><b>志愿者端（小程序）</b>：只做现场要做的事，查老人、录记录、看建议；找不到老人时引导新建档案，不卡住流程。</li><li><b>管理端（PC）</b>：看全院数据、管理老人档案、追溯每一次服务和记录人。</li></ul></div>
       <div><h4>异常预警与志愿者激励</h4><ul><li>评分连续下降的老人自动标为“需关注”，出现在管理者首页。</li><li>统计服务时长，显示电子证书进度，鼓励志愿者长期参与。</li></ul></div>
     </div>

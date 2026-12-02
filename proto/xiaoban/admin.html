@@ -52,7 +52,7 @@ input,select,textarea{font:inherit;color:inherit}
 .btn.sm{height:30px;padding:0 12px;font-size:13px}
 /* shell */
 .app{display:grid;grid-template-columns:220px 1fr;min-height:100%}
-.side{background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:20px 14px}
+.side{background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:20px 14px;position:sticky;top:0;height:100vh;align-self:start}
 .logo{display:flex;align-items:center;gap:10px;padding:0 8px 22px;font-weight:700;font-size:17px}
 .logo img{width:34px;height:34px;border-radius:50%}
 .nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;margin-bottom:4px;cursor:pointer}
@@ -77,8 +77,8 @@ input,select,textarea{font:inherit;color:inherit}
 .avaedit .ava{width:64px;height:64px;font-size:24px}
 .ava{width:36px;height:36px;border-radius:50%;background:var(--g3);color:var(--g);display:grid;place-items:center;font-weight:700;flex:none}
 .me b{display:block;font-size:13px}.me span{font-size:12px;color:var(--mu)}
-main{padding:22px 28px 40px;min-width:0}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+main{padding:0 28px 40px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;margin:0 -28px 20px;padding:18px 28px 14px;position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}
 .top h1{font-size:20px;margin:0}
 .top .date{color:var(--mu);font-size:13px}
 .crumb{color:var(--mu);font-size:13px;margin-bottom:4px}
