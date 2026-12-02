@@ -14,15 +14,32 @@ button{font:inherit;cursor:pointer}
 input,select,textarea{font:inherit;color:inherit}
 .hide{display:none!important}
 /* login */
-.login{min-height:100%;display:grid;grid-template-columns:1.1fr 1fr}
-.login .art{background:linear-gradient(150deg,#1F8F6A,#2BA37C 55%,#7CC9A6);color:#fff;padding:56px;display:flex;flex-direction:column;justify-content:space-between}
-.login .art h1{font-size:40px;margin:0 0 8px;letter-spacing:.06em}
-.login .art p{margin:0;opacity:.9;font-size:16px}
-.login .art blockquote{margin:0;font-size:22px;line-height:1.6;font-weight:500}
-.login .form{display:flex;align-items:center;justify-content:center;padding:40px}
-.login .box{width:340px}
-.login h2{margin:0 0 6px;font-size:24px}
-.login .sub{color:var(--mu);margin:0 0 28px}
+.login{position:relative;min-height:100%;background:url(../../img/xiaoban/login-bg.jpg) center/cover no-repeat;display:flex;align-items:center;justify-content:flex-end;padding:40px 9vw 40px 40px;overflow:hidden}
+.login::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,60,110,.28),rgba(20,60,110,0) 55%)}
+.login .brand{position:absolute;left:36px;top:26px;display:flex;align-items:center;gap:14px;color:#fff;z-index:1}
+.login .brand img{width:64px;height:64px;border-radius:50%;background:#fff;padding:2px}
+.login .brand b{font-size:28px;letter-spacing:.08em;text-shadow:0 2px 8px rgba(0,0,0,.25)}
+.login .brand span{font-size:16px;font-weight:500;text-shadow:0 1px 6px rgba(0,0,0,.3)}
+.login .slogan{position:absolute;left:8vw;top:30%;color:#fff;z-index:1}
+.login .slogan h1{margin:0;font-size:44px;line-height:1.45;letter-spacing:.06em;text-shadow:0 4px 16px rgba(0,0,0,.25)}
+.login .slogan p{margin:14px 0 0;font-size:16px;opacity:.95;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.login .feats{display:flex;gap:12px;margin-top:26px}
+.login .feats div{width:88px;padding:12px 0;border-radius:12px;background:rgba(255,255,255,.18);backdrop-filter:blur(6px);text-align:center;font-size:12px}
+.login .feats svg{display:block;width:24px;height:24px;margin:0 auto 6px}
+.login .box{position:relative;z-index:1;width:360px;background:rgba(255,255,255,.97);border-radius:12px;padding:34px 28px 30px;box-shadow:0 18px 50px rgba(60,50,20,.18)}
+.login h2{margin:0;font-size:22px;text-align:center;font-weight:500}
+.login .sub{color:#A8A8A8;margin:8px 0 26px;text-align:center;font-size:12px}
+.iinp{display:flex;align-items:center;gap:10px;height:46px;border:1px solid #E4E4E4;border-radius:8px;padding:0 14px;margin-bottom:18px;background:#fff}
+.iinp:focus-within{border-color:#FFB547;box-shadow:0 0 0 3px #FFF1DA}
+.iinp svg{width:18px;height:18px;color:#8A8A8A;flex:none}
+.iinp input{border:0;outline:none;flex:1;min-width:0;font-size:15px;background:none}
+.lrow{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#9A9A9A;margin:-4px 0 26px}
+.lrow label{display:flex;gap:6px;align-items:center}
+.lrow a{color:#3B7DD8;cursor:pointer}
+.btn.orange{background:#FFBE5C;border-color:#FFBE5C;color:#fff;font-weight:500}
+.btn.orange:hover{background:#F7AD3D;color:#fff;border-color:#F7AD3D}
+.login .foot{position:absolute;left:36px;bottom:18px;color:rgba(255,255,255,.85);font-size:12px;z-index:1}
+.login .tip{text-align:center;font-size:12px;color:#A8A8A8;margin:16px 0 0}
 .field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
 .field label{font-size:13px;color:var(--mu)}
 .inp{height:42px;border:1px solid var(--line);border-radius:8px;padding:0 12px;background:#fff;outline:none}
@@ -33,17 +50,31 @@ input,select,textarea{font:inherit;color:inherit}
 .btn.pri:hover{background:#187858}
 .btn.full{width:100%;height:44px;font-size:15px}
 .btn.sm{height:30px;padding:0 12px;font-size:13px}
-.chk{display:flex;gap:8px;align-items:center;color:var(--mu);font-size:13px;margin:-4px 0 20px}
 /* shell */
 .app{display:grid;grid-template-columns:220px 1fr;min-height:100%}
 .side{background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:20px 14px}
 .logo{display:flex;align-items:center;gap:10px;padding:0 8px 22px;font-weight:700;font-size:17px}
-.logo i{width:32px;height:32px;border-radius:9px;background:var(--g);display:grid;place-items:center;color:#fff;font-style:normal;font-size:15px}
+.logo img{width:34px;height:34px;border-radius:50%}
 .nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;margin-bottom:4px;cursor:pointer}
 .nav a:hover{background:var(--bg)}
 .nav a.on{background:var(--g2);color:var(--g);font-weight:500}
 .nav svg{width:18px;height:18px}
-.me{margin-top:auto;display:flex;gap:10px;align-items:center;padding:12px 8px;border-top:1px solid var(--line)}
+.me{margin-top:auto;display:flex;gap:10px;align-items:center;padding:12px 8px;border-top:1px solid var(--line);cursor:pointer;position:relative;border-radius:8px}
+.me:hover{background:var(--bg)}
+.me .caret{margin-left:auto;color:var(--mu)}
+.menu{position:absolute;left:6px;right:6px;bottom:64px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.1);padding:6px;z-index:5}
+.menu button{display:flex;gap:10px;align-items:center;width:100%;border:0;background:none;padding:10px 12px;border-radius:6px;text-align:left;color:var(--ink)}
+.menu button:hover{background:var(--bg)}
+.menu button.out{color:var(--red)}
+.menu svg{width:16px;height:16px}
+.backbtn{display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 12px 0 8px;border:1px solid var(--line);background:#fff;border-radius:15px;color:var(--ink);font-size:13px;margin-right:12px;vertical-align:middle}
+.backbtn:hover{border-color:var(--g);color:var(--g)}
+.top .tt{display:flex;align-items:center}
+.pager b{cursor:pointer}
+.pform{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+.pform .full{grid-column:1/-1}
+.avaedit{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.avaedit .ava{width:64px;height:64px;font-size:24px}
 .ava{width:36px;height:36px;border-radius:50%;background:var(--g3);color:var(--g);display:grid;place-items:center;font-weight:700;flex:none}
 .me b{display:block;font-size:13px}.me span{font-size:12px;color:var(--mu)}
 main{padding:22px 28px 40px;min-width:0}
@@ -136,30 +167,30 @@ textarea.inp{height:84px;padding:10px 12px;resize:vertical}
 
 <!-- 登录 -->
 <section class="login" id="login">
-  <div class="art">
-    <div><h1>孝伴</h1><p>失能老人智慧陪护平台 · 管理端</p></div>
-    <blockquote>科技赋能陪伴<br>数据见证温度</blockquote>
-    <p style="font-size:13px;opacity:.75">示例原型 · 数据均为虚构</p>
+  <div class="brand"><img src="../../img/xiaoban/logo-admin.png" alt="孝伴"><b>孝伴</b><span>失能老人智慧陪护平台　管理端</span></div>
+  <div class="slogan"><h1>科技赋能陪伴<br>数据见证温度</h1><p>让每一次服务都有记录，让每一份陪伴都有价值</p>
+    <div class="feats"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>数据安全</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 20V11M10 20V6M15 20v-8M20 20V9"/></svg>智能分析</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>用心陪伴</div></div></div>
+  <div class="box">
+    <h2>管理员登录</h2><p class="sub">欢迎使用孝伴管理端系统</p>
+    <label class="iinp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg><input id="acc" placeholder="请输入账号" value="admin_wang"></label>
+    <label class="iinp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V7a5 5 0 0110 0v3h1a1 1 0 011 1v9a1 1 0 01-1 1H6a1 1 0 01-1-1v-9a1 1 0 011-1zm2 0h6V7a3 3 0 00-6 0z"/></svg><input id="pwd" type="password" placeholder="请输入密码" value="12345678"></label>
+    <div class="lrow"><label><input type="checkbox" checked> 记住我</label><a id="forget">忘记密码？</a></div>
+    <button class="btn orange full" id="doLogin">登录</button>
+    <p class="tip">还没有账号？请联系系统管理员开通</p>
   </div>
-  <div class="form"><div class="box">
-    <h2>管理员登录</h2><p class="sub">欢迎使用孝伴管理端</p>
-    <div class="field"><label for="acc">账号</label><input id="acc" class="inp" value="admin_wang"></div>
-    <div class="field"><label for="pwd">密码</label><input id="pwd" class="inp" type="password" value="12345678"></div>
-    <label class="chk"><input type="checkbox" checked> 记住我</label>
-    <button class="btn pri full" id="doLogin">登录</button>
-  </div></div>
+  <div class="foot">© 2026 孝伴 · 失能老人智慧陪护平台　示例原型，数据均为虚构</div>
 </section>
 
 <!-- 主界面 -->
 <div class="app hide" id="app">
   <aside class="side">
-    <div class="logo"><i>孝</i>孝伴管理端</div>
+    <div class="logo"><img src="../../img/xiaoban/logo-admin.png" alt="">孝伴管理端</div>
     <nav class="nav">
       <a data-go="dash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13h8V3H3zM13 21h8V11h-8zM13 3v6h8V3zM3 21h8v-6H3z"/></svg>数据监控</a>
       <a data-go="elders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg>老人管理</a>
       <a data-go="records"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 4h8l3 3v13H5V4z"/><path d="M9 11h6M9 15h6"/></svg>服务记录</a>
     </nav>
-    <div class="me"><span class="ava">王</span><div><b>王主任</b><span>阳光养老院 · 管理员</span></div></div>
+    <div class="me" id="me"><span class="ava">王</span><div><b id="meName">王主任</b><span>阳光养老院</span></div><span class="caret">⌃</span></div>
   </aside>
   <main id="main"></main>
 </div>
@@ -172,7 +203,8 @@ textarea.inp{height:84px;padding:10px 12px;resize:vertical}
 var X=window.XB, main=document.getElementById('main');
 var stack=[];
 function pill(l){return '<span class="pill '+l.c+'">'+l.t+'</span>';}
-function top(title,crumb){return '<div class="top"><div>'+(crumb?'<div class="crumb">'+crumb+'</div>':'')+'<h1>'+title+'</h1></div><span class="date">2026年4月28日 星期二</span></div>';}
+function top(title,crumb,back){return '<div class="top"><div>'+(crumb?'<div class="crumb">'+crumb+'</div>':'')+'<div class="tt">'+(back?'<button class="backbtn" data-back="1">‹ 返回</button>':'')+'<h1>'+title+'</h1></div></div><span class="date">2026年4月28日 星期二</span></div>';}
+function pager(total,size,page,attr){var n=Math.ceil(total/size),h='';for(var i=1;i<=n;i++)h+='<b class="'+(i===page?'on':'')+'" '+attr+'="'+i+'">'+i+'</b>';return h;}
 function toast(t){var d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove();},1800);}
 
 function dash(){
@@ -185,71 +217,87 @@ function dash(){
   var lv=[['自理','ok','#1F8F6A'],['轻度依赖','low','#3B7DD8'],['中度依赖','mid','#E8892B'],['重度依赖','high','#D64545']];
   main.innerHTML=top('您好，王主任')+
   '<div class="grid g4">'+
-   '<div class="card kpi"><div class="lab">在院老人</div><div class="num">128<small>人</small></div><span class="delta up">较上月 +2</span></div>'+
-   '<div class="card kpi"><div class="lab">本月服务次数</div><div class="num">456<small>次</small></div><span class="delta up">较上月 +12%</span></div>'+
+   '<div class="card kpi"><div class="lab">在册老人</div><div class="num">'+E.length+'<small>人</small></div><span class="delta up">较上月 +2</span></div>'+
+   '<div class="card kpi"><div class="lab">本月服务次数</div><div class="num">'+X.records.filter(function(r){return r.date.indexOf('2026-04')===0;}).length+'<small>次</small></div><span class="delta up">较上月 +12%</span></div>'+
    '<div class="card kpi"><div class="lab">平均 Barthel 指数</div><div class="num">'+avgB+'<small>/100</small></div><span class="delta up">较上月 +1.6</span></div>'+
    '<div class="card kpi alert"><div class="lab">状态异常待关注</div><div class="num" style="color:var(--red)">'+alerts.length+'<small>人</small></div><span class="delta down">评分连续下降</span></div>'+
   '</div>'+
   '<div class="grid g2" style="margin-top:16px">'+
    '<div class="card"><h3>全院平均分趋势<small class="legend"><span><i style="background:#1F8F6A"></i>Barthel（/100）</span><span><i style="background:#3B7DD8"></i>MMSE（/30，已换算）</span></small></h3>'+X.lineChart([{data:trendB,color:'#1F8F6A',area:true},{data:trendM.map(function(v){return Math.round(v/30*100);}),color:'#3B7DD8'}])+'</div>'+
    '<div class="card"><h3>失能等级分布<small>按最新 Barthel 评分</small></h3><div class="bars">'+lv.map(function(l){return '<div class="bar"><span>'+l[0]+'</span><div class="t"><b style="width:'+(dist[l[1]]/mx*100)+'%;background:'+l[2]+'"></b></div><em>'+dist[l[1]]+'人</em></div>';}).join('')+'</div>'+
-   '<p class="hint" style="margin:14px 0 0">样例仅展示 6 位老人</p></div>'+
+   '<p class="hint" style="margin:14px 0 0">共 '+E.length+' 位老人，按最新一次评估统计</p></div>'+
   '</div>'+
   '<div class="grid g2e" style="margin-top:16px">'+
    '<div class="card"><h3>需关注老人<small>Barthel 或 MMSE 连续 3 次下降</small></h3><div class="alist">'+alerts.map(function(e){return '<div data-elder="'+e.id+'"><span><span class="dot"></span><b>'+e.name+'</b>　'+e.room+'室</span><small>Barthel '+e.barthel[2]+' → '+X.last(e.barthel)+'　MMSE '+e.mmse[2]+' → '+X.last(e.mmse)+'　›</small></div>';}).join('')+'</div></div>'+
    '<div class="card ai"><h3><span><span class="tag">AI</span>运营建议</span><small>基于近 30 天服务记录</small></h3>'+
-   '<div style="color:#3A4740">全院平均自理能力稳步提升，进食、穿衣两项进步最明显；2 位老人评分连续下降，建议优先安排有护理背景的志愿者。</div>'+
+   '<div style="color:#3A4740">全院平均自理能力稳步提升，进食、穿衣两项进步最明显；'+alerts.length+' 位老人评分连续下降，建议优先安排有护理背景的志愿者。</div>'+
    '<ul><li>陈桂英近一月饮食减少、Barthel 下降 15 分，建议联系家属并安排营养评估。</li><li>李国华反映睡眠差，可增加午后散步类活动。</li><li>本周文娱活动占比 45%，康复训练偏少，可在周三、周五增加肢体训练排班。</li></ul></div>'+
   '</div>';
 }
 
+var EF={q:'',lv:'all',ab:'all',p:1};
 function elders(filter){
-  filter=filter||{q:'',lv:'all',ab:'all'};
+  filter=filter||EF; EF=filter; filter.p=filter.p||1;
   var rows=X.elders.filter(function(e){
     var b=X.barthelLevel(X.last(e.barthel));
     return (!filter.q||e.name.indexOf(filter.q)>-1||e.room.indexOf(filter.q)>-1)&&(filter.lv==='all'||b.c===filter.lv)&&(filter.ab==='all'||(filter.ab==='y')===e.alert);
   });
+  var all=rows, size=10; rows=all.slice((filter.p-1)*size,filter.p*size);
   main.innerHTML=top('老人管理')+'<div class="card">'+
    '<div class="toolbar"><input class="inp" id="q" placeholder="搜索姓名 / 房间号" value="'+filter.q+'">'+
    '<select class="inp" id="lv"><option value="all">全部失能等级</option><option value="ok">自理</option><option value="low">轻度依赖</option><option value="mid">中度依赖</option><option value="high">重度依赖</option></select>'+
    '<select class="inp" id="ab"><option value="all">是否异常：全部</option><option value="y">异常</option><option value="n">正常</option></select>'+
    '<span class="sp"></span><button class="btn pri" id="add">+ 新增老人</button></div>'+
    '<table><thead><tr><th>姓名</th><th>性别 / 年龄</th><th>房间</th><th>Barthel</th><th>失能等级</th><th>MMSE</th><th>认知状态</th><th>最近评估</th><th>状态</th><th></th></tr></thead><tbody>'+
-   (rows.length?rows.map(function(e){var b=X.last(e.barthel),m=X.last(e.mmse);return '<tr><td><b>'+e.name+'</b></td><td>'+e.sex+' · '+e.age+'</td><td>'+e.room+'</td><td>'+b+'</td><td>'+pill(X.barthelLevel(b))+'</td><td>'+m+'</td><td>'+pill(X.mmseLevel(m))+'</td><td>2026-04-2'+(e.id%9)+'</td><td>'+(e.alert?'<span class="dot"></span>需关注':'<span style="color:var(--mu)">正常</span>')+'</td><td><button class="link" data-elder="'+e.id+'">查看</button></td></tr>';}).join(''):'<tr><td colspan="10" style="text-align:center;color:var(--mu);padding:40px">没有符合条件的老人</td></tr>')+
-   '</tbody></table><div class="pager"><span>共 128 位老人（示例展示 '+rows.length+' 位）</span><span><b class="on">1</b><b>2</b><b>3</b><b>…</b><b>13</b></span></div></div>';
+   (rows.length?rows.map(function(e){var b=X.last(e.barthel),m=X.last(e.mmse);return '<tr><td><b>'+e.name+'</b></td><td>'+e.sex+' · '+e.age+'</td><td>'+e.room+'</td><td>'+b+'</td><td>'+pill(X.barthelLevel(b))+'</td><td>'+m+'</td><td>'+pill(X.mmseLevel(m))+'</td><td>2026-04-'+(10+e.id%18)+'</td><td>'+(e.alert?'<span class="dot"></span>需关注':'<span style="color:var(--mu)">正常</span>')+'</td><td><button class="link" data-elder="'+e.id+'">查看</button></td></tr>';}).join(''):'<tr><td colspan="10" style="text-align:center;color:var(--mu);padding:40px">没有符合条件的老人</td></tr>')+
+   '</tbody></table><div class="pager"><span>共 '+all.length+' 位老人 · 每页 10 位</span><span>'+pager(all.length,10,filter.p,'data-ep')+'</span></div></div>';
   document.getElementById('lv').value=filter.lv;document.getElementById('ab').value=filter.ab;
-  ['q','lv','ab'].forEach(function(id){document.getElementById(id).addEventListener(id==='q'?'input':'change',function(){var f={q:document.getElementById('q').value,lv:document.getElementById('lv').value,ab:document.getElementById('ab').value};elders(f);var q=document.getElementById('q');q.focus();q.setSelectionRange(q.value.length,q.value.length);});});
+  ['q','lv','ab'].forEach(function(id){document.getElementById(id).addEventListener(id==='q'?'input':'change',function(){var f={q:document.getElementById('q').value,lv:document.getElementById('lv').value,ab:document.getElementById('ab').value,p:1};elders(f);var q=document.getElementById('q');q.focus();q.setSelectionRange(q.value.length,q.value.length);});});
   document.getElementById('add').onclick=newElder;
 }
 
 function elderDetail(id){
   var e=X.elder(id),b=X.last(e.barthel),m=X.last(e.mmse);
   var recs=X.records.filter(function(r){return r.elder===id;});
-  main.innerHTML=top(e.name,'<a data-go="elders">老人管理</a> / 老人详情')+
+  main.innerHTML=top(e.name,'<a data-go="elders">老人管理</a> / 老人详情',1)+
   '<div class="grid g2"><div class="card">'+
    '<div class="prof"><span class="ava">'+e.name[0]+'</span><div><h2>'+e.name+' '+pill(X.barthelLevel(b))+' '+pill(X.mmseLevel(m))+'</h2><p>'+e.sex+' · '+e.age+'岁 · '+e.room+'室 · '+e.since+'年入住 · 学历：'+e.edu+'</p></div></div>'+
    '<div class="mini4"><div><small>累计服务</small><b>'+e.visits+'</b></div><div><small>本月服务</small><b>'+e.month+'</b></div><div><small>Barthel</small><b>'+b+'</b></div><div><small>MMSE</small><b>'+m+'</b></div></div>'+
    '<p class="hint" style="margin:14px 0 0">备注：'+e.note+'</p></div>'+
    '<div class="card ai"><h3><span><span class="tag">AI</span>陪护建议</span><small>基于最近 3 次评估</small></h3><div style="color:#3A4740">'+(e.alert?'近 3 次评分持续下降，建议本周内复评并通知家属。':'近 3 次评分平稳上升，精细动作有改善。')+'下次陪护建议：</div><ul><li>互动时加入握力球训练，每次约 5 分钟。</li><li>引导老人回忆年轻时的职业细节，有助于认知维持。</li></ul></div></div>'+
-  '<div class="grid g2" style="margin-top:16px"><div class="card"><h3>评分趋势<small class="legend"><span><i style="background:#1F8F6A"></i>Barthel</span><span><i style="background:#3B7DD8"></i>MMSE（换算为百分制）</span></small></h3>'+X.lineChart([{data:e.barthel,color:'#1F8F6A',area:true},{data:e.mmse.map(function(v){return Math.round(v/30*100);}),color:'#3B7DD8'}])+'</div>'+
+  '<div class="grid g2e" style="margin-top:16px"><div class="card"><h3>Barthel 指数趋势<small>满分 100</small></h3>'+X.lineChart([{data:e.barthel,color:'#1F8F6A',area:true}],{h:180})+'</div><div class="card"><h3>MMSE 认知评估趋势<small>满分 30</small></h3>'+X.lineChart([{data:e.mmse,color:'#E99D42',area:true}],{h:180,max:30,div:3})+'</div></div>'+
+  '<div class="grid" style="margin-top:16px">'+
   '<div class="card"><h3>近期服务记录</h3><div class="tl">'+(recs.length?recs.map(function(r){var v=X.vol(r.vol);return '<div class="it"><div class="d"><b>'+r.date.slice(5)+'</b>'+r.dur+' 分钟</div><div><div class="chips">'+r.acts.map(function(a){return '<span class="chip">'+a+'</span>';}).join('')+'</div><p>'+r.note+'</p><small class="hint">记录人：'+v.name+'</small></div><div class="s"><b>'+r.barthel+'</b>Barthel</div></div>';}).join(''):'<p class="hint">暂无服务记录</p>')+'</div></div></div>';
 }
 
-function records(q){
-  q=q||'';
-  var rows=X.records.filter(function(r){var e=X.elder(r.elder),v=X.vol(r.vol);return !q||e.name.indexOf(q)>-1||v.name.indexOf(q)>-1||r.date.indexOf(q)>-1;});
-  main.innerHTML=top('服务记录')+'<div class="card"><div class="toolbar"><input class="inp" id="rq" placeholder="按老人 / 志愿者 / 日期搜索" value="'+q+'"><select class="inp"><option>最新服务</option><option>最早服务</option></select></div>'+
+var RF={q:'',act:'all',sort:'new',p:1};
+function records(f){
+  f=f||RF; RF=f;
+  var rows=X.records.filter(function(r){var e=X.elder(r.elder),v=X.vol(r.vol);return (!f.q||e.name.indexOf(f.q)>-1||v.name.indexOf(f.q)>-1||r.date.indexOf(f.q)>-1)&&(f.act==='all'||r.acts.indexOf(f.act)>-1);});
+  if(f.sort==='old')rows=rows.slice().reverse();
+  if(f.sort==='long')rows=rows.slice().sort(function(a,b){return b.dur-a.dur;});
+  var all=rows; rows=all.slice((f.p-1)*12,f.p*12);
+  var mins=all.reduce(function(s,r){return s+r.dur;},0);
+  main.innerHTML=top('服务记录')+
+  '<div class="grid g4" style="margin-bottom:16px"><div class="card kpi"><div class="lab">记录条数</div><div class="num">'+all.length+'<small>条</small></div></div><div class="card kpi"><div class="lab">服务总时长</div><div class="num">'+Math.round(mins/60)+'<small>小时</small></div></div><div class="card kpi"><div class="lab">参与志愿者</div><div class="num">'+X.volunteers.length+'<small>人</small></div></div><div class="card kpi"><div class="lab">平均单次时长</div><div class="num">'+(all.length?Math.round(mins/all.length):0)+'<small>分钟</small></div></div></div>'+
+  '<div class="card"><div class="toolbar"><input class="inp" id="rq" placeholder="按老人 / 志愿者 / 日期搜索" value="'+f.q+'">'+
+  '<select class="inp" id="ract"><option value="all">全部活动</option>'+['聊天','文娱活动','体育活动','散步','康复训练','心理疏导'].map(function(a){return '<option>'+a+'</option>';}).join('')+'</select>'+
+  '<select class="inp" id="rsort"><option value="new">最新服务</option><option value="old">最早服务</option><option value="long">时长最长</option></select><span class="sp"></span><button class="btn" id="exp">导出 Excel</button></div>'+
   '<table><thead><tr><th>服务日期</th><th>老人</th><th>志愿者</th><th>活动内容</th><th>时长</th><th>本次 Barthel</th><th>本次 MMSE</th><th></th></tr></thead><tbody>'+
-  rows.map(function(r){var e=X.elder(r.elder),v=X.vol(r.vol);return '<tr><td>'+r.date+'</td><td><button class="link" data-elder="'+e.id+'">'+e.name+'</button></td><td><button class="link" data-vol="'+v.id+'">'+v.name+'</button></td><td>'+r.acts.join('、')+'</td><td>'+r.dur+' 分钟</td><td>'+r.barthel+'</td><td>'+r.mmse+'</td><td><button class="link" data-rec="'+r.id+'">查看</button></td></tr>';}).join('')+
-  '</tbody></table><div class="pager"><span>本月共 456 条（示例展示 '+rows.length+' 条）</span><span><b class="on">1</b><b>2</b><b>…</b><b>23</b></span></div></div>';
-  var i=document.getElementById('rq');i.addEventListener('input',function(){records(i.value);var n=document.getElementById('rq');n.focus();n.setSelectionRange(n.value.length,n.value.length);});
+  (rows.length?rows.map(function(r){var e=X.elder(r.elder),v=X.vol(r.vol);return '<tr><td>'+r.date+'</td><td><button class="link" data-elder="'+e.id+'">'+e.name+'</button></td><td><button class="link" data-vol="'+v.id+'">'+v.name+'</button></td><td>'+r.acts.join('、')+'</td><td>'+r.dur+' 分钟</td><td>'+r.barthel+'</td><td>'+r.mmse+'</td><td><button class="link" data-rec="'+r.id+'">查看</button></td></tr>';}).join(''):'<tr><td colspan="8" style="text-align:center;color:var(--mu);padding:40px">没有符合条件的记录</td></tr>')+
+  '</tbody></table><div class="pager"><span>共 '+all.length+' 条 · 每页 12 条</span><span>'+pager(all.length,12,f.p,'data-rp')+'</span></div></div>';
+  document.getElementById('ract').value=f.act;document.getElementById('rsort').value=f.sort;
+  var i=document.getElementById('rq');i.addEventListener('input',function(){records({q:i.value,act:f.act,sort:f.sort,p:1});var n=document.getElementById('rq');n.focus();n.setSelectionRange(n.value.length,n.value.length);});
+  document.getElementById('ract').onchange=function(){records({q:f.q,act:this.value,sort:f.sort,p:1});};
+  document.getElementById('rsort').onchange=function(){records({q:f.q,act:f.act,sort:this.value,p:1});};
+  document.getElementById('exp').onclick=function(){toast('已导出 '+all.length+' 条记录（示例）');};
 }
 
 function split(total,parts){var out=[],left=total;parts.forEach(function(p,i){var v=i===parts.length-1?Math.min(p.max,left):Math.min(p.max,Math.round(total*p.max/100/5)*5||0);out.push(v);left-=v;});return out;}
 function recordDetail(id){
   var r=X.records.filter(function(x){return x.id===id;})[0],e=X.elder(r.elder),v=X.vol(r.vol);
   var bs=fillBarthel(r.barthel), ms=fillMmse(r.mmse);
-  main.innerHTML=top('服务记录详情','<a data-go="records">服务记录</a> / 详情')+
+  main.innerHTML=top('服务记录详情','<a data-go="records">服务记录</a> / 详情',1)+
   '<div class="grid g2"><div class="card"><div class="prof"><span class="ava">'+e.name[0]+'</span><div><h2>'+e.name+'</h2><p>'+r.date+' · '+r.dur+' 分钟 · 记录人 <button class="link" data-vol="'+v.id+'">'+v.name+'</button></p></div></div>'+
   '<div style="margin-top:14px" class="chips">'+r.acts.map(function(a){return '<span class="chip">'+a+'</span>';}).join('')+'</div><p style="margin:12px 0 0;color:#3A4740">'+r.note+'</p></div>'+
   '<div class="card"><h3>本次与历史对比</h3>'+X.lineChart([{data:e.barthel,color:'#1F8F6A',area:true},{data:e.mmse.map(function(x){return Math.round(x/30*100);}),color:'#3B7DD8'}],{h:150})+'</div></div>'+
@@ -261,9 +309,29 @@ function fillMmse(total){var res=X.MMSE.map(function(){return 0;}),left=total,or
 
 function volDetail(id){
   var v=X.vol(id),recs=X.records.filter(function(r){return r.vol===id;});
-  main.innerHTML=top(v.name,'<a data-go="records">服务记录</a> / 志愿者详情')+
+  main.innerHTML=top(v.name,'<a data-go="records">服务记录</a> / 志愿者详情',1)+
   '<div class="card"><div class="prof"><span class="ava">'+v.name[0]+'</span><div><h2>'+v.name+'</h2><p>'+v.school+'</p></div></div><div class="mini4"><div><small>累计服务</small><b>'+v.visits+' 次</b></div><div><small>总时长</small><b>'+v.hours+' h</b></div><div><small>陪护老人</small><b>'+v.elders+' 位</b></div><div><small>本月时长</small><b>'+X.last(v.monthHours)+' h</b></div></div></div>'+
   '<div class="card" style="margin-top:16px"><h3>历史服务记录</h3><table><thead><tr><th>日期</th><th>老人</th><th>活动</th><th>Barthel</th><th>MMSE</th><th></th></tr></thead><tbody>'+recs.map(function(r){var e=X.elder(r.elder);return '<tr><td>'+r.date+'</td><td>'+e.name+'</td><td>'+r.acts.join('、')+'</td><td>'+r.barthel+'</td><td>'+r.mmse+'</td><td><button class="link" data-rec="'+r.id+'">查看</button></td></tr>';}).join('')+'</tbody></table></div>';
+}
+
+function profile(){
+  main.innerHTML=top('个人资料','',1)+
+  '<div class="grid g2"><div class="card"><h3>基本信息</h3><div class="avaedit"><span class="ava">王</span><div><button class="btn sm" id="upa">更换头像</button><p class="hint" style="margin:6px 0 0">支持 JPG、PNG，不超过 2MB</p></div></div>'+
+  '<div class="pform"><div class="field"><label>姓名</label><input class="inp" id="pn" value="王主任"></div><div class="field"><label>职务</label><input class="inp" value="院长助理"></div>'+
+  '<div class="field"><label>所属养老院</label><input class="inp" value="阳光养老院" disabled></div><div class="field"><label>角色</label><input class="inp" value="管理员" disabled></div>'+
+  '<div class="field"><label>手机号</label><input class="inp" value="138****6021"></div><div class="field"><label>邮箱</label><input class="inp" value="wang@example.com"></div>'+
+  '<div class="field full"><label>负责区域</label><input class="inp" value="1–3 号楼"></div></div><div class="acts" style="justify-content:flex-start"><button class="btn pri" id="psave">保存修改</button></div></div>'+
+  '<div class="card" id="pwcard"><h3>修改密码</h3><div class="field"><label>当前密码</label><input class="inp" type="password"></div><div class="field"><label>新密码</label><input class="inp" type="password" placeholder="8–20 位，含字母和数字"></div><div class="field"><label>确认新密码</label><input class="inp" type="password"></div><button class="btn pri" id="pwsave">更新密码</button>'+
+  '<h3 style="margin-top:28px">账号安全</h3><p class="hint" style="margin:0">上次登录：2026-04-28 08:41 · 成都</p></div></div>';
+  document.getElementById('psave').onclick=function(){var n=document.getElementById('pn').value.trim()||'王主任';document.getElementById('meName').textContent=n;toast('资料已保存');};
+  document.getElementById('pwsave').onclick=function(){toast('密码已更新，下次登录生效');};
+  document.getElementById('upa').onclick=function(){toast('示例原型：此处会打开文件选择');};
+}
+function logout(){
+  var m=document.getElementById('modal');
+  m.innerHTML='<div class="mask"><div class="modal" style="width:380px"><h3>退出登录</h3><p style="color:var(--mu);margin:0 0 20px">确定要退出孝伴管理端吗？</p><div class="acts"><button class="btn" id="cx">取消</button><button class="btn pri" id="ok">退出</button></div></div></div>';
+  document.getElementById('cx').onclick=function(){m.innerHTML='';};
+  document.getElementById('ok').onclick=function(){m.innerHTML='';hist=[];cur=null;document.getElementById('app').classList.add('hide');document.getElementById('login').classList.remove('hide');};
 }
 
 function newElder(){
@@ -278,17 +346,27 @@ function newElder(){
   document.getElementById('ok').onclick=function(){var n=document.getElementById('nn').value.trim();if(!n){document.getElementById('nn').focus();document.getElementById('nn').style.borderColor='var(--red)';return;}m.innerHTML='';toast('已新建：'+n+'（示例，不会保存）');};
 }
 
-var views={dash:dash,elders:elders,records:records};
-function go(v,arg){
+var views={dash:dash,elders:elders,records:records,profile:profile};
+var hist=[],cur=null;
+function render(v,arg){
   document.querySelectorAll('.nav a').forEach(function(a){a.classList.toggle('on',a.dataset.go===v||(v==='elder'&&a.dataset.go==='elders')||((v==='rec'||v==='vol')&&a.dataset.go==='records'));});
   if(v==='elder')elderDetail(arg);else if(v==='rec')recordDetail(arg);else if(v==='vol')volDetail(arg);else views[v]();
   window.scrollTo(0,0);
 }
+function go(v,arg){ if(cur)hist.push(cur); cur=[v,arg]; render(v,arg); }
+function back(){ var p=hist.pop(); if(!p)p=['dash']; cur=p; render(p[0],p[1]); }
 document.addEventListener('click',function(ev){
+  var me=ev.target.closest('#me'), menu=document.getElementById('menu');
+  if(me&&!ev.target.closest('.menu')){ if(menu){menu.remove();return;} me.insertAdjacentHTML('beforeend','<div class="menu" id="menu"><button data-mi="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg>个人资料</button><button data-mi="pwd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>修改密码</button><button class="out" data-mi="out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>退出登录</button></div>'); return; }
+  if(menu&&!ev.target.closest('.menu'))menu.remove();
+  var mi=ev.target.closest('[data-mi]'); if(mi){ menu&&menu.remove(); if(mi.dataset.mi==='out')logout(); else {go('profile'); if(mi.dataset.mi==='pwd'){var c=document.getElementById('pwcard');c.scrollIntoView();c.querySelector('input').focus();}} return; }
+  var pg=ev.target.closest('[data-ep],[data-rp]'); if(pg){ if(pg.dataset.ep){EF.p=+pg.dataset.ep;elders(EF);}else{RF.p=+pg.dataset.rp;records(RF);} return; }
+  if(ev.target.closest('[data-back]')){back();return;}
   var t=ev.target.closest('[data-go],[data-elder],[data-rec],[data-vol]');if(!t)return;
-  if(t.dataset.go)go(t.dataset.go);else if(t.dataset.elder)go('elder',+t.dataset.elder);else if(t.dataset.rec)go('rec',+t.dataset.rec);else go('vol',+t.dataset.vol);
+  if(t.dataset.go){hist=[];cur=null;go(t.dataset.go);}else if(t.dataset.elder)go('elder',+t.dataset.elder);else if(t.dataset.rec)go('rec',+t.dataset.rec);else go('vol',+t.dataset.vol);
 });
-document.getElementById('doLogin').onclick=function(){document.getElementById('login').classList.add('hide');document.getElementById('app').classList.remove('hide');go('dash');};
+document.getElementById('doLogin').onclick=function(){document.getElementById('login').classList.add('hide');document.getElementById('app').classList.remove('hide');hist=[];cur=null;go('dash');};
+document.getElementById('forget').onclick=function(){toast('请联系系统管理员重置密码');};
 if(location.hash==='#app'){document.getElementById('doLogin').click();}
 })();
 </script>

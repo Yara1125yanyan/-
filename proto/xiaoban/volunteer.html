@@ -6,136 +6,210 @@
 <title>孝伴志愿者</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap">
 <style>
-:root{--g:#1F8F6A;--g2:#E5F3EC;--g3:#C9E7D8;--ink:#1D2A24;--mu:#6C7A72;--line:#E6ECE7;--bg:#F4F6F3;--warn:#E8892B;--warn2:#FDF0E2;--red:#D64545;--red2:#FBE8E8;--blue:#3B7DD8;--blue2:#E7F0FB;color-scheme:light}
+:root{--m:#2FBF8F;--m2:#E8F7F0;--m3:#C6EBDB;--ok:#16A34A;--ok2:#DCFCE7;--bg:#F9F7F1;--ink:#1F2937;--ink2:#374151;--mu:#6B7280;--mu2:#9CA3AF;--gray:#F3F4F6;--line:#ECEAE3;--org:#E99D42;--org2:#FDF3E6;--red:#EF4444;--red2:#FEECEC;--blue:#3B82F6;--blue2:#EAF2FE;color-scheme:light}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-size:14px;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
 button{font:inherit;cursor:pointer;color:inherit}
-input,textarea{font:inherit;color:inherit}
-.phone{max-width:420px;margin:0 auto;min-height:100%;background:var(--bg);position:relative;padding-bottom:72px}
-.status{height:28px;display:flex;justify-content:space-between;align-items:center;padding:0 18px;font-size:12px;font-weight:500}
+input,textarea,select{font:inherit;color:inherit}
 .hide{display:none!important}
-.bar{height:44px;display:flex;align-items:center;justify-content:center;position:relative;font-weight:500;font-size:16px}
-.bar .back{position:absolute;left:8px;border:0;background:none;font-size:22px;padding:4px 10px;line-height:1}
-.pad{padding:0 16px}
-.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:12px}
-.card h4{margin:0 0 10px;font-size:15px;display:flex;justify-content:space-between;align-items:center}
-.card h4 small{font-weight:400;color:var(--mu);font-size:12px}
-.btn{height:44px;border-radius:22px;border:0;background:var(--g);color:#fff;width:100%;font-size:15px;font-weight:500}
-.btn.ghost{background:#fff;color:var(--g);border:1px solid var(--g)}
-.btn.sm{height:34px;width:auto;padding:0 16px;font-size:14px}
-.hint{font-size:12px;color:var(--mu)}
-/* login */
-.lg{min-height:calc(100vh - 28px);display:flex;flex-direction:column;align-items:center;padding:70px 28px 30px;background:linear-gradient(180deg,#E5F3EC,#F4F6F3 55%)}
-.lg .mark{width:76px;height:76px;border-radius:22px;background:var(--g);color:#fff;display:grid;place-items:center;font-size:34px;font-weight:700;box-shadow:0 10px 24px rgba(31,143,106,.25)}
-.lg h1{margin:18px 0 4px;font-size:26px;letter-spacing:.1em}
-.lg p{margin:0;color:var(--mu)}
-.lg .acts{margin-top:auto;width:100%;display:flex;flex-direction:column;gap:12px}
-.agree{display:flex;gap:6px;align-items:flex-start;font-size:12px;color:var(--mu);margin-top:6px}
-.agree a{color:var(--g)}
-/* header */
-.hello{background:linear-gradient(135deg,#1F8F6A,#35A982);color:#fff;padding:18px 16px 40px;border-radius:0 0 22px 22px}
-.hello .row{display:flex;align-items:center;gap:12px}
-.ava{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-weight:700;font-size:18px;flex:none}
-.hello b{font-size:17px}.hello small{display:block;opacity:.85;font-size:12px}
-.badge{margin-left:auto;font-size:12px;background:rgba(255,255,255,.2);padding:3px 10px;border-radius:12px}
-.lift{margin-top:-26px}
+.phone{max-width:420px;margin:0 auto;min-height:100%;background:var(--bg);position:relative;padding-bottom:76px}
+.phone.nobar{padding-bottom:20px}
+/* 微信小程序顶栏 */
+.status{height:30px;display:flex;justify-content:space-between;align-items:center;padding:0 20px;font-size:13px;font-weight:500;color:#101010}
+.status svg{height:11px}
+.nav{height:44px;display:flex;align-items:center;justify-content:center;position:relative;font-size:16px;font-weight:500}
+.nav .l{position:absolute;left:12px;display:flex;align-items:center;height:32px;border:1px solid #E5E5E5;border-radius:16px;background:rgba(255,255,255,.85)}
+.nav .l button{border:0;background:none;width:38px;height:30px;display:grid;place-items:center}
+.nav .l button+button{border-left:1px solid #E5E5E5}
+.nav .l svg{width:17px;height:17px}
+.nav .cap{position:absolute;right:12px;display:flex;align-items:center;height:32px;border:1px solid #E5E5E5;border-radius:16px;background:rgba(255,255,255,.85)}
+.nav .cap span{width:42px;display:grid;place-items:center;height:100%}
+.nav .cap span+span{border-left:1px solid #E5E5E5}
+.nav .cap svg{width:18px;height:18px}
+.pad{padding:4px 16px 0}
+.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 1px 2px rgba(31,41,55,.04)}
+.card h4{margin:0 0 12px;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card h4 .ic{display:inline-flex;align-items:center;gap:6px}
+.card h4 .ic svg{width:16px;height:16px;color:var(--m)}
+.card h4 small{font-weight:400;color:var(--mu2);font-size:12px}
+.btn{height:46px;border-radius:23px;border:0;background:var(--m);color:#fff;width:100%;font-size:15px;font-weight:500}
+.btn.line{background:#fff;color:var(--ink2);border:1px solid #D9D9D9}
+.btn.red{background:var(--red);color:#fff}
+.hint{font-size:12px;color:var(--mu2)}
+.badge{font-size:12px;color:var(--ok);background:var(--ok2);padding:2px 10px;border-radius:12px;white-space:nowrap}
+/* 登录 */
+.lg{min-height:calc(100vh - 30px);display:flex;flex-direction:column;align-items:center;padding:96px 34px 40px;background:linear-gradient(180deg,#EAF8E4 0,#fff 26%)}
+.lg img{width:132px;height:132px;mix-blend-mode:multiply}
+.lg p{margin:6px 0 0;color:var(--mu);font-size:13px}
+.lg .acts{margin-top:auto;width:100%;display:flex;flex-direction:column;gap:16px;padding-bottom:40px}
+.lg .wx{background:#7DB33E}
+.agree{display:flex;gap:6px;align-items:center;justify-content:center;font-size:11.5px;color:var(--mu);cursor:pointer}
+.agree i{width:14px;height:14px;border-radius:50%;border:1px solid #C9C9C9;display:grid;place-items:center;flex:none}
+.agree.on i{border-color:#7DB33E}
+.agree.on i::after{content:"";width:8px;height:8px;border-radius:50%;background:#7DB33E}
+.agree a{color:var(--ink2)}
+/* 用户卡 */
+.user{display:flex;align-items:center;gap:12px}
+.ava{width:46px;height:46px;border-radius:50%;background:var(--m2);color:var(--m);display:grid;place-items:center;font-weight:700;font-size:20px;flex:none}
+.user b{font-size:18px;display:block;line-height:1.3}
+.user small{font-size:12px;color:var(--mu)}
+.user .badge{margin-left:auto}
+.user .edit{margin-left:auto;border:0;background:none;color:var(--mu2);font-size:13px;display:flex;align-items:center;gap:2px}
+/* 查找 */
 .search{display:flex;gap:8px}
-.search input{flex:1;height:42px;border:1px solid var(--line);border-radius:21px;padding:0 16px;background:var(--bg);outline:none;min-width:0}
-.search input:focus{border-color:var(--g)}
-.elder{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--g3);background:#F7FCF9;border-radius:12px;margin-top:12px}
-.elder .ava{background:var(--g2);color:var(--g)}
-.elder b{display:block}.elder small{color:var(--mu);font-size:12px}
-.elder button{margin-left:auto;border:0;background:none;color:var(--g);font-size:13px}
-.recent{display:flex;flex-direction:column}
-.recent div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--line);font-size:13px;cursor:pointer}
-.recent div:last-child{border:0}
-.recent small{color:var(--mu)}
-/* form */
+.search input{height:42px;border:1px solid #E5E7EB;border-radius:8px;padding:0 12px;background:#F9FAFB;outline:none;min-width:0}
+.search input:focus{border-color:var(--m);background:#fff}
+.search #kw{flex:1.4}.search #yr{flex:1}
+.search button{width:52px;height:42px;border:0;border-radius:8px;background:var(--m);color:#fff;font-weight:500;flex:none}
+.hit{display:flex;align-items:center;gap:12px;padding:12px;margin-top:12px;border-radius:10px;background:#F0FDF4}
+.hit .ava{width:40px;height:40px;font-size:16px;background:#fff}
+.hit b{display:block;color:#1F2937}.hit small{color:var(--mu);font-size:11px}
+.hit button{margin-left:auto;border:0;background:none;color:var(--m);font-size:14px;font-weight:500}
+.date{font-size:12px;color:var(--mu2);font-weight:400}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1px solid var(--line);background:#fff;border-radius:16px;padding:6px 14px;font-size:13px}
-.chip.on{background:var(--g2);border-color:var(--g);color:var(--g)}
-.dur{display:flex;align-items:center;gap:10px;margin-top:12px}
-.dur input{width:80px;height:36px;border:1px solid var(--line);border-radius:8px;text-align:center}
-textarea{width:100%;height:80px;border:1px solid var(--line);border-radius:10px;padding:10px;resize:none;outline:none;margin-top:4px}
-.tabs{display:flex;background:#fff;border-radius:12px;padding:4px;margin-bottom:12px}
-.tabs button{flex:1;border:0;background:none;height:36px;border-radius:9px;font-size:14px;color:var(--mu)}
-.tabs button.on{background:var(--g);color:#fff;font-weight:500}
-.tot{display:flex;justify-content:space-between;align-items:center;background:var(--g2);border-radius:12px;padding:12px 16px;margin-bottom:12px;position:sticky;top:0;z-index:2}
-.tot b{font-size:26px;color:var(--g);font-variant-numeric:tabular-nums}
-.tot span{font-size:12px;color:var(--mu)}
-.item{padding:12px 0;border-bottom:1px solid var(--line)}
-.item:last-child{border:0}
-.item .n{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px}
-.item .n small{color:var(--mu)}
-.seg{display:flex;gap:6px}
-.seg button{flex:1;height:32px;border:1px solid var(--line);background:#fff;border-radius:8px;font-size:13px;font-variant-numeric:tabular-nums}
-.seg button.on{background:var(--g);border-color:var(--g);color:#fff}
-.q{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line);font-size:13.5px;gap:10px}
+.chip{border:0;background:var(--gray);border-radius:16px;padding:6px 14px;font-size:12.5px;color:#4F4F4F}
+.chip.on{background:var(--m);color:#fff}
+.chip.add{background:#fff;border:1px dashed #CFCFCF;color:var(--mu)}
+.sub{font-size:12px;color:var(--mu2);margin:0 0 10px}
+.dur{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13px;color:var(--ink2)}
+.dur input{width:72px;height:34px;border:1px solid #E5E7EB;border-radius:8px;text-align:center;background:#F9FAFB}
+textarea{width:100%;height:84px;border:1px solid #E5E7EB;border-radius:10px;padding:10px 12px;resize:none;outline:none;background:#F9FAFB;font-size:13px}
+textarea:focus{border-color:var(--m);background:#fff}
+.assess{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.assess button{border:0;border-radius:12px;background:var(--m);color:#fff;height:64px;font-size:14px;font-weight:500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.assess button small{font-size:11px;font-weight:400;opacity:.9}
+.assess button.done{background:var(--m2);color:var(--m)}
+/* 评估页 */
+.sumbar{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:6px}
+.sumbar h3{margin:0;font-size:17px;color:#333}
+.sumbar .s{text-align:right;font-size:12px;color:var(--mu2)}
+.sumbar .s b{display:block;font-size:26px;color:var(--m);line-height:1.1;font-variant-numeric:tabular-nums}
+.sumbar .s.o b{color:var(--org)}
+.row{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #F2F2F2}
+.row:last-child{border:0}
+.row .n{width:68px;font-size:14px;color:var(--ink2);flex:none}
+.seg{display:flex;gap:6px;flex:1}
+.seg button{flex:1;height:30px;border:0;background:var(--gray);border-radius:15px;font-size:12px;color:var(--mu);font-variant-numeric:tabular-nums}
+.seg button.on{background:var(--m);color:#fff}
+.row .mx{width:28px;text-align:right;font-size:10px;color:#D1D5DB;flex:none}
+.q{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #F2F2F2;font-size:13.5px;gap:10px;color:var(--ink2)}
 .q:last-child{border:0}
 .yn{display:flex;gap:6px;flex:none}
-.yn button{width:44px;height:28px;border-radius:14px;border:1px solid var(--line);background:#fff;font-size:12px}
-.yn button.y.on{background:var(--g);border-color:var(--g);color:#fff}
-.yn button.n.on{background:var(--red2);border-color:#F0BDBD;color:var(--red)}
-.tip{font-size:12px;color:var(--mu);background:var(--bg);border-radius:8px;padding:8px 10px;margin:4px 0 6px}
-/* stats */
-.st4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
-.st4 b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
-.st4 small{font-size:11px;color:var(--mu)}
-.mbar{display:flex;align-items:flex-end;gap:14px;height:120px;padding:0 6px;border-bottom:1px solid var(--line)}
-.mbar div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:11px;color:var(--mu)}
-.mbar i{display:block;width:100%;max-width:34px;border-radius:6px 6px 0 0;background:var(--g3)}
-.mbar div:last-child i{background:var(--g)}
-.mlab{display:flex;gap:14px;padding:6px 6px 0}
-.mlab span{flex:1;text-align:center;font-size:11px;color:var(--mu)}
-.list .it{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
-.list .it:last-child{border:0}
-.list .ava{width:38px;height:38px;font-size:15px;background:var(--g2);color:var(--g)}
-.list b{display:block;font-size:14px}.list small{font-size:12px;color:var(--mu)}
-.list .h{margin-left:auto;text-align:right;font-size:12px;color:var(--mu);white-space:nowrap}
-.list .h b{color:var(--ink)}
-.sort{display:flex;gap:6px;margin-bottom:6px}
-.sort button{border:0;background:var(--bg);border-radius:12px;padding:4px 12px;font-size:12px;color:var(--mu)}
-.sort button.on{background:var(--g2);color:var(--g)}
-.cert{background:linear-gradient(135deg,#FFF8EC,#fff);border:1px solid #F3DDB5;border-radius:14px;padding:16px;display:flex;align-items:center;gap:14px;cursor:pointer}
-.cert .medal{width:46px;height:46px;border-radius:50%;background:#F2B544;color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
-.cert b{display:block}.cert small{color:#9A7A3E;font-size:12px}
+.yn button{width:46px;height:28px;border-radius:14px;border:0;background:var(--gray);font-size:12px;color:var(--mu)}
+.yn button.y.on{background:var(--m);color:#fff}
+.yn button.n.on{background:var(--red2);color:var(--red)}
+.tip{font-size:12px;color:var(--mu);background:var(--bg);border-radius:8px;padding:8px 10px;margin:0 0 6px}
+.lvl{display:inline-block;font-size:11px;padding:1px 8px;border-radius:10px;margin-left:6px;vertical-align:2px}
+.lvl.ok{background:var(--ok2);color:var(--ok)}.lvl.low{background:var(--blue2);color:var(--blue)}.lvl.mid{background:var(--org2);color:var(--org)}.lvl.high{background:var(--red2);color:var(--red)}
+.foot{position:sticky;bottom:0;padding:12px 16px 18px;background:linear-gradient(0deg,var(--bg) 70%,rgba(249,247,241,0))}
+/* 老人详情 */
+.eh{display:flex;align-items:center;gap:12px}
+.eh b{font-size:20px;color:#1F2937}
+.eh .badge{font-size:10px;padding:1px 8px}
+.eh small{display:block;font-size:12px;color:var(--mu);margin-top:2px}
+.eh .up{margin-left:auto;text-align:right;font-size:10px;color:var(--mu2)}
+.eh .up b{display:block;font-size:12px;color:#000;font-weight:400}
+.k4{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.k4 div{background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 1px 2px rgba(31,41,55,.04)}
+.k4 small{font-size:12px;color:var(--mu)}
+.k4 b{display:block;font-size:24px;line-height:1.3;color:#1F2937;font-variant-numeric:tabular-nums}
+.k4 b i{font-style:normal;font-size:10px;color:var(--mu2);font-weight:400;margin-left:2px}
+.k4 .g b{color:var(--m)}.k4 .o b{color:var(--org)}
+.hb{display:flex;flex-direction:column;gap:10px}
+.hb div{display:grid;grid-template-columns:64px 1fr 20px;align-items:center;gap:8px;font-size:10px;color:var(--mu)}
+.hb .t{height:10px;background:var(--gray);border-radius:5px;overflow:hidden}
+.hb .t i{display:block;height:100%;background:var(--m);border-radius:5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.two div{background:var(--bg);border-radius:10px;padding:8px 10px;font-size:10px;color:var(--mu2)}
+.two b{display:block;font-size:12px;font-weight:500}
+.ai{border:1px solid var(--m3);background:linear-gradient(135deg,#F1FBF6,#fff)}
+.ai p{margin:0;font-size:12px;color:#4B5563;line-height:1.7}
+.ai ul{list-style:none;margin:8px 0 0;padding:0;font-size:12px;color:var(--ink2)}
+.ai li{display:flex;gap:6px;margin:4px 0}.ai li::before{content:"•";color:var(--m)}
+.ai a{font-size:11px;color:var(--m)}
+.rec{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #F2F2F2}
+.rec:last-child{border:0}
+.rec .d{width:44px;flex:none;font-size:14px;color:#1F2937;font-weight:500}
+.rec .d small{display:block;font-size:10px;color:var(--mu2);font-weight:400}
+.rec .c{flex:1;min-width:0;font-size:12px;color:var(--mu)}
+.rec .c b{font-size:14px;color:#1F2937;font-weight:500;margin-right:6px}
+.rec .c p{margin:3px 0 0;font-size:11px;color:var(--mu2)}
+.rec .sc{text-align:right;font-size:14px;font-weight:500;white-space:nowrap}
+.rec .sc span{display:block;color:var(--m)}.rec .sc em{display:block;font-style:normal;color:var(--org)}
+.rec .sc i{font-style:normal;font-size:10px;margin-left:2px}
+.more{text-align:center;font-size:12px;color:var(--mu2);padding-top:10px;cursor:pointer}
+/* 表单 */
+.fld{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #F2F2F2}
+.fld:last-child{border:0}
+.fld label{width:76px;font-size:15px;color:#000;flex:none}
+.fld input,.fld select{flex:1;min-width:0;border:0;outline:none;background:none;font-size:14px;text-align:right;color:var(--ink2)}
+.fld input::placeholder,textarea::placeholder{color:#9A9A9A}
+.fld.col{flex-direction:column;align-items:stretch}
+.fld.col label{width:auto}
+.sexsel{display:flex;gap:8px;margin-left:auto}
+.sexsel button{border:0;background:var(--gray);border-radius:14px;padding:4px 16px;font-size:13px;color:var(--mu)}
+.sexsel button.on{background:var(--m);color:#fff}
+/* 我的 */
+.s4{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
+.s4 b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.s4 small{font-size:10px;color:var(--mu2)}
+.cert{background:linear-gradient(135deg,#FFF8EC,#fff);border:1px solid #F3DDB5;border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;margin-bottom:12px}
+.cert .md{width:42px;height:42px;border-radius:50%;background:#F2B544;color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.cert b{display:block;font-size:14px}.cert small{color:#9A7A3E;font-size:11px}
 .prog{height:6px;background:#F5E7CC;border-radius:3px;margin-top:6px;overflow:hidden}
 .prog i{display:block;height:100%;background:#F2B544}
-.pill{display:inline-block;font-size:11px;padding:1px 8px;border-radius:10px;margin-left:4px}
-.pill.ok{background:var(--g2);color:var(--g)}.pill.low{background:var(--blue2);color:var(--blue)}.pill.mid{background:var(--warn2);color:var(--warn)}.pill.high{background:var(--red2);color:var(--red)}
-.mini4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;margin-top:12px}
-.mini4 div{background:var(--bg);border-radius:10px;padding:8px 2px}
-.mini4 b{display:block;font-size:17px}.mini4 small{font-size:11px;color:var(--mu)}
-.ai{background:linear-gradient(135deg,#F2FAF6,#fff);border:1px solid var(--g3)}
-.ai ul{margin:6px 0 0;padding-left:18px;font-size:13px;color:#3A4740}
-.tl .it{padding:10px 0;border-bottom:1px dashed var(--line);font-size:13px}
-.tl .it:last-child{border:0}
-.tl .it small{color:var(--mu)}
-.field{margin-bottom:12px}
-.field label{display:block;font-size:13px;color:var(--mu);margin-bottom:4px}
-.field input,.field select{width:100%;height:40px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:#fff;font:inherit}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-/* tabbar */
-.tabbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:420px;height:64px;background:#fff;border-top:1px solid var(--line);display:flex;z-index:5}
-.tabbar button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;color:var(--mu)}
-.tabbar button.on{color:var(--g)}
-.tabbar svg{width:22px;height:22px}
-.mask{position:fixed;inset:0;background:rgba(20,30,25,.4);display:grid;place-items:center;z-index:9;padding:24px}
-.dlg{background:#fff;border-radius:16px;padding:22px;width:100%;max-width:320px;text-align:center}
-.dlg h3{margin:0 0 6px;font-size:17px}
+.vb{display:flex;align-items:flex-end;gap:18px;height:120px;padding:0 8px;border-bottom:1px solid #F0F0F0}
+.vb div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:10px;color:var(--mu)}
+.vb i{display:block;width:100%;max-width:30px;border-radius:6px 6px 0 0;background:var(--m3)}
+.vb div:last-child i{background:var(--m)}
+.vl{display:flex;gap:18px;padding:6px 8px 0}
+.vl span{flex:1;text-align:center;font-size:10px;color:var(--mu)}
+.menu{background:#fff;border-radius:14px;overflow:hidden;margin-bottom:12px}
+.menu button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:15px 16px;font-size:15px;text-align:left;border-bottom:1px solid #F4F4F4}
+.menu button:last-child{border:0}
+.menu svg{width:20px;height:20px;color:var(--m)}
+.menu .ar{margin-left:auto;color:#C4C4C4}
+.menu small{color:var(--mu2);font-size:12px;margin-left:auto}
+.menu small+.ar{margin-left:6px}
+.out{color:var(--red)!important;justify-content:center}
+/* 志愿详情 */
+.sbox{display:flex;align-items:center;gap:8px;height:40px;background:#fff;border-radius:20px;padding:0 14px;margin-bottom:12px;color:#6C6C6C}
+.sbox svg{width:16px;height:16px;flex:none}
+.sbox input{border:0;outline:none;flex:1;min-width:0;background:none}
+.sorts{display:flex;justify-content:space-around;margin-bottom:12px}
+.sorts button{border:0;background:none;font-size:16px;color:#6C6C6C;padding:4px 6px;position:relative}
+.sorts button.on{color:var(--m);font-weight:500}
+.sorts button.on::after{content:"";position:absolute;left:30%;right:30%;bottom:-2px;height:3px;border-radius:2px;background:var(--m)}
+.vr{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.vr b{font-size:18px;color:#1F2937;font-weight:500}
+.vr small{font-size:12px;color:var(--mu);margin-left:6px}
+.vr .dt{margin-left:auto;font-size:15px;color:#000}
+.vr .h{width:46px;text-align:right;font-size:17px;font-weight:500}
+/* 底部 tab */
+.tabbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:420px;height:64px;background:#fff;border-top:1px solid #F0F0F0;display:flex;z-index:5}
+.tabbar button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;color:var(--mu2)}
+.tabbar button.on{color:var(--m)}
+.tabbar svg{width:24px;height:24px}
+.tabbar .hs{fill:none}
+.tabbar button.on .hs{fill:currentColor}
+.tabbar button.on .smile{stroke:#fff}
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.35);display:grid;place-items:center;z-index:9;padding:24px}
+.dlg{background:#fff;border-radius:16px;padding:24px 22px 20px;width:100%;max-width:300px;text-align:center}
+.dlg h3{margin:0 0 6px;font-size:16px;font-weight:500;line-height:1.6}
 .dlg p{margin:0 0 18px;color:var(--mu);font-size:13px}
-.dlg .two{display:flex;gap:10px}
-.toast{position:fixed;top:40%;left:50%;transform:translateX(-50%);background:rgba(29,42,36,.9);color:#fff;padding:12px 20px;border-radius:10px;z-index:10;font-size:14px}
+.dlg .two2{display:flex;gap:12px}
+.dlg .two2 .btn{height:38px;font-size:14px}
+.toast{position:fixed;top:42%;left:50%;transform:translateX(-50%);background:rgba(31,41,55,.9);color:#fff;padding:12px 20px;border-radius:10px;z-index:10;font-size:14px;max-width:80%;text-align:center}
 </style>
 </head>
 <body>
-<div class="phone">
-  <div class="status"><span>12:00</span><span>●●● 100%</span></div>
+<div class="phone" id="phone">
+  <div class="status"><span>12:00</span><svg viewBox="0 0 62 11"><g fill="#101010"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="6" rx="1"/><rect x="10" y="2.5" width="3" height="8.5" rx="1"/><rect x="15" y="0" width="3" height="11" rx="1"/><path d="M29 3.2a8 8 0 0110.6 0l-1.3 1.4a6 6 0 00-8 0zM31.4 5.8a4.6 4.6 0 015.8 0l-1.3 1.4a2.7 2.7 0 00-3.2 0zM34.3 9.6l-1.2-1.3a1.6 1.6 0 012.4 0z"/><rect x="44" y="1" width="16" height="9" rx="2.5" fill="none" stroke="#101010"/><rect x="45.6" y="2.6" width="12.8" height="5.8" rx="1.4"/><rect x="60.6" y="3.8" width="1.4" height="3.4" rx=".7"/></g></svg></div>
   <div id="view"></div>
   <nav class="tabbar hide" id="tabbar">
-    <button data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/><circle cx="12" cy="12" r="10"/></svg>陪护录入</button>
-    <button data-tab="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg>我的</button>
+    <button data-tab="entry"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="hs" d="M4 10.4L12 4l8 6.4V18.5A2.5 2.5 0 0117.5 21h-11A2.5 2.5 0 014 18.5z"/><path class="smile" fill="none" d="M9.3 14.6q2.7 2.1 5.4 0"/></svg>陪护录入</button>
+    <button data-tab="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.8 4.2-5.6 7.5-5.6s6.3 1.8 7.5 5.6"/></svg>我的</button>
   </nav>
 </div>
 <div id="layer"></div>
@@ -143,136 +217,194 @@ textarea{width:100%;height:80px;border:1px solid var(--line);border-radius:10px;
 <script src="data.js"></script>
 <script>
 (function(){
-var X=window.XB, V=document.getElementById('view'), L=document.getElementById('layer'), TB=document.getElementById('tabbar');
-var me=X.vol(1), state={elder:null,acts:['聊天'],dur:60,note:'',b:{},m:{},tab:'b'};
-function pill(l){return '<span class="pill '+l.c+'">'+l.t+'</span>';}
+var X=window.XB, V=document.getElementById('view'), L=document.getElementById('layer'), TB=document.getElementById('tabbar'), PH=document.getElementById('phone');
+var me={name:'李志远',school:'电子科技大学',college:'计算机学院',sid:'2024080901',phone:'177****0424',exp:'无',hours:36,visits:18,elders:11,monthHours:[1,2,5,4]};
+var S; resetS();
+function resetS(){S={elder:null,acts:['聊天'],dur:60,note:'',b:null,m:null};}
+var hist=[],cur=null;
+function lvl(l){return '<span class="lvl '+l.c+'">'+l.t+'</span>';}
 function toast(t){var d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove();},1600);}
-function tab(t){TB.classList.remove('hide');TB.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===t);});}
-function bar(title,back){return '<div class="bar">'+(back?'<button class="back" data-back="'+back+'" aria-label="返回">‹</button>':'')+title+'</div>';}
+var I={back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+ home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 10.5L12 4l8 6.5V20h-5v-5h-6v5H4z"/></svg>',
+ more:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2.6"/><circle cx="19" cy="12" r="2"/></svg>',
+ dot:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>',
+ user:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4.5-6 8-6s7 2 8 6z"/></svg>',
+ ar:'<span class="ar">›</span>'};
+function nav(title,back){return '<div class="nav">'+(back?'<div class="l"><button data-back="1" aria-label="返回">'+I.back+'</button><button data-tab="entry" aria-label="首页">'+I.home+'</button></div>':'')+(title||'')+'<div class="cap"><span>'+I.more+'</span><span>'+I.dot+'</span></div></div>';}
+function tab(t){TB.classList.toggle('hide',!t);PH.classList.toggle('nobar',!t);TB.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===t);});}
+function userCard(edit){return '<div class="card user"><span class="ava">'+me.name[0]+'</span><div><b>'+me.name+'</b><small>'+me.school+' · '+me.college+'</small></div>'+(edit?'<button class="edit" data-go="profile">编辑资料 ›</button>':'<span class="badge">服务中</span>')+'</div>';}
+function bTotal(){return S.b?X.BARTHEL.reduce(function(s,it){return s+S.b[it.k];},0):null;}
+function mTotal(){if(!S.m)return null;var s=0;for(var k in S.m)s+=S.m[k];return s;}
 
-function login(){
-  TB.classList.add('hide');
-  V.innerHTML='<div class="lg"><div class="mark">孝</div><h1>孝伴</h1><p>失能老人智慧陪护平台 · 志愿者端</p>'+
-  '<div class="acts"><button class="btn" id="wx">微信授权登录</button><button class="btn ghost" id="ph">手机号登录</button>'+
-  '<label class="agree"><input type="checkbox" id="ag"> 我已阅读并同意 <a>《孝伴服务协议》</a>与<a>《隐私政策》</a></label></div></div>';
-  function enter(){if(!document.getElementById('ag').checked){toast('请先勾选同意协议');return;}home();}
+/* ---------- 页面 ---------- */
+var P={};
+P.login=function(){
+  tab(null);
+  V.innerHTML='<div class="lg"><img src="../../img/xiaoban/logo-vol.png" alt="孝伴"><p>失能老人智慧陪护平台 · 志愿者端</p>'+
+  '<div class="acts"><button class="btn line" id="ph">手机号登录</button><button class="btn wx" id="wx">微信授权登录</button>'+
+  '<div class="agree" id="ag"><i></i><span>我已阅读并同意<a>《孝伴服务协议》</a>与<a>《孝伴隐私政策》</a></span></div></div></div>';
+  var ag=document.getElementById('ag');ag.onclick=function(){ag.classList.toggle('on');};
+  function enter(){if(!ag.classList.contains('on')){toast('请先阅读并同意协议');return;}hist=[];cur=null;go('entry');}
   document.getElementById('wx').onclick=enter;document.getElementById('ph').onclick=enter;
-}
+};
 
-function head(){return '<div class="hello"><div class="row"><span class="ava">'+me.name[0]+'</span><div><b>'+me.name+'</b><small>'+me.school+'</small></div><span class="badge">● 服务中</span></div></div>';}
-
-function home(){
-  tab('home');
-  V.innerHTML=head()+'<div class="pad lift"><div class="card"><h4>查找老人档案<small>阳光养老院</small></h4>'+
-  '<div class="search"><input id="kw" placeholder="输入姓名或房间号，如：张 / 202"><button class="btn sm" id="find">查找</button></div><div id="res"></div></div>'+
-  '<div class="card"><h4>最近陪护</h4><div class="recent">'+X.records.filter(function(r){return r.vol===me.id;}).map(function(r){var e=X.elder(r.elder);return '<div data-elder="'+e.id+'"><span><b>'+e.name+'</b>　<small>'+r.acts.join('、')+'</small></span><small>'+r.date.slice(5)+' ›</small></div>';}).join('')+'</div></div></div>';
-  var kw=document.getElementById('kw');
-  function find(){var k=kw.value.trim();if(!k)return;var hit=X.elders.filter(function(e){return e.name.indexOf(k)>-1||e.room===k;});
-    var res=document.getElementById('res');
-    if(!hit.length){notFound(k);res.innerHTML='';return;}
-    res.innerHTML=hit.map(function(e){return '<div class="elder"><span class="ava">'+e.name[0]+'</span><div><b>'+e.name+' · '+(2026-e.age)+'年生</b><small>'+e.room+'室 · 上次 Barthel '+X.last(e.barthel)+'</small></div><button data-elder="'+e.id+'">详情 ›</button></div><button class="btn" style="margin-top:10px" data-start="'+e.id+'">开始本次陪护记录</button>';}).join('');
+P.entry=function(){
+  tab('entry');
+  var e=S.elder?X.elder(S.elder):null, bt=bTotal(), mt=mTotal();
+  var acts=['文娱活动','体育活动','散步','聊天','康复训练','心理疏导'];
+  var h=nav('',false)+'<div class="pad">'+userCard()+
+  '<div class="card"><h4><span class="ic">'+I.user+'查找老人档案</span><small>阳光养老院</small></h4>'+
+  '<div class="search"><input id="kw" placeholder="老人姓名" value="'+(e?e.name:'张')+'"><input id="yr" placeholder="出生年份" inputmode="numeric" value="'+(e?2026-e.age:'1942')+'"><button id="find">查找</button></div>'+
+  (e?'<div class="hit"><span class="ava">'+e.name[0]+'</span><div><b>'+e.name+' · '+(2026-e.age)+'年</b><small>阳光养老院 · '+e.room+'室</small></div><button data-elder="'+e.id+'">查看老人详情 ›</button></div>':'<p class="hint" style="margin:10px 0 0">输入姓名和出生年份，找到老人后开始记录本次陪护。</p>')+'</div>';
+  if(e){
+    h+='<div class="card"><h4>本次活动信息<span class="date">2026/04/28</span></h4><p class="sub">请选择活动内容（可多选）</p><div class="chips">'+acts.map(function(a){return '<button class="chip '+(S.acts.indexOf(a)>-1?'on':'')+'" data-act="'+a+'">'+a+'</button>';}).join('')+'<button class="chip add" id="addAct">+ 手动添加</button></div>'+
+    '<div class="dur">陪护时长<input id="dur" type="number" value="'+S.dur+'"><span class="hint">min</span></div>'+
+    '<p class="sub" style="margin:14px 0 6px">活动备注（老人状态、特别情况等）</p><textarea id="note" placeholder="例：午饭只吃了半碗，比上周少。">'+S.note+'</textarea></div>'+
+    '<div class="card"><h4>老人状态评估<small>两项都完成后可提交</small></h4><div class="assess">'+
+    '<button class="'+(bt!==null?'done':'')+'" data-go="barthel">Barthel指数评估<small>'+(bt!==null?'已完成 · '+bt+' 分':'日常生活能力 · 10 项')+'</small></button>'+
+    '<button class="'+(mt!==null?'done':'')+'" data-go="mmse">认知评估<small>'+(mt!==null?'已完成 · '+mt+' 分':'MMSE · 30 分')+'</small></button></div></div>'+
+    '</div><div class="foot"><button class="btn" id="sub">提交本次陪护记录</button></div>';
+  }else{
+    var mine=X.records.filter(function(r){return r.vol===1;}).slice(0,4);
+    h+='<div class="card"><h4>我最近陪护的老人</h4>'+mine.map(function(r){var x=X.elder(r.elder);return '<div class="hit" style="background:#fff;border:1px solid #F0F0F0"><span class="ava" style="background:var(--m2)">'+x.name[0]+'</span><div><b>'+x.name+'</b><small>'+r.date.slice(5).replace('-','/')+' · '+r.acts.join('、')+'</small></div><button data-pick="'+x.id+'">记录 ›</button></div>';}).join('')+'</div></div>';
   }
-  document.getElementById('find').onclick=find;kw.addEventListener('keydown',function(e){if(e.key==='Enter')find();});
-  kw.value='张';
-}
+  V.innerHTML=h;
+  function find(){var k=document.getElementById('kw').value.trim(),y=document.getElementById('yr').value.trim();if(!k)return;
+    var hit=X.elders.filter(function(x){return x.name.indexOf(k)>-1&&(!y||String(2026-x.age)===y);})[0];
+    if(!hit){notFound(k);return;} if(S.elder!==hit.id){resetS();S.elder=hit.id;} P.entry();}
+  document.getElementById('find').onclick=find;
+  var d=document.getElementById('dur');if(d)d.oninput=function(){S.dur=+d.value;};
+  var n=document.getElementById('note');if(n)n.oninput=function(){S.note=n.value;};
+  var a=document.getElementById('addAct');if(a)a.onclick=function(){toast('示例原型：此处可输入自定义活动');};
+  var s=document.getElementById('sub');if(s)s.onclick=function(){
+    if(!S.acts.length){toast('请至少选择一项活动');return;}
+    if(bTotal()===null||mTotal()===null){toast('请先完成 Barthel 和认知评估');return;}
+    toast('已提交 · Barthel '+bTotal()+' · MMSE '+mTotal());me.visits++;resetS();setTimeout(P.entry,900);};
+};
 
 function notFound(k){
-  L.innerHTML='<div class="mask"><div class="dlg"><h3>未找到“'+k+'”</h3><p>养老院里还没有这位老人的档案，是否新建？</p><div class="two"><button class="btn ghost" id="no">取消</button><button class="btn" id="yes">新建档案</button></div></div></div>';
+  L.innerHTML='<div class="mask"><div class="dlg"><h3>未找到该老人信息<br>是否新建？</h3><p>没有找到“'+k+'”的档案</p><div class="two2"><button class="btn line" id="no">否</button><button class="btn" id="yes">是</button></div></div></div>';
   document.getElementById('no').onclick=function(){L.innerHTML='';};
-  document.getElementById('yes').onclick=function(){L.innerHTML='';newArchive(k);};
+  document.getElementById('yes').onclick=function(){L.innerHTML='';go('archive',k);};
 }
 
-function newArchive(k){
-  TB.classList.add('hide');
-  V.innerHTML=bar('新建老人档案','home')+'<div class="pad"><div class="card">'+
-  '<div class="field"><label>姓名 *</label><input value="'+(k||'')+'"></div>'+
-  '<div class="row2"><div class="field"><label>性别 *</label><select><option>女</option><option>男</option></select></div><div class="field"><label>年龄 *</label><input type="number" placeholder="如 82"></div></div>'+
-  '<div class="row2"><div class="field"><label>房间号 *</label><input placeholder="如 203"></div><div class="field"><label>学历</label><select><option>文盲</option><option>小学</option><option>初中及以上</option></select></div></div>'+
-  '<div class="field"><label>养老院</label><input value="阳光养老院" disabled></div>'+
-  '<div class="field"><label>备注</label><textarea placeholder="失能情况、过往病史、兴趣爱好等"></textarea></div>'+
-  '<p class="hint">学历会影响认知评估（MMSE）的判定线。</p></div><button class="btn" id="mk">确认新建</button></div>';
-  document.getElementById('mk').onclick=function(){toast('档案已提交，待养老院确认');setTimeout(home,900);};
-}
+P.barthel=function(){
+  tab(null); if(!S.b){S.b={};X.BARTHEL.forEach(function(it){S.b[it.k]=it.opts[Math.min(1,it.opts.length-1)];});}
+  var t=bTotal(), e=X.elder(S.elder);
+  V.innerHTML=nav('Barthel 指数评估',true)+'<div class="pad"><div class="card"><div class="sumbar"><div><h3>Barthel指数评估（10项）</h3><p class="hint" style="margin:4px 0 0">'+e.name+' · 请根据本次陪护观察进行评分</p></div><div class="s">当前总分<b>'+t+'</b></div></div>'+lvl(X.barthelLevel(t))+'</div>'+
+  '<div class="card">'+X.BARTHEL.map(function(it){var mx=it.opts[it.opts.length-1];return '<div class="row"><span class="n">'+it.n.replace('（洗漱）','')+'</span><div class="seg">'+it.opts.map(function(o){return '<button class="'+(S.b[it.k]===o?'on':'')+'" data-b="'+it.k+'" data-v="'+o+'">'+o+'</button>';}).join('')+'</div><span class="mx">/'+mx+'</span></div>';}).join('')+'</div>'+
+  '<p class="hint" style="padding:0 4px">评分标准：0 分为完全依赖，满分为完全独立。总分 100 为自理，61–99 轻度依赖，41–60 中度依赖，≤40 重度依赖。</p></div><div class="foot"><button class="btn" data-back="1">保存评估</button></div>';
+};
 
-function elderView(id,back){
-  TB.classList.add('hide');
+P.mmse=function(){
+  tab(null); if(!S.m){S.m={};X.MMSE.forEach(function(d,i){d.qs.forEach(function(q,j){S.m[i+'-'+j]=1;});});}
+  var t=mTotal(), e=X.elder(S.elder);
+  V.innerHTML=nav('认知评估',true)+'<div class="pad"><div class="card"><div class="sumbar"><div><h3>MMSE 简易精神状态检查</h3><p class="hint" style="margin:4px 0 0">'+e.name+' · 学历：'+e.edu+'</p></div><div class="s o">当前总分<b>'+t+'</b></div></div>'+lvl(X.mmseLevel(t))+'</div>'+
+  X.MMSE.map(function(d,i){var got=d.qs.reduce(function(s,q,j){return s+S.m[i+'-'+j];},0);return '<div class="card"><h4>'+d.n+'<small>'+got+' / '+d.max+' 分</small></h4>'+(d.tip?'<div class="tip">'+d.tip+'</div>':'')+d.qs.map(function(q,j){var v=S.m[i+'-'+j];return '<div class="q"><span>'+q+'</span><span class="yn"><button class="y '+(v?'on':'')+'" data-m="'+i+'-'+j+'" data-v="1">正确</button><button class="n '+(v?'':'on')+'" data-m="'+i+'-'+j+'" data-v="0">错误</button></span></div>';}).join('')+'</div>';}).join('')+
+  '</div><div class="foot"><button class="btn" data-back="1">保存评估</button></div>';
+};
+
+P.elder=function(id){
+  tab(null);
   var e=X.elder(id),b=X.last(e.barthel),m=X.last(e.mmse);
   var recs=X.records.filter(function(r){return r.elder===id;});
-  V.innerHTML=bar('老人详情',back||'home')+'<div class="pad">'+
-  '<div class="card"><div style="display:flex;gap:12px;align-items:center"><span class="ava" style="background:var(--g2);color:var(--g)">'+e.name[0]+'</span><div><b style="font-size:17px">'+e.name+'</b>'+pill(X.barthelLevel(b))+'<br><small class="hint">'+e.age+'岁 · '+e.since+'年入住 · '+e.room+'室</small></div></div>'+
-  '<div class="mini4"><div><b>'+e.visits+'</b><small>累计服务</small></div><div><b>'+e.month+'</b><small>本月服务</small></div><div><b>'+b+'</b><small>Barthel</small></div><div><b>'+m+'</b><small>MMSE</small></div></div>'+
-  '<p class="hint" style="margin:10px 0 0">注意：'+e.note+'</p></div>'+
-  '<div class="card ai"><h4>AI 陪护建议<small>基于最近 3 次评估</small></h4><ul><li>互动时加入握力球训练，每次约 5 分钟。</li><li>引导老人回忆年轻时的职业细节，有助于认知维持。</li></ul></div>'+
-  '<div class="card"><h4>Barthel 趋势</h4>'+X.lineChart([{data:e.barthel,color:'#1F8F6A',area:true}],{w:360,h:150})+'</div>'+
-  '<div class="card"><h4>近期陪护</h4><div class="tl">'+(recs.length?recs.map(function(r){return '<div class="it"><b>'+r.date.slice(5)+'</b> · '+r.acts.join('、')+' · '+X.vol(r.vol).name+'<br><small>'+r.note+'</small></div>';}).join(''):'<p class="hint">暂无记录</p>')+'</div></div>'+
-  '<button class="btn" data-start="'+e.id+'">开始本次陪护记录</button></div>';
-}
+  var avgB=Math.round(e.barthel.reduce(function(s,v){return s+v;},0)/e.barthel.length);
+  var freq=[1,2,5,e.month], fx=Math.max.apply(null,freq);
+  var bD=b-e.barthel[e.barthel.length-2], mD=m-e.mmse[e.mmse.length-2];
+  var st=e.alert?'<span class="badge" style="color:var(--red);background:var(--red2)">状态：需关注</span>':'<span class="badge">状态：平稳</span>';
+  V.innerHTML=nav('老人详情',true)+'<div class="pad">'+
+  '<div class="card"><div class="eh"><span class="ava">'+e.name[0]+'</span><div><b>'+e.name+'</b> '+st+'<small>'+e.age+'岁 · '+e.since+'年入住 · '+e.room+'室</small></div><div class="up">更新于<b>2026/04/28</b></div></div><p class="hint" style="margin:10px 0 0">'+e.note+'</p></div>'+
+  '<div class="k4"><div><small>累计服务</small><b>'+e.visits+'<i>次</i></b></div><div class="o"><small>认知评估分数</small><b>'+m+'<i>分</i></b></div><div><small>本月服务</small><b>'+e.month+'<i>次</i></b></div><div class="g"><small>平均Barthel</small><b>'+avgB+'<i>分</i></b></div></div>'+
+  '<div class="card"><h4>月度服务频次<small>单位：次</small></h4><div class="hb">'+['2026年4月','2026年3月','2026年2月','2026年1月'].map(function(l,i){var v=freq[3-i];return '<div><span>'+l+'</span><span class="t"><i style="width:'+(v/fx*100)+'%"></i></span><span>'+v+'</span></div>';}).join('')+'</div></div>'+
+  '<div class="card"><h4>Barthel健康指数趋势<small>满分 100</small></h4>'+X.lineChart([{data:e.barthel,color:'#2FBF8F',area:true}],{w:360,h:150})+
+  '<div class="two"><div>最近进步<b style="color:var(--ok)">'+(bD>=0?'行走能力 +5':'进食 +5')+'</b></div><div>重点关注<b style="color:#F97316">'+(bD<0?'总分 '+bD+' 分':'洗澡独立性')+'</b></div></div></div>'+
+  '<div class="card"><h4>认知评估趋势<small>MMSE · 满分 30</small></h4>'+X.lineChart([{data:e.mmse,color:'#E99D42',area:true}],{w:360,h:150,max:30,div:3})+
+  '<div class="two"><div>本次得分<b style="color:var(--org)">'+m+' 分 '+lvl(X.mmseLevel(m))+'</b></div><div>较上月<b style="color:'+(mD<0?'var(--red)':'var(--ok)')+'">'+(mD>0?'+':'')+mD+' 分</b></div></div></div>'+
+  '<div class="card ai"><h4>AI 智能陪护建议<a>查看完整分析报告</a></h4><p>根据最近 3 次服务评估，'+e.name[0]+(e.sex==='男'?'爷爷':'奶奶')+(e.alert?'评分有下降趋势，请多观察饮食和睡眠，并告知护工。':'精细动作有所改善。')+'建议接下来的陪护：</p><ul><li>互动时增加握力球训练，每次约 5 分钟。</li><li>引导老人回忆年轻时的职业细节，有助于认知维持。</li></ul></div>'+
+  '<div class="card"><h4>近期服务记录<small>Barthel / MMSE</small></h4>'+(recs.length?recs.slice(0,5).map(function(r,i){var nx=recs[i+1];var ar=nx?(r.barthel>nx.barthel?'<i style="color:#22C55E">↑</i>':r.barthel<nx.barthel?'<i style="color:var(--red)">↓</i>':'<i style="color:var(--mu2)">-</i>'):'';return '<div class="rec"><div class="d">'+r.date.slice(5).replace('-','/')+'<small>'+r.dur+' 分钟</small></div><div class="c"><b>'+X.vol(r.vol).name+'</b>· '+r.acts.join('、')+'<p>'+r.note+'</p></div><div class="sc"><span>'+r.barthel+ar+'</span><em>'+r.mmse+'</em></div></div>';}).join('')+(recs.length>5?'<div class="more">点击加载更多记录</div>':''):'<p class="hint">暂无记录</p>')+'</div>'+
+  '</div><div class="foot"><button class="btn" data-pick="'+e.id+'">为 '+e.name+' 记录本次陪护</button></div>';
+};
 
-function record(id){
-  TB.classList.add('hide');
-  state.elder=id;state.b={};state.m={};state.tab='info';
-  var e=X.elder(id);
-  X.BARTHEL.forEach(function(it){state.b[it.k]=it.opts[Math.min(1,it.opts.length-1)];});
-  X.MMSE.forEach(function(d,i){d.qs.forEach(function(q,j){state.m[i+'-'+j]=1;});});
-  drawRecord();
-}
-function bTotal(){return X.BARTHEL.reduce(function(s,it){return s+state.b[it.k];},0);}
-function mTotal(){var s=0;for(var k in state.m)s+=state.m[k];return s;}
-function drawRecord(){
-  var e=X.elder(state.elder),acts=['聊天','文娱活动','体育活动','散步','康复训练','心理疏导'];
-  var h=bar('陪护记录 · '+e.name,'home')+'<div class="pad"><div class="tabs"><button data-t="info" class="'+(state.tab==='info'?'on':'')+'">① 活动</button><button data-t="b" class="'+(state.tab==='b'?'on':'')+'">② 生活能力</button><button data-t="m" class="'+(state.tab==='m'?'on':'')+'">③ 认知</button></div>';
-  if(state.tab==='info'){
-    h+='<div class="card"><h4>本次活动<small>可多选</small></h4><div class="chips">'+acts.map(function(a){return '<button class="chip '+(state.acts.indexOf(a)>-1?'on':'')+'" data-act="'+a+'">'+a+'</button>';}).join('')+'</div>'+
-    '<div class="dur"><span>陪护时长</span><input id="dur" type="number" value="'+state.dur+'"><span class="hint">分钟</span></div></div>'+
-    '<div class="card"><h4>活动备注</h4><textarea id="note" placeholder="老人状态、情绪、特别情况等">'+state.note+'</textarea><p class="hint" style="margin:6px 0 0">例：午饭只吃了半碗，比上周少。</p></div>'+
-    '<button class="btn" data-t="b">下一步：生活能力评估</button>';
-  }else if(state.tab==='b'){
-    var t=bTotal();
-    h+='<div class="tot"><div><span>Barthel 指数</span><br><b>'+t+'</b> <span>/ 100</span></div>'+pill(X.barthelLevel(t))+'</div><div class="card">'+
-    X.BARTHEL.map(function(it){return '<div class="item"><div class="n">'+it.n+'<small>满分 '+it.opts[it.opts.length-1]+'</small></div><div class="seg">'+it.opts.map(function(o){return '<button class="'+(state.b[it.k]===o?'on':'')+'" data-b="'+it.k+'" data-v="'+o+'">'+o+'</button>';}).join('')+'</div></div>';}).join('')+
-    '</div><button class="btn" data-t="m">下一步：认知评估</button>';
-  }else{
-    var mt=mTotal();
-    h+='<div class="tot"><div><span>MMSE 总分</span><br><b>'+mt+'</b> <span>/ 30</span></div>'+pill(X.mmseLevel(mt))+'</div>'+
-    X.MMSE.map(function(d,i){return '<div class="card"><h4>'+d.n+'<small>'+d.max+' 分</small></h4>'+(d.tip?'<div class="tip">'+d.tip+'</div>':'')+d.qs.map(function(q,j){var v=state.m[i+'-'+j];return '<div class="q"><span>'+q+'</span><span class="yn"><button class="y '+(v?'on':'')+'" data-m="'+i+'-'+j+'" data-v="1">正确</button><button class="n '+(v?'':'on')+'" data-m="'+i+'-'+j+'" data-v="0">错误</button></span></div>';}).join('')+'</div>';}).join('')+
-    '<button class="btn" id="sub">提交本次服务记录</button>';
-  }
-  V.innerHTML=h+'<div style="height:16px"></div></div>';
-  var d=document.getElementById('dur');if(d)d.oninput=function(){state.dur=+d.value;};
-  var n=document.getElementById('note');if(n)n.oninput=function(){state.note=n.value;};
-  var s=document.getElementById('sub');if(s)s.onclick=function(){toast('已提交 · Barthel '+bTotal()+' · MMSE '+mTotal());setTimeout(home,1000);};
-}
+P.archive=function(k){
+  tab(null);
+  V.innerHTML=nav('新建档案',true)+'<div class="pad"><div class="card">'+
+  '<div class="fld"><label>姓名：</label><input value="'+(k||'')+'" placeholder="点击输入内容"></div>'+
+  '<div class="fld"><label>年龄：</label><input type="number" placeholder="点击输入内容"></div>'+
+  '<div class="fld"><label>性别：</label><div class="sexsel"><button class="on" data-sex>女</button><button data-sex>男</button></div></div>'+
+  '<div class="fld"><label>养老院：</label><input value="阳光养老院" disabled></div>'+
+  '<div class="fld"><label>房间号：</label><input placeholder="点击输入内容"></div>'+
+  '<div class="fld"><label>学历：</label><select><option>文盲</option><option>小学</option><option selected>初中及以上</option></select></div>'+
+  '<div class="fld col"><label>备注：</label><textarea style="margin-top:8px" placeholder="该部分需包含老人失能情况及过往病史等。"></textarea></div></div>'+
+  '<p class="hint" style="padding:0 4px">学历会影响认知评估（MMSE）的判定线；档案提交后由养老院管理员确认。</p></div><div class="foot"><button class="btn" id="mk">确认新建</button></div>';
+  document.getElementById('mk').onclick=function(){toast('档案已提交，待养老院确认');setTimeout(back,900);};
+};
 
-function mine(sort){
-  tab('me');sort=sort||'new';
+P.me=function(){
+  tab('me');
   var mh=me.monthHours,mx=Math.max.apply(null,mh);
-  var list=[{n:'张淑芳',a:84,d:'2026.04.28',h:1},{n:'陈桂英',a:81,d:'2026.04.25',h:0.5},{n:'李国华',a:78,d:'2026.03.15',h:4},{n:'王秀兰',a:88,d:'2026.03.02',h:1},{n:'赵德明',a:76,d:'2026.02.17',h:2}];
-  if(sort==='old')list.reverse();if(sort==='most')list.sort(function(a,b){return b.h-a.h;});
-  V.innerHTML=head()+'<div class="pad lift">'+
-  '<div class="card"><div class="st4"><div><b>'+me.visits+'</b><small>累计服务</small></div><div><b>'+me.elders+'</b><small>陪护老人</small></div><div><b>'+X.last(mh)+'</b><small>本月时长 h</small></div><div><b>'+me.hours+'</b><small>总时长 h</small></div></div></div>'+
-  '<div class="cert" id="cert"><span class="medal">证</span><div style="flex:1"><b>志愿服务电子证书</b><small>已累计 '+me.hours+' 小时 · 距 40 小时证书还差 '+(40-me.hours)+' 小时</small><div class="prog"><i style="width:'+(me.hours/40*100)+'%"></i></div></div><span style="color:#9A7A3E">›</span></div>'+
-  '<div class="card" style="margin-top:12px"><h4>月度服务时长<small>单位：小时</small></h4><div class="mbar">'+mh.map(function(v){return '<div>'+v+'<i style="height:'+(v/mx*85)+'%"></i></div>';}).join('')+'</div><div class="mlab"><span>1月</span><span>2月</span><span>3月</span><span>4月</span></div></div>'+
-  '<div class="card"><h4>我的志愿记录</h4><div class="sort">'+[['new','最新'],['old','最早'],['most','时长最多']].map(function(s){return '<button data-sort="'+s[0]+'" class="'+(s[0]===sort?'on':'')+'">'+s[1]+'</button>';}).join('')+'</div><div class="list">'+
-  list.map(function(r){return '<div class="it"><span class="ava">'+r.n[0]+'</span><div><b>'+r.n+'</b><small>'+r.a+'岁 · '+r.d+'</small></div><div class="h"><b>'+r.h+'</b> h</div></div>';}).join('')+'</div></div></div>';
-  document.getElementById('cert').onclick=function(){
-    L.innerHTML='<div class="mask"><div class="dlg" style="text-align:left;border:6px double #E8C77F"><p style="margin:0;color:#9A7A3E;font-size:12px;letter-spacing:.2em;text-align:center">志 愿 服 务 证 书</p><h3 style="text-align:center;margin:10px 0 12px;font-size:20px">'+me.name+' 同学</h3><p style="color:var(--ink);font-size:13px;line-height:1.8;margin:0 0 16px">在阳光养老院参与失能老人陪护志愿服务，累计服务 <b>'+me.hours+'</b> 小时，陪护老人 '+me.elders+' 位。特发此证，以资鼓励。</p><p class="hint" style="text-align:right;margin:0 0 16px">孝伴平台 · 阳光养老院<br>2026 年 4 月</p><button class="btn" id="cc">关闭</button></div></div>';
-    document.getElementById('cc').onclick=function(){L.innerHTML='';};
+  V.innerHTML=nav('',false)+'<div class="pad">'+userCard(true)+
+  '<div class="card"><div class="s4"><div><b>'+me.visits+'</b><small>累计服务</small></div><div><b>'+me.elders+'</b><small>陪护老人</small></div><div><b>'+X.last(mh)+'</b><small>本月服务</small></div><div><b>'+me.hours+'</b><small>总时长/h</small></div></div></div>'+
+  '<div class="cert" id="cert"><span class="md">证</span><div style="flex:1"><b>志愿服务电子证书</b><small>已累计 '+me.hours+' 小时 · 距 40 小时证书还差 '+(40-me.hours)+' 小时</small><div class="prog"><i style="width:'+(me.hours/40*100)+'%"></i></div></div><span style="color:#9A7A3E">›</span></div>'+
+  '<div class="card"><h4>月度服务时长<small>单位：时</small></h4><div class="vb">'+mh.map(function(v){return '<div>'+v+'<i style="height:'+(v/mx*85)+'%"></i></div>';}).join('')+'</div><div class="vl"><span>2026年1月</span><span>2026年2月</span><span>2026年3月</span><span>2026年4月</span></div></div>'+
+  '<div class="menu"><button data-go="records"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 4h8l3 3v13H5V4z"/><path d="M9 11h6M9 15h4"/></svg>志愿详情<small>'+me.visits+' 条</small>'+I.ar+'</button>'+
+  '<button data-go="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg>个人资料'+I.ar+'</button>'+
+  '<button id="agr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>服务协议与隐私'+I.ar+'</button></div>'+
+  '<div class="menu"><button class="out" id="logout">退出登录</button></div></div>';
+  document.getElementById('cert').onclick=cert;
+  document.getElementById('agr').onclick=function(){toast('示例原型：协议页面略');};
+  document.getElementById('logout').onclick=function(){
+    L.innerHTML='<div class="mask"><div class="dlg"><h3>确定退出登录吗？</h3><p>退出后需要重新授权登录</p><div class="two2"><button class="btn line" id="no">取消</button><button class="btn red" id="yes">退出</button></div></div></div>';
+    document.getElementById('no').onclick=function(){L.innerHTML='';};
+    document.getElementById('yes').onclick=function(){L.innerHTML='';resetS();hist=[];cur=null;P.login();};
   };
+};
+function cert(){
+  L.innerHTML='<div class="mask"><div class="dlg" style="text-align:left;border:6px double #E8C77F"><p style="margin:0;color:#9A7A3E;font-size:12px;letter-spacing:.2em;text-align:center">志 愿 服 务 证 书</p><h3 style="text-align:center;margin:10px 0 12px;font-size:20px">'+me.name+' 同学</h3><p style="color:var(--ink);font-size:13px;line-height:1.8;margin:0 0 16px">在阳光养老院参与失能老人陪护志愿服务，累计服务 <b>'+me.hours+'</b> 小时，陪护老人 '+me.elders+' 位。特发此证，以资鼓励。</p><p class="hint" style="text-align:right;margin:0 0 16px">孝伴平台 · 阳光养老院<br>2026 年 4 月</p><button class="btn" id="cc">关闭</button></div></div>';
+  document.getElementById('cc').onclick=function(){L.innerHTML='';};
 }
 
+P.records=function(arg){
+  tab(null); var sort=(arg&&arg.sort)||'new', q=(arg&&arg.q)||'';
+  var list=X.records.slice(0,16).map(function(r){var e=X.elder(r.elder);return {n:e.name,a:e.age,d:r.date,h:Math.round(r.dur/60*10)/10,id:e.id};});
+  if(q)list=list.filter(function(r){return r.n.indexOf(q)>-1||r.d.indexOf(q)>-1;});
+  if(sort==='old')list.reverse();if(sort==='most')list.sort(function(a,b){return b.h-a.h;});if(sort==='least')list.sort(function(a,b){return a.h-b.h;});
+  V.innerHTML=nav('志愿详情',true)+'<div class="pad"><label class="sbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="sq" placeholder="搜索志愿记录" value="'+q+'"></label>'+
+  '<div class="sorts">'+[['new','最新'],['old','最早'],['most','最多'],['least','最少']].map(function(s){return '<button data-sort="'+s[0]+'" class="'+(s[0]===sort?'on':'')+'">'+s[1]+'</button>';}).join('')+'</div>'+
+  (list.length?list.map(function(r){return '<div class="vr" data-elder="'+r.id+'"><div><b>'+r.n+'</b><small>'+r.a+'岁</small></div><span class="dt">'+r.d.replace(/-0?/g,'.')+'</span><span class="h">'+r.h+'h</span></div>';}).join(''):'<p class="hint" style="text-align:center;padding:30px 0">没有找到相关记录</p>')+'</div>';
+  var i=document.getElementById('sq');i.oninput=function(){var p=i.selectionStart;cur=['records',{sort:sort,q:i.value}];P.records(cur[1]);var n=document.getElementById('sq');n.focus();n.setSelectionRange(p,p);};
+};
+
+P.profile=function(){
+  tab(null);
+  V.innerHTML=nav('个人资料',true)+'<div class="pad"><div class="card" style="text-align:center"><span class="ava" style="width:72px;height:72px;font-size:28px;margin:4px auto 8px">'+me.name[0]+'</span><button class="chip" id="upa">更换头像</button></div>'+
+  '<div class="card"><div class="fld"><label>姓名</label><input id="pn" value="'+me.name+'"></div><div class="fld"><label>学校</label><input id="ps" value="'+me.school+'"></div><div class="fld"><label>学院</label><input id="pc" value="'+me.college+'"></div><div class="fld"><label>学号</label><input value="'+me.sid+'"></div><div class="fld"><label>手机号</label><input value="'+me.phone+'"></div></div>'+
+  '<div class="card"><div class="fld"><label>护理经验</label><select id="pe"><option>无</option><option>学过急救 / 护理课程</option><option>有家庭照护经验</option><option>护理 / 医学专业</option></select></div>'+
+  '<div class="fld col"><label>可服务时间</label><div class="chips" style="margin-top:8px">'+['周一','周二','周三','周四','周五','周六','周日'].map(function(d,i){return '<button class="chip '+(i===2||i===5?'on':'')+'" data-day>'+d+'</button>';}).join('')+'</div></div></div>'+
+  '<p class="hint" style="padding:0 4px">护理经验会帮助养老院为你匹配合适的老人。</p></div><div class="foot"><button class="btn" id="psave">保存</button></div>';
+  document.getElementById('pe').value=me.exp;
+  document.getElementById('upa').onclick=function(){toast('示例原型：此处会打开相册');};
+  document.getElementById('psave').onclick=function(){me.name=document.getElementById('pn').value.trim()||me.name;me.school=document.getElementById('ps').value.trim();me.college=document.getElementById('pc').value.trim();me.exp=document.getElementById('pe').value;toast('资料已保存');setTimeout(back,700);};
+};
+
+/* ---------- 导航 ---------- */
+function render(v,a){P[v](a);window.scrollTo(0,0);}
+function go(v,a){if(cur)hist.push(cur);cur=[v,a];render(v,a);}
+function back(){var p=hist.pop();if(!p)p=['entry'];cur=p;render(p[0],p[1]);}
 document.addEventListener('click',function(ev){
   var t=ev.target.closest('button,[data-elder]');if(!t)return;
-  if(t.dataset.tab){t.dataset.tab==='home'?home():mine();}
-  else if(t.dataset.back){home();}
-  else if(t.dataset.start){record(+t.dataset.start);}
-  else if(t.dataset.elder){elderView(+t.dataset.elder);}
-  else if(t.dataset.t){state.tab=t.dataset.t;drawRecord();window.scrollTo(0,0);}
-  else if(t.dataset.act){var a=t.dataset.act,i=state.acts.indexOf(a);i>-1?state.acts.splice(i,1):state.acts.push(a);drawRecord();}
-  else if(t.dataset.b){state.b[t.dataset.b]=+t.dataset.v;var y=window.scrollY;drawRecord();window.scrollTo(0,y);}
-  else if(t.dataset.m){state.m[t.dataset.m]=+t.dataset.v;var y2=window.scrollY;drawRecord();window.scrollTo(0,y2);}
-  else if(t.dataset.sort){mine(t.dataset.sort);}
+  if(t.dataset.tab){hist=[];cur=null;go(t.dataset.tab);}
+  else if(t.dataset.back){back();}
+  else if(t.dataset.go){go(t.dataset.go);}
+  else if(t.dataset.pick){var id=+t.dataset.pick;if(S.elder!==id){resetS();S.elder=id;}hist=[];cur=null;go('entry');}
+  else if(t.dataset.elder){go('elder',+t.dataset.elder);}
+  else if(t.dataset.act){var a=t.dataset.act,i=S.acts.indexOf(a);i>-1?S.acts.splice(i,1):S.acts.push(a);t.classList.toggle('on');}
+  else if(t.dataset.b){S.b[t.dataset.b]=+t.dataset.v;var y=window.scrollY;P.barthel();window.scrollTo(0,y);}
+  else if(t.dataset.m){S.m[t.dataset.m]=+t.dataset.v;var y2=window.scrollY;P.mmse();window.scrollTo(0,y2);}
+  else if(t.dataset.sort){cur=['records',{sort:t.dataset.sort,q:(document.getElementById('sq')||{}).value||''}];P.records(cur[1]);}
+  else if(t.hasAttribute('data-sex')){t.parentNode.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b===t);});}
+  else if(t.hasAttribute('data-day')){t.classList.toggle('on');}
 });
-login();
+P.login();
 })();
 </script>
 </body>
