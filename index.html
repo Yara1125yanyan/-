@@ -129,7 +129,11 @@ td:first-child{font-weight:500;white-space:nowrap}
 .subnav a.on{border-color:var(--accent);color:var(--accent)}
 .nav a.sublink{padding:5px 10px 5px 22px;font-size:13px;color:var(--muted)}
 .nav a.sublink.on{background:transparent;color:var(--accent);font-weight:500}
-.subtabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:20px}
+.subtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:20px}
+.subtabs a.key{border-color:var(--mark);background:linear-gradient(0deg,var(--surface),color-mix(in srgb,var(--mark) 10%,var(--surface)))}
+.subtabs a.key.on{box-shadow:inset 0 -3px 0 var(--mark)}
+.subtabs a small em,.keytag{font-style:normal;font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:0;color:#fff;background:var(--mark);padding:1px 7px;border-radius:9px;margin-left:4px}
+.keytag{font-size:12px;padding:2px 9px;vertical-align:4px;margin-left:10px}
 .subtabs a{display:block;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);text-decoration:none;font-weight:500;font-size:14px}
 .subtabs a small{display:block;font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.06em;font-weight:400}
 .subtabs a:hover{border-color:var(--accent)}
@@ -165,7 +169,7 @@ td:first-child{font-weight:500;white-space:nowrap}
 .resume li b{font-weight:700}
 .resume p.small{margin:4px 0;font-size:14px}
 .resume p.small b{font-weight:700}
-@media (max-width:860px){.subtabs{grid-template-columns:repeat(2,minmax(0,1fr))}.rv-top{grid-template-columns:1fr}.rv-top img{order:-1;width:84px}.nav a.sublink{padding-left:10px}}
+@media (max-width:860px){.subtabs{grid-template-columns:1fr}.rv-top{grid-template-columns:1fr}.rv-top img{order:-1;width:84px}.nav a.sublink{padding-left:10px}}
 @media (max-width:860px){
   .shell{grid-template-columns:1fr}
   .side{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;height:auto;flex-direction:row;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));border-right:0;border-bottom:1px solid var(--line);overflow-x:auto}
@@ -231,13 +235,13 @@ td:first-child{font-weight:500;white-space:nowrap}
       <li><b>方案选型：</b>从成本、周期、稳定性、合规风险 4 个维度对比官方接口、脚本爬取、小程序抓包、OCR 共 4 条采集路径；脚本爬取验证不可行后及时止损，抓包方案被团队采纳为主方案。</li>
       <li><b>备用方案：</b>设计 OCR 备用采集流程，定义接口连续失败 3 次自动切换、6 类异常错误码及断点续采规则，降低平台风控和页面改版带来的停采风险。</li>
     </ul>
-    <div class="rv-proj">项目二：供应链采购看板（PC 端 + 小程序端，多轮迭代）<a href="#intern-pc">PC 端原型 →</a><a href="#intern-mini">小程序原型 →</a></div>
+    <div class="rv-proj">项目二：供应链系统不同端口首页看板设计（PC 端 + 小程序端，多轮迭代）<a href="#intern-pc">查看设计 →</a></div>
     <ul>
       <li><b>角色拆分：</b>调研甄云、SAP Ariba 等 7 款采购与价格产品，区分采购员（PC 端）与供应商（小程序端）两类角色，输出 Xmind 功能梳理、PRD 与 Axure 可交互原型。</li>
       <li><b>PC 端迭代：</b>把分散在索证、供应商、商品、合同 4 个子系统里的 7 类待办集中到首页，数字点击即可处理；比价由单一溢价对比改为市场均价、成本价、内部价三价对比，按拦截、预警、正常 3 级判定；补齐检疫溯源与合同到期预警，并在首屏标出未同步的价格数据源。</li>
       <li><b>小程序端迭代：</b>区分未认证和已认证首页，用认证、签约、上传 3 步引导供应商入驻；去掉经营概览等低频数据，首页改为 4 类按颜色区分的报告任务，快捷操作精简为 3 个高频入口。</li>
     </ul>
-    <div class="rv-proj">项目三：全国县域特色食材选购模块<a href="#intern-food">查看原型 →</a></div>
+    <div class="rv-proj">项目三：全国县域特色食材选购模块<span class="keytag">重点项目</span><a href="#intern-food">查看项目 →</a></div>
     <ul>
       <li><b>需求与建库：</b>输出需求分析文档与检索筛选 PC 端原型；以地理标志名录为权威来源，编写 Python 脚本调用 DeepSeek API 补全 1795 个县的特色食材与供应商，数据按权威来源和仅供参考两级标注。</li>
       <li><b>数据可信度验证：</b>从 AI 生成的 1378 条供应商中分层抽取 30 家，逐一到企业信息平台人工核对：83.3%（25/30）查无此企业，查得到的 5 家里有 4 家法人不符，可直接使用的仅 1 家（3.3%）；4 版提示词给出的供应商也仅 6.4% 一致。据此判断供应商信息不能由大模型生成，推动改为接入企业信息查询服务。</li>
@@ -316,25 +320,24 @@ td:first-child{font-weight:500;white-space:nowrap}
   <div class="phead">
     <span class="eyebrow">实习经历</span>
     <h2>宏图智能数字科技 · 产品经理实习</h2>
-    <p class="lead">数智化物流领域，在 5 人产研团队中围绕团餐食堂采购场景，参与并负责 4 个项目：商品价格采集方案、供应链采购看板 PC 端、供应链采购看板小程序端、全国县域特色食材选购模块。</p>
+    <p class="lead">数智化物流领域，在 5 人产研团队中围绕团餐食堂采购场景，参与并负责 3 个项目：商品价格采集方案、供应链系统不同端口首页看板设计（PC 端和小程序端）、全国县域特色食材选购模块。其中县域食材项目是我投入最多、也最能体现数据判断的一个。</p>
     <div class="kv"><span><b>岗位</b>产品经理实习生（B 端 / 数据方向）</span></div>
-    <div class="stats"><div><b>4 个</b><span>参与并负责的项目</span></div><div><b>4 份</b><span>需求文档</span></div><div><b>3 套</b><span>可交互原型</span></div><div><b>1795 个</b><span>县的食材数据</span></div></div>
+    <div class="stats"><div><b>3 个</b><span>参与并负责的项目</span></div><div><b>4 份</b><span>需求文档</span></div><div><b>2 套</b><span>可交互原型</span></div><div><b>1795 个</b><span>县的食材数据</span></div></div>
     <div class="subtabs" role="tablist">
       <a href="#intern-metro" data-s="metro"><small>项目一</small>商品价格采集方案</a>
-      <a href="#intern-pc" data-s="pc"><small>项目二</small>采购看板 · PC 端</a>
-      <a href="#intern-mini" data-s="mini"><small>项目三</small>采购看板 · 小程序端</a>
-      <a href="#intern-food" data-s="food"><small>项目四</small>县域特色食材选购</a>
+      <a href="#intern-pc" data-s="pc"><small>项目二</small>首页看板设计 · PC 端 + 小程序端</a>
+      <a href="#intern-food" data-s="food" class="key"><small>项目三 <em>重点项目</em></small>县域特色食材选购</a>
     </div>
   </div>
 <!-- PC -->
 <div class="sub" id="s-pc" data-sub="pc">
   <div class="shead">
-        <h2>供应链采购看板 · PC 端</h2>
-    <p class="lead">采购方（团餐食堂采购员）使用的 PC 端首页。采购员原来要在 Excel 里逐条比对报价和市场均价；看板把超均价报价、到期合同、待准入供应商主动推到首页。</p>
-    <div class="kv"><span><b>角色</b>产品经理实习生</span><span><b>产出</b>竞品调研 · PRD · Axure 可交互原型</span></div>
+        <h2>供应链系统不同端口首页看板设计</h2>
+    <p class="lead">同一套供应链系统有两类使用者，我分别设计了两端的首页。<b>PC 端</b>给采购方（团餐食堂采购员）：原来要在 Excel 里逐条比对报价和市场均价，现在超均价报价、到期合同、待准入供应商直接推到首页。<b>小程序端</b>给供应商：首页只放必须处理的报告任务和最高频的上传操作，订单统计移到二级页面。</p>
+    <div class="kv"><span><b>角色</b>产品经理实习生</span><span><b>产出</b>竞品调研 · 2 份 PRD · Axure 可交互原型</span></div>
     <div class="stats"><div><b>7 款</b><span>竞品调研</span></div><div><b>4 → 1</b><span>4 个子系统的待办集中到首页</span></div><div><b>7 类</b><span>首页待办</span></div><div><b>3 级</b><span>报价判定</span></div></div>
   </div>
-  <div class="sec"><h3>可交互原型</h3><div class="proto" id="p-pc" data-kind="desk">
+  <div class="sec"><h3>PC 端（采购方）· 可交互原型</h3><div class="proto" id="p-pc" data-kind="desk">
   <div class="stage"><div class="screen"><iframe title="可交互原型" data-src="proto/pc/v7.html"></iframe></div></div>
 </div></div>
   <div class="sec"><div class="insight"><b>关键设计</b><p>统计数字改成“X 份待审核”这类能直接处理的待办，并按京东、线下商超等数据源显示同步断点，让采购员判断价格数据是否可信。</p></div></div>
@@ -366,19 +369,8 @@ td:first-child{font-weight:500;white-space:nowrap}
 <h4>6. 设计取舍</h4>
 <ul><li>统计数字改成“X 份待审核”：采购员看到数字就知道要做什么，点进去直接处理。</li><li>比价从单一溢价对比改为三价对比：只看市场均价无法判断供应商报价是否合理，加入内部价作为第二条参照线。</li><li>数据源断点放在首屏：价格数据过期时，采购员需要知道哪些判定不可信。</li><li>补齐索证、检疫溯源和到期预警：食品采购的合规风险比价格风险更严重。</li></ul>
 </article></div>
-</div>
 
-<!-- Mini -->
-<div class="sub" id="s-mini" data-sub="mini">
-  <div class="shead">
-        <h2>供应链采购看板 · 小程序端</h2>
-    <p class="lead">供应商（向食堂供货的企业）使用的小程序首页。首页只放供应商必须处理的报告任务和最高频的上传操作，订单统计等经营数据移到二级页面。</p>
-    <div class="kv"><span><b>角色</b>产品经理实习生</span><span><b>产出</b>需求文档 · 可交互原型</span></div>
-    <div class="stats"><div><b>3 步</b><span>入驻引导</span></div><div><b>4 类</b><span>分色任务</span></div><div><b>3 个</b><span>高频快捷入口</span></div><div><b>5 种</b><span>报告状态</span></div></div>
-  </div>
-  <div class="sec"><h3>可交互原型</h3><div class="proto" id="p-mini" data-kind="phone">
-  <div class="stage"><div class="screen"><iframe title="可交互原型" data-src="proto/mini/v7.html"></iframe></div></div>
-</div></div>
+  <div class="sec"><h3>小程序端（供应商）</h3><p style="color:var(--muted);margin:0 0 4px">供应商在仓库、收货档口等现场使用，常单手操作。首页按认证状态分流，已认证后只保留报告任务和 3 个高频入口。</p><div class="stats"><div><b>3 步</b><span>入驻引导</span></div><div><b>4 类</b><span>分色任务</span></div><div><b>3 个</b><span>高频快捷入口</span></div><div><b>5 种</b><span>报告状态</span></div></div></div>
   <div class="sec"><article class="prd"><header class="prd-head"><span class="eyebrow">产品需求文档</span><h3>供应商小程序首页 需求文档</h3><p class="meta">宏图智能 · 产品经理实习</p></header>
 <h4>1. 概述</h4>
 <div class="tbl"><table><thead><tr><th>项</th><th>说明</th></tr></thead><tbody><tr><td>使用方</td><td>供应商（向团餐食堂供货的企业），微信小程序</td></tr><tr><td>使用场景</td><td>仓库、收货档口等现场，常单手操作</td></tr><tr><td>要解决的问题</td><td>报告缺失、驳回等异常藏在【索证】【商品】子菜单里；新增报告要层层进入</td></tr><tr><td>设计原则</td><td>首页只放供应商必须处理的事和最高频的操作</td></tr></tbody></table></div>
@@ -401,7 +393,7 @@ td:first-child{font-weight:500;white-space:nowrap}
 <!-- Food -->
 <div class="sub" id="s-food" data-sub="food">
   <div class="shead">
-        <h2>全国县域特色食材选购模块</h2>
+        <h2>全国县域特色食材选购模块<span class="keytag">重点项目</span></h2>
     <p class="lead">帮采购员在竞标时快速拿出有地域特色的食材方案。我负责需求分析和原型，并用大模型批量补全数据、核查准确性。</p>
     <div class="kv"><span><b>角色</b>产品经理实习生</span><span><b>产出</b>需求文档 · 原型 · 1795 县食材数据</span></div>
     <div class="stats"><div><b>1795 个</b><span>县的数据由 AI 补全</span></div><div><b>83.3%</b><span>抽检供应商查无此企业</span></div><div><b>3.3%</b><span>名称、法人、注册地全对</span></div><div><b>6.4%</b><span>4 版提示词结果一致</span></div></div>
@@ -538,7 +530,7 @@ td:first-child{font-weight:500;white-space:nowrap}
   var stabs=[].slice.call(document.querySelectorAll('[data-s]'));
   function show(){
     var id=(location.hash||'#home').slice(1), sub=null;
-    if(id.indexOf('intern')===0){sub=id.split('-')[1]||'metro'; if(!document.getElementById('s-'+sub)) sub='metro'; id='intern';}
+    if(id.indexOf('intern')===0){sub=id.split('-')[1]||'metro'; if(sub==='mini') sub='pc'; if(!document.getElementById('s-'+sub)) sub='metro'; id='intern';}
     if(!document.getElementById('v-'+id)) id='home';
     views.forEach(function(v){v.classList.toggle('on',v.dataset.view===id);});
     links.forEach(function(a){if(a.dataset.v) a.classList.toggle('on',a.dataset.v===id);});
