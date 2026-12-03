@@ -239,7 +239,7 @@ td:first-child{font-weight:500;white-space:nowrap}
     <ul>
       <li><b>角色拆分：</b>调研甄云、SAP Ariba 等 7 款采购与价格产品，区分采购员（PC 端）与供应商（小程序端）两类角色，输出 Xmind 功能梳理、PRD 与 Axure 可交互原型。</li>
       <li><b>PC 端迭代：</b>把分散在索证、供应商、商品、合同 4 个子系统里的 7 类待办集中到首页，数字点击即可处理；比价由单一溢价对比改为市场均价、成本价、内部价三价对比，按拦截、预警、正常 3 级判定；补齐检疫溯源与合同到期预警，并在首屏标出未同步的价格数据源。</li>
-      <li><b>小程序端迭代：</b>区分未认证和已认证首页，用认证、签约、上传 3 步引导供应商入驻；去掉经营概览等低频数据，首页改为 4 类按颜色区分的报告任务，快捷操作精简为 3 个高频入口。</li>
+      <li><b>小程序端迭代：</b>区分未认证和已认证首页，用认证、签约、上传 3 步引导供应商入驻；去掉经营概览等低频数据，首页改为 4 类带数量的待办任务（有异常标红），快捷操作精简为 3 个高频入口。</li>
     </ul>
     <div class="rv-proj">项目三：全国县域特色食材选购模块<span class="keytag">重点项目</span><a href="#intern-food">查看项目 →</a></div>
     <ul>
@@ -370,7 +370,7 @@ td:first-child{font-weight:500;white-space:nowrap}
 <ul><li>统计数字改成“X 份待审核”：采购员看到数字就知道要做什么，点进去直接处理。</li><li>比价从单一溢价对比改为三价对比：只看市场均价无法判断供应商报价是否合理，加入内部价作为第二条参照线。</li><li>数据源断点放在首屏：价格数据过期时，采购员需要知道哪些判定不可信。</li><li>补齐索证、检疫溯源和到期预警：食品采购的合规风险比价格风险更严重。</li></ul>
 </article></div>
 
-  <div class="sec"><h3>小程序端（供应商）</h3><p style="color:var(--muted);margin:0 0 4px">供应商在仓库、收货档口等现场使用，常单手操作。首页按认证状态分流，已认证后只保留报告任务和 3 个高频入口。</p><div class="stats"><div><b>3 步</b><span>入驻引导</span></div><div><b>4 类</b><span>分色任务</span></div><div><b>3 个</b><span>高频快捷入口</span></div><div><b>5 种</b><span>报告状态</span></div></div></div>
+  <div class="sec"><h3>小程序端（供应商）</h3><p style="color:var(--muted);margin:0 0 4px">供应商在仓库、收货档口等现场使用，常单手操作。首页按认证状态分流，已认证后只保留报告任务和 3 个高频入口。</p><div class="stats"><div><b>3 步</b><span>入驻引导</span></div><div><b>4 类</b><span>待办任务直接显示数量</span></div><div><b>3 个</b><span>高频快捷入口</span></div><div><b>5 种</b><span>报告状态</span></div></div></div>
   <div class="sec"><article class="prd"><header class="prd-head"><span class="eyebrow">产品需求文档</span><h3>供应商小程序首页 需求文档</h3><p class="meta">宏图智能 · 产品经理实习</p></header>
 <h4>1. 概述</h4>
 <div class="tbl"><table><thead><tr><th>项</th><th>说明</th></tr></thead><tbody><tr><td>使用方</td><td>供应商（向团餐食堂供货的企业），微信小程序</td></tr><tr><td>使用场景</td><td>仓库、收货档口等现场，常单手操作</td></tr><tr><td>要解决的问题</td><td>报告缺失、驳回等异常藏在【索证】【商品】子菜单里；新增报告要层层进入</td></tr><tr><td>设计原则</td><td>首页只放供应商必须处理的事和最高频的操作</td></tr></tbody></table></div>
@@ -380,13 +380,13 @@ td:first-child{font-weight:500;white-space:nowrap}
 <figure class="fig narrow"><img src="img/mini1.jpg" alt="供应商首页原型" loading="lazy"><figcaption>供应商首页原型</figcaption></figure>
 <div class="tbl"><table><thead><tr><th>区域</th><th>内容</th><th>交互</th></tr></thead><tbody><tr><td>公告栏</td><td>平台公告，如证照年审提醒、结算时间调整</td><td>点击查看公告详情；多条时轮播</td></tr><tr><td>快捷操作</td><td>蔬果报告、肉类报告、商品报告（高频）；订单导出；企业认证</td><td>点击直接打开新增报告表单或对应页面；提交后返回首页并刷新任务数</td></tr><tr><td>任务中心</td><td>报告缺失、报告驳回、报告过期、合同待签，带数量</td><td>点击跳转对应列表并带上筛选，如“报告驳回”→ 索证页，status=已驳回</td></tr><tr><td>平台服务</td><td>食堂采购招标、合规培训中心</td><td>跳转招标需求列表 / 培训内容</td></tr><tr><td>底部导航</td><td>首页、订统、商品、索证、我的</td><td>—</td></tr></tbody></table></div>
 <h5>任务中心计数口径</h5>
-<div class="tbl"><table><thead><tr><th>任务</th><th>口径</th><th>颜色</th></tr></thead><tbody><tr><td>报告缺失</td><td>本周期应上传但未上传的报告数</td><td>红</td></tr><tr><td>报告驳回</td><td>被采购方驳回、未重新提交的报告数</td><td>橙</td></tr><tr><td>报告过期</td><td>超过有效期的报告数</td><td>灰</td></tr><tr><td>合同待签</td><td>采购方已发起、供应商未签署的合同数</td><td>蓝</td></tr></tbody></table></div>
+<div class="tbl"><table><thead><tr><th>任务</th><th>口径</th><th>显示</th></tr></thead><tbody><tr><td>报告缺失</td><td>本周期应上传但未上传的报告数</td><td>数量 &gt; 0 时标红</td></tr><tr><td>报告驳回</td><td>被采购方驳回、未重新提交的报告数</td><td>数量 &gt; 0 时标红</td></tr><tr><td>报告过期</td><td>超过有效期的报告数</td><td>数量 &gt; 0 时标红</td></tr><tr><td>合同待签</td><td>采购方已发起、供应商未签署的合同数</td><td>黑色</td></tr></tbody></table></div>
 <h5>报告状态</h5>
 <div class="tbl"><table><thead><tr><th>状态</th><th>进入条件</th><th>下一状态</th></tr></thead><tbody><tr><td>缺失</td><td>到达上传周期未上传</td><td>待审核</td></tr><tr><td>待审核</td><td>供应商提交</td><td>已通过 / 已驳回</td></tr><tr><td>已驳回</td><td>采购方驳回，需填写驳回原因</td><td>待审核（重新提交）</td></tr><tr><td>已通过</td><td>采购方审核通过</td><td>已过期</td></tr><tr><td>已过期</td><td>超过有效期</td><td>待审核（上传新报告）</td></tr></tbody></table></div>
 <h4>4. 接口建议</h4>
 <div class="tbl"><table><thead><tr><th>接口</th><th>用途</th><th>主要返回</th></tr></thead><tbody><tr><td>GET /supplier/profile</td><td>认证状态分流</td><td>auth_status、current_step</td></tr><tr><td>GET /supplier/home/tasks</td><td>任务中心</td><td>[{type, count, route, filter}]</td></tr><tr><td>GET /notice/list?scope=supplier</td><td>公告栏</td><td>[{id, title, publish_at}]</td></tr></tbody></table></div>
 <h4>5. 设计取舍</h4>
-<ul><li>删去首版的经营概览（订单量、订货重量）：供应商在现场主要处理报告补传，订单统计看得少，移到【订统】页。</li><li>快捷操作只保留 3 个报告入口作为主操作：现场最频繁的动作是上传报告。</li><li>按缺失、驳回、过期分色：三种问题的处理方式不同，颜色让供应商一眼分清先处理哪个。</li></ul>
+<ul><li>删去首版的经营概览（订单量、订货重量）：供应商在现场主要处理报告补传，订单统计看得少，移到【订统】页。</li><li>快捷操作只保留 3 个报告入口作为主操作：现场最频繁的动作是上传报告。</li><li>快捷操作用图标 + 文字，任务中心直接显示数量：部分供应商是农户，文化程度不高，看图标和数字比读文字更快。</li><li>颜色只用来提示异常：有缺失、驳回、过期时数字标红，其余为黑色，不再给每类任务单独配色。</li></ul>
 </article></div>
 </div>
 
