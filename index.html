@@ -83,6 +83,8 @@ a.prow:hover{background:var(--surface)}
 .chain li{display:flex;align-items:center;font-weight:500}
 .chain li span{padding:8px 14px;border:1px solid var(--accent);border-radius:6px;background:var(--accent-soft);font-size:14px}
 .chain li:not(:last-child)::after{content:"→";color:var(--muted);padding:0 8px}
+.video{position:relative;width:100%;max-width:960px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+.video iframe,.video video{position:absolute;inset:0;width:100%;height:100%;border:0}
 .insight{border-left:3px solid var(--mark);padding:12px 16px;background:var(--surface);border-radius:0 8px 8px 0;max-width:72ch}
 .insight b{display:block;margin-bottom:2px}
 .insight p{margin:0;color:var(--muted);font-size:14px}
@@ -196,6 +198,7 @@ td:first-child{font-weight:500;white-space:nowrap}
     <a href="#intern" data-v="intern">宏图智能 · 实习项目</a>
     <a href="#jiaogai" data-v="jiaogai">AI 辅助教学系统</a>
     <a href="#xiaoban" data-v="xiaoban">孝伴 · 国创赛项目</a>
+    <a href="#doc" data-v="doc">AI 纪录片 · 计设获奖作品</a>
   </nav>
   <div class="foot">原型均可点击操作。<br>联系方式见简历。</div>
 </aside>
@@ -470,6 +473,29 @@ td:first-child{font-weight:500;white-space:nowrap}
 </article></div>
 </div>
 
+</section>
+
+<section class="view" id="v-doc" data-view="doc">
+  <div class="phead">
+    <span class="eyebrow">计算机设计大赛 · AI+数媒动漫与短片赛道</span>
+    <h2>石与水之间：走进桃坪羌寨</h2>
+    <p class="lead">一部 6.5 分钟的 AI 辅助纪录片。2008 年汶川地震中，桃坪羌寨距震中仅 16 公里却几乎没有严重破坏，影片以这个“震而不倒”的反常现象切入，讲羌寨的山地建筑、防御体系、地下水利和羌族生活。</p>
+    <div class="kv"><span><b>角色</b>队长</span><span><b>负责</b>选题 · 剧本 · 实地拍摄 · 调整动画镜头 · 配音</span><span><b>成果</b>计算机设计大赛四川省二等奖</span></div>
+    <div class="stats"><div><b>6.5 分钟</b><span>成片时长</span></div><div><b>5 个</b><span>章节</span></div><div><b>3 种</b><span>素材：实拍、采访、AI 生成</span></div><div><b>省二等奖</b><span>计算机设计大赛</span></div></div>
+  </div>
+
+  <div class="sec"><h3>成片</h3>
+    <div class="video"><video controls preload="metadata" playsinline poster="media/doc-poster.jpg" src="media/doc.mp4"></video></div>
+  </div>
+
+  <div class="sec"><h3>我做了什么，AI 用在哪</h3>
+    <div class="did">
+      <div><h4>选题与剧本</h4><p>选定“震而不倒”作为切入点：地震破坏广为人知，羌寨没倒却少有人知道，这个反差能让观众想看下去。剧本按开场定位、山地建筑、防御体系、地下水利、文化传承 5 章来写，再用 ChatGPT 修改脚本结构和镜头设计。</p></div>
+      <div><h4>调整动画镜头</h4><p>实拍拿不到的画面，比如地震场景、房屋剖面、地下水网流向，用豆包生成视频补齐。我负责逐个调整这些 AI 镜头，让它们和实拍的碉楼、巷道、居民生活镜头衔接得上。</p></div>
+      <div><h4>台词与配音</h4><p>台词结合实地采访的背景信息、AI 初稿和人工逐句修改完成，史实和数字都对照资料核对过。全片旁白由我配音。</p></div>
+      <div><h4>实地拍摄</h4><p>带队去桃坪羌寨实地拍摄，采访导游和当地居民，拍下碉楼、石墙纹理、地下水流、羌族日常生活等镜头。</p></div>
+    </div>
+  </div>
 </section>
 
 <section class="view" id="v-xiaoban" data-view="xiaoban">
