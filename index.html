@@ -164,8 +164,8 @@ td:first-child{font-weight:500;white-space:nowrap}
 .rv-row .r{font-size:13px;color:var(--muted);font-family:var(--mono)}
 .rv-row .r strong{font-family:var(--sans);color:var(--ink);font-weight:500;margin-right:8px}
 .rv-proj{font-weight:700;margin:12px 0 4px;font-size:14.5px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
-.rv-proj a,.rv-row a{font-size:12px;font-weight:400;text-decoration:none;font-family:var(--mono)}
-.rv-proj a:hover,.rv-row a:hover{text-decoration:underline}
+.rv-proj a,.rv-row a,.resume li a{font-size:12px;font-weight:400;text-decoration:none;font-family:var(--mono)}
+.rv-proj a:hover,.rv-row a:hover,.resume li a:hover{text-decoration:underline}
 .resume ul{margin:4px 0;padding-left:20px}
 .resume li{margin:4px 0;font-size:14.5px}
 .resume li b{font-weight:700}
@@ -211,8 +211,7 @@ td:first-child{font-weight:500;white-space:nowrap}
   <header class="rv-top">
     <div>
       <h1>颜永艺</h1>
-      <p class="intent">求职意向：<em>产品经理（实习）</em></p>
-      <div class="sub2">可连续实习 6 个月以上</div>
+      <p class="sub2">电子科技大学 · 软件工程（智能软件）大三</p>
       <div class="contact"><span>17761190424</span><span>yanyongyi1125@gmail.com</span></div>
     </div>
     <img src="img/photo.jpg" alt="颜永艺证件照" width="104" height="127">
@@ -221,9 +220,8 @@ td:first-child{font-weight:500;white-space:nowrap}
   <section class="rv-sec"><h2><span>教育经历</span></h2>
     <div class="rv-item">
       <div class="rv-row"><b>电子科技大学（985 211）</b><span class="r"><strong>软件工程（智能软件） 大三</strong>2024.9 — 至今</span></div>
-      <p class="small"><b>GPA：</b>3.43</p>
-      <p class="small"><b>相关课程：</b>微积分、线性代数、概率论、计算机组成原理、软件工程、数据结构与算法、<b>人工智能基础</b>、<b>互联网产品经理</b>、<b>计算机视觉</b>、<b>数据库原理</b></p>
-      <p class="small"><b>荣誉奖项：</b>计算机设计大赛四川省二等奖、国创赛校赛铜奖、专项奖学金、优秀共青团员</p>
+      <p class="small"><b>GPA：</b>3.43 / 4</p>
+      <p class="small"><b>相关课程：</b>微积分、线性代数、概率论、计算机组成原理、软件工程、数据结构与算法、人工智能基础、互联网产品经理、计算机视觉、数据库原理</p>
     </div>
     <div class="rv-item">
       <div class="rv-row"><b>台湾科技大学</b><span class="r"><strong>交换学习</strong>2026.9 — 2027.1</span></div>
@@ -231,46 +229,55 @@ td:first-child{font-weight:500;white-space:nowrap}
     </div>
   </section>
 
-  <section class="rv-sec"><h2><span>实习经历</span></h2>
-    <div class="rv-row"><b>宏图智能数字科技股份有限公司</b><span class="r"><strong>产品经理实习生（B 端 / 数据方向）</strong>2026.06 — 2026.08</span></div>
-    <div class="rv-proj">项目一：全国县域特色食材选购模块<span class="keytag">重点项目</span><a href="#intern-food">查看项目 →</a></div>
+  <section class="rv-sec"><h2><span>获奖与证书</span></h2>
     <ul>
-      <li><b>AI 数据能否入库：</b>为补齐系统特色食材，用 Python 调用 DeepSeek API 补全 1795 个县的食材与供应商；对比 4 版提示词结果，同一县供应商完全一致仅 6.4%，29.3% 法人为跨省重复人名，人工抽检 30 家 83.3% 查无此企业。</li>
-      <li><b>产品决策：</b>推动供应商信息改为接入企业信息查询服务，数据按“权威来源 / 仅供参考”分级展示；输出需求文档与检索筛选 PC 端原型。</li>
-    </ul>
-    <div class="rv-proj">项目二：零售商品价格采集方案（某零售商）<a href="#intern-metro">查看方案 →</a></div>
-    <ul>
-      <li><b>方案选型：</b>目标 App 无网页结构且有风控，从成本、周期、稳定性、合规 4 个维度对比 4 条采集路径；脚本爬取验证不可行后及时止损，抓包方案被团队采纳并进入开发。</li>
-      <li><b>备选方案：</b>另设计 OCR 识别采集流程，接口失效时可切换使用，并制定异常处理与断点续采规则，应对平台风控和页面改版。</li>
-    </ul>
-    <div class="rv-proj">项目三：供应链采购看板（PC 端 + 小程序端，多轮迭代，PRD + Axure 原型）<a href="#intern-pc">查看设计 →</a></div>
-    <ul>
-      <li><b>采购员（PC 端）：</b>待办散落各子系统、比价靠 Excel 逐条比对；首页改为 7 类可直达的“X 份待审核”，比价升级为“市场均价 / 成本价 / 内部价”三价对比并按溢价自动分级，同时显示各数据源同步断点。</li>
-      <li><b>供应商（小程序端）：</b>部分供应商为农户，首页只陈列关键功能与数据：按认证状态分流引导入驻，异常报告标红提醒，上传报告由 3 步缩短为 2 步；方案通过内部评审。</li>
+      <li><b>计算机设计大赛 四川省二等奖</b>（AI 纪录片《石与水之间：走进桃坪羌寨》，队长）<a href="#doc">&nbsp;查看作品 →</a></li>
+      <li><b>国创赛 校赛铜奖</b>（孝伴 · 失能老人智慧陪护平台，产品经理）<a href="#xiaoban">&nbsp;查看作品 →</a></li>
+      <li><b>专项奖学金</b>、<b>优秀共青团员</b></li>
+      <li><b>英语：</b>四级 560 分，六级 516 分</li>
     </ul>
   </section>
 
-  <section class="rv-sec"><h2><span>项目经历</span></h2>
+  <section class="rv-sec"><h2><span>我做过的项目</span></h2>
+
+    <div class="rv-item">
+      <div class="rv-row"><b>宏图智能数字科技股份有限公司 · 实习</b><span class="r"><strong>产品经理实习生</strong>2026.06 — 2026.08</span></div>
+      <p class="small">参与并负责 3 个项目：</p>
+      <div class="rv-proj">全国县域特色食材选购模块<span class="keytag">重点项目</span><a href="#intern-food">查看项目 →</a></div>
+      <ul>
+        <li>用 Python 调用 DeepSeek API 补全 1795 个县的特色食材与供应商，再用多版提示词对比和人工抽检 30 家供应商检验结果：4 版供应商完全一致仅 6.4%，抽检 83.3% 查无此企业。</li>
+        <li>据此建议供应商信息改为接入企业信息查询服务，数据按“权威来源 / 仅供参考”分级；输出需求文档与检索筛选 PC 端原型。</li>
+      </ul>
+      <div class="rv-proj">零售商品价格采集方案（某零售商）<a href="#intern-metro">查看方案 →</a></div>
+      <ul>
+        <li>从成本、周期、稳定性、合规 4 个维度对比 4 条采集路径，抓包方案被采纳并进入开发；另设计 OCR 备用流程和断点续采规则。</li>
+      </ul>
+      <div class="rv-proj">供应链系统首页看板（采购方 PC 端 + 供应商小程序端）<a href="#intern-pc">查看设计 →</a></div>
+      <ul>
+        <li>PC 端把分散的待办整合为 7 类直达入口，比价改为三价对比并按溢价分级；小程序端面向农户供应商精简首页，上传报告由 3 步缩短为 2 步。PRD 与 Axure 原型通过内部评审。</li>
+      </ul>
+    </div>
+
     <div class="rv-item">
       <div class="rv-row"><b>AI 辅助教学与工程认证系统（教改项目）<a href="#jiaogai">&nbsp;查看可交互原型 →</a></b><span class="r"><strong>产品经理</strong>2026.7 — 2026.10</span></div>
       <ul>
-        <li><b>补齐“学—测—教”闭环：</b>以《数据库原理》为试点，针对选择题测不出 SQL 能力、AI 诊断结果未回到教学的问题，新增 SQL 在线编程练习（编写 → 测试用例 → 错误分析与 AI 提示），并设计学情数据回流教师端辅助备课。</li>
-        <li><b>交互与评审：</b>负责初期各角色页面布局与交互；逐角色走查初版原型，提出按角色区分信息优先级、统一返回规则、增加学科筛选等 7 类建议。</li>
+        <li>负责初期各角色页面布局与交互；以《数据库原理》为试点，新增 SQL 在线编程练习和学情数据回流教师端 2 项功能；走查初版原型，提出 7 类修改建议。</li>
       </ul>
     </div>
-    <div class="rv-item">
-      <div class="rv-row"><b>志愿者服务平台（国创赛项目）<a href="#xiaoban">&nbsp;查看可交互原型 →</a></b><span class="r"><strong>产品经理</strong>2026.4 — 2026.7</span></div>
-      <ul>
-        <li><b>需求与设计：</b>针对志愿者多为非护理专业、老人状态记录依赖主观描述的问题，引入 Barthel 与 MMSE 标准化量表，单次评估 10 分钟内完成，评分连续下降时自动标记“需关注”；独立完成管理端与志愿者小程序双端原型（16 页）。</li>
-        <li><b>项目成果：</b>小程序上线体验版，3 家养老院 5 位管理者及 30 位志愿者参与测试，获国创赛校赛铜奖。</li>
-      </ul>
-    </div>
-  </section>
 
-  <section class="rv-sec"><h2><span>个人总结</span></h2>
-    <p class="small"><b>数据能力：</b>能用 Python 调用大模型 API 批量处理数据，并通过一致性检验、人工抽检判断 AI 输出能否使用；了解提示词、知识库（RAG）与工作流。</p>
-    <p class="small"><b>工具与编程：</b>Axure、墨刀、Xmind、ProcessOn；Python、SQL（PostgreSQL 取数）；熟练使用 Cursor、Codex 快速搭建可交互 Demo。</p>
-    <p class="small"><b>综合素质：</b>英语四级 560 分、六级 516 分；习惯先验证再决策。</p>
+    <div class="rv-item">
+      <div class="rv-row"><b>孝伴 · 失能老人智慧陪护平台（国创赛项目）<a href="#xiaoban">&nbsp;查看可交互原型 →</a></b><span class="r"><strong>产品经理</strong>2026.4 — 2026.7</span></div>
+      <ul>
+        <li>引入 Barthel 与 MMSE 标准化量表记录老人状态，单次评估 10 分钟内完成；完成管理端与志愿者小程序双端原型（16 页）。小程序上线体验版，3 家养老院 5 位管理者和 30 位志愿者参与测试，获校赛铜奖。</li>
+      </ul>
+    </div>
+
+    <div class="rv-item">
+      <div class="rv-row"><b>AI 纪录片《石与水之间：走进桃坪羌寨》（计算机设计大赛）<a href="#doc">&nbsp;观看成片 →</a></b><span class="r"><strong>队长</strong>2026.3 — 2026.5</span></div>
+      <ul>
+        <li>负责选题、剧本、实地拍摄、调整 AI 生成的动画镜头和全片配音；实拍、采访与 AI 生成素材结合，获四川省二等奖。</li>
+      </ul>
+    </div>
   </section>
 </article>
 </section>
@@ -480,7 +487,7 @@ td:first-child{font-weight:500;white-space:nowrap}
     <span class="eyebrow">计算机设计大赛 · AI+数媒动漫与短片赛道</span>
     <h2>石与水之间：走进桃坪羌寨</h2>
     <p class="lead">一部 6.5 分钟的 AI 辅助纪录片。2008 年汶川地震中，桃坪羌寨距震中仅 16 公里却几乎没有严重破坏，影片以这个“震而不倒”的反常现象切入，讲羌寨的山地建筑、防御体系、地下水利和羌族生活。</p>
-    <div class="kv"><span><b>角色</b>队长</span><span><b>负责</b>选题 · 剧本 · 实地拍摄 · 调整动画镜头 · 配音</span><span><b>成果</b>计算机设计大赛四川省二等奖</span></div>
+    <div class="kv"><span><b>角色</b>队长</span><span><b>时间</b>2026.03–2026.05</span><span><b>负责</b>选题 · 剧本 · 实地拍摄 · 调整动画镜头 · 配音</span><span><b>成果</b>计算机设计大赛四川省二等奖</span></div>
     <div class="stats"><div><b>6.5 分钟</b><span>成片时长</span></div><div><b>5 个</b><span>章节</span></div><div><b>3 种</b><span>素材：实拍、采访、AI 生成</span></div><div><b>省二等奖</b><span>计算机设计大赛</span></div></div>
   </div>
 
